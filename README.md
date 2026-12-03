@@ -1,14 +1,88 @@
-# M14_Project_Management
-M14_Project_Management
-# Bộ mẫu GitHub cho M14
+# M14 — Guideline Decision Log App
 
-Gói chỉ chứa mẫu, chưa thay đổi repo hoặc cài đặt GitHub.
+Web app dùng bên cạnh CVAT để lưu, tìm kiếm và duyệt quyết định cho các tình huống khó khi gán nhãn. MVP tập trung vào bounding box người và phương tiện trong ảnh đường phố, theo hướng dữ liệu ADAS.
 
-1. Giải nén và kiểm tra thư mục .github (có thể bị ẩn trên Finder).
-2. Không ghi đè template hiện hữu nếu chưa xem nội dung.
-3. Commit qua nhánh riêng và PR để nhóm review.
-4. Đặt tên nhánh theo task, ví dụ anhvan_m14.
-6. Một PR giải quyết một thay đổi rõ ràng, có cách kiểm tra và reviewer khác tác giả.
-7. Trưởng nhóm có thể cân nhắc bảo vệ main bằng yêu cầu PR/review, tùy quyền và gói GitHub. Gói này không tự bật bất kỳ cài đặt nào.
+Cấu trúc theo cách làm quen thuộc của các lab Day07/Day09: đọc hướng dẫn, nhận việc, triển khai, kiểm tra và review. Repo hiện có khung thư mục và tài liệu; chưa có mã nguồn ứng dụng chạy được.
 
-Workbook là nguồn tiến độ chung; issue và PR giữ thảo luận kỹ thuật, code và evidence. Dùng cùng Task ID để liên kết.
+## Bắt đầu từ đâu?
+
+1. Đọc [GUIDE.md](GUIDE.md) để hiểu phạm vi và cách bắt đầu.
+2. Xem [TEAM.md](TEAM.md), nhận việc trong [CONG_VIEC.md](CONG_VIEC.md).
+3. Theo [RULES.md](RULES.md) và các mốc [CHECKPOINTS.md](CHECKPOINTS.md).
+4. Viết code đúng thư mục và mở PR theo [hướng dẫn GitHub](docs/GITHUB.md).
+
+## Lấy dự án về máy
+
+Máy cần có Git và trình soạn thảo như VS Code. Mở Terminal tại thư mục muốn lưu dự án:
+
+```bash
+git clone https://github.com/vanahtran/M14_Project_Management.git
+cd M14_Project_Management
+```
+
+Nếu đã clone repo, lưu hoặc commit việc đang làm rồi cập nhật nhánh `main`:
+
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+## Nhóm làm việc như thế nào?
+
+1. Xem [TEAM.md](TEAM.md) để biết phần phụ trách. Phân công hiện là dự kiến, cần cả nhóm xác nhận.
+2. Chọn việc từ [CONG_VIEC.md](CONG_VIEC.md), tạo issue bằng mẫu **Công việc M14**. Ghi Task ID, owner, reviewer, hạn và tiêu chí nghiệm thu.
+3. Từ `main` đã cập nhật, tạo nhánh theo task; ví dụ dưới đây dùng `T01`:
+
+   ```bash
+   git switch -c anhvan/T01-case-search
+   ```
+
+4. Viết code đúng thư mục. Thống nhất dữ liệu và API trong `docs/` trước khi ghép frontend với backend. Ghi cách chạy vào [GUIDE.md](GUIDE.md).
+5. Kiểm tra thay đổi, chỉ thêm các file thuộc task, rồi commit và đẩy nhánh:
+
+   ```bash
+   git status
+   git add <cac-file-thuoc-task>
+   git diff --cached
+   git commit -m "T01: them tim kiem case"
+   git push -u origin HEAD
+   ```
+
+   Thay `<cac-file-thuoc-task>` bằng đường dẫn file thực tế, không nhập nguyên dấu `< >`.
+
+6. Trên GitHub, mở **Compare & pull request** vào `main`, liên kết issue, ghi cách kiểm tra và chọn reviewer khác tác giả. Sau review và merge, cập nhật lại `main` trước khi nhận task mới.
+
+| Phần việc | Thư mục chính | Phụ trách dự kiến |
+|---|---|---|
+| Giao diện và luồng thao tác | `src/frontend/` | Nguyễn Huy Thiên Hòa |
+| API, dữ liệu, quyền, phiên bản | `src/backend/` | Đinh Hữu Minh |
+| Case ADAS và guideline tham chiếu | `data/`, `docs/` | Tạ Xuân Anh Vũ |
+| CVAT, export, kiểm thử và triển khai | `scripts/`, `tests/`, phối hợp `src/` | Nguyễn Thế Tùng |
+| Phạm vi, ưu tiên và điều phối | Các tài liệu kế hoạch ở gốc | Trần Anh Văn |
+
+Khi vướng, ghi vào issue: nguyên nhân, tác động, người cần hỗ trợ và thời điểm cần xử lý. Chỉ đánh dấu xong khi đạt tiêu chí task và được reviewer xác nhận.
+
+## Cấu trúc
+
+```text
+M14_Project_Management/
+├── README.md             # Điểm bắt đầu
+├── GUIDE.md              # Phạm vi, hướng dẫn cài đặt/chạy khi có code
+├── RULES.md              # Quy tắc làm việc và review
+├── TEAM.md               # Thành viên và phân công
+├── CHECKPOINTS.md        # Các mốc và tiêu chí kiểm tra
+├── CONG_VIEC.md          # Công việc cần triển khai
+├── .github/              # Mẫu issue và PR
+├── docs/                 # Thiết kế, quy trình, sổ tay
+├── src/
+│   ├── frontend/         # Giao diện ứng dụng
+│   └── backend/          # API và logic xử lý
+├── data/                 # Dữ liệu mẫu được phép chia sẻ
+├── scripts/              # Công cụ hỗ trợ
+├── tests/                # Kiểm thử
+└── work/                 # File tạm trên từng máy, bỏ qua bởi Git
+```
+
+Mỗi thư mục có README giải thích cách dùng. Các lệnh cài đặt, chạy và kiểm thử sẽ được bổ sung vào GUIDE.md khi nhóm chốt công nghệ và khởi tạo code.
+
+Báo cáo và bản nộp mentor lưu riêng ngoài repo main. Không có thư mục `submission/` hoặc file báo cáo trong cấu trúc này.
