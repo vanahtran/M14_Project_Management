@@ -26,6 +26,10 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 
 Đây là kế hoạch ước lượng; từng thành viên cần xác nhận thời gian thực tế ở tab Nhan su. Không tự đánh dấu xác nhận hoặc hoàn thành thay người khác.
 
+## Nhánh làm việc
+
+Mỗi thành viên dùng một nhánh riêng theo tên mình, ví dụ `van`, `hoa`, `minh`, `vu`, `tung`, xuyên suốt các giai đoạn. Tạo lần đầu từ `product`; push nhánh riêng rồi mở PR vào `product`, không đưa thay đổi vào `main`. Không cần cú pháp hoặc chia nhánh theo tuần/task. Khi người dùng yêu cầu chỉ làm cục bộ thì chưa push hay mở PR.
+
 ## Bắt đầu ngay
 
 | Thành viên | Task đầu tiên | Bàn giao trước khi code/tích hợp |

@@ -33,7 +33,7 @@ Plugin trong CVAT, AI tìm kiếm nâng cao và viewer 3D thuộc roadmap sau MV
 ## Bắt đầu làm việc
 
 1. Đọc [phân công](TEAM.md), [công việc](CONG_VIEC.md) và [quy tắc](RULES.md).
-2. Mỗi thành viên nhận một task và bắt buộc tạo nhánh riêng từ `product` đã cập nhật. Tên nhánh tùy ý, không bắt buộc cú pháp.
+2. Mỗi thành viên làm trên nhánh riêng theo tên mình, ví dụ `van`, xuyên suốt dự án. Chỉ tạo lần đầu từ `product`; sau đó dùng lại, không chia nhánh theo task hoặc tuần.
 3. Viết giao diện trong `src/frontend/`, backend trong `src/backend/`; thống nhất hợp đồng API trong `docs/` trước khi tích hợp.
 4. Đặt dữ liệu mẫu trong `data/`, công cụ hỗ trợ trong `scripts/`, kiểm thử trong `tests/`. Thử nghiệm cá nhân dùng `work/`.
 5. Đẩy nhánh riêng lên remote rồi mở PR vào `product`, kèm cách kiểm tra để thành viên khác review. Chỉ merge vào `product` sau review; không push trực tiếp vào `product` hoặc `main`. Xem lệnh cụ thể trong [hướng dẫn GitHub](docs/GITHUB.md).

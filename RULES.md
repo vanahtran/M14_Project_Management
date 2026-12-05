@@ -3,7 +3,7 @@
 ## Nhận việc và review
 
 - Mỗi task có ID, đầu ra, owner, reviewer, hạn, phụ thuộc và tiêu chí nghiệm thu.
-- Tất cả thành viên bắt buộc tạo nhánh riêng từ `product` đã cập nhật. Tên nhánh tùy ý, không bắt buộc cú pháp, tiền tố, tên thành viên hoặc Task ID.
+- Mỗi thành viên dùng một nhánh riêng xuyên suốt dự án, đặt tên đơn giản theo tên mình như `van`, `hoa`, `minh`, `vu`, `tung`. Tạo lần đầu từ `product`; dùng lại cho các task và giai đoạn, không cần cú pháp hay tiền tố.
 - Đẩy nhánh riêng lên remote, sau đó mở PR vào `product` (base: `product`, compare: nhánh riêng). Không push trực tiếp vào `product` hoặc `main`.
 - Một PR giải quyết một thay đổi rõ ràng, kèm cách kiểm tra và bằng chứng.
 - Reviewer phải khác tác giả; chỉ merge vào `product` sau khi đạt tiêu chí task.

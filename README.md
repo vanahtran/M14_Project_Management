@@ -32,10 +32,10 @@ git pull --ff-only origin product
 
 1. Xem [TEAM.md](TEAM.md) để biết phần phụ trách. Phân công hiện là dự kiến, cần cả nhóm xác nhận.
 2. Chọn việc từ [CONG_VIEC.md](CONG_VIEC.md), tạo issue bằng mẫu **Công việc M14**. Ghi Task ID, owner, reviewer, hạn và tiêu chí nghiệm thu.
-3. Tất cả thành viên bắt buộc tạo nhánh riêng từ `product` đã cập nhật. Tên nhánh tùy ý, không bắt buộc cú pháp; tên dưới đây chỉ là ví dụ:
+3. Mỗi thành viên dùng nhánh riêng theo tên mình xuyên suốt dự án, ví dụ `van`. Chỉ tạo lần đầu từ `product` đã cập nhật; nếu đã có thì dùng `git switch van`. Không chia nhánh theo task hoặc tuần:
 
    ```bash
-   git switch -c anhvan/T01-case-search
+   git switch -c van
    ```
 
 4. Viết code đúng thư mục. Thống nhất dữ liệu và API trong `docs/` trước khi ghép frontend với backend. Ghi cách chạy vào [GUIDE.md](GUIDE.md).
@@ -46,12 +46,12 @@ git pull --ff-only origin product
    git add <cac-file-thuoc-task>
    git diff --cached
    git commit -m "T01: them tim kiem case"
-   git push -u origin HEAD
+   git push -u origin van
    ```
 
-   Thay `<cac-file-thuoc-task>` bằng đường dẫn file thực tế, không nhập nguyên dấu `< >`.
+   Thay `<cac-file-thuoc-task>` bằng đường dẫn file thực tế, không nhập nguyên dấu `< >`; thay `van` bằng tên nhánh của bạn.
 
-6. Trên GitHub, mở **Compare & pull request**, chọn **base: `product`** và **compare: nhánh riêng của bạn**; liên kết issue, ghi cách kiểm tra và chọn reviewer khác tác giả. Sau review và merge vào `product`, cập nhật lại `product` trước khi nhận task mới. Mọi thành viên đều đẩy nhánh riêng lên remote rồi tích hợp vào `product` qua PR; không push trực tiếp vào `product` hoặc `main`.
+6. Trên GitHub, mở **Compare & pull request**, chọn **base: `product`** và **compare: nhánh riêng của bạn**; liên kết issue, ghi cách kiểm tra và chọn reviewer khác tác giả. Sau review và merge vào `product`, cập nhật thay đổi từ `origin/product` vào nhánh riêng rồi tiếp tục dùng nhánh đó cho các task tiếp theo. Mọi thành viên đều đẩy nhánh riêng lên remote rồi tích hợp vào `product` qua PR; không push trực tiếp vào `product` hoặc `main`.
 
 | Phần việc | Thư mục chính | Phụ trách dự kiến |
 |---|---|---|
