@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="600" fill="#f8fafc"/>
+  <rect x="0" y="0" width="960" height="56" fill="#0f172a"/>
+  <text x="24" y="34" fill="#ffffff" font-size="16" font-weight="bold">M14 · Guideline Decision Log</text>
+  <text x="272" y="33" fill="#94a3b8" font-size="13">← Quay lại Danh sách</text>
+
+  <!-- Case Header -->
+  <text x="48" y="94" fill="#64748b" font-size="13">CASE-001 · Dự án: ADAS-Street-2026 · Tạo bởi: Vũ (03/12/2026)</text>
+  <text x="48" y="122" fill="#0f172a" font-size="20" font-weight="bold">Người đi bộ bị che khuất 60% sau cột điện</text>
+  <rect x="780" y="96" width="132" height="28" rx="14" fill="#dcfce7"/>
+  <text x="798" y="114" fill="#166534" font-size="12" font-weight="bold">Đã duyệt (v1.0)</text>
+
+  <!-- Left: Image + CVAT -->
+  <rect x="48" y="144" width="420" height="416" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="68" y="164" width="380" height="260" rx="6" fill="#e2e8f0"/>
+  <text x="180" y="298" fill="#475569" font-size="14">[Ảnh tình huống ADAS]</text>
+  <text x="68" y="452" fill="#334155" font-size="13" font-weight="bold">Liên kết CVAT:</text>
+  <text x="68" y="472" fill="#2563eb" font-size="12">https://app.cvat.ai/tasks/12/jobs/42?frame=185</text>
+  <rect x="68" y="494" width="164" height="36" rx="6" fill="#0f172a"/>
+  <text x="86" y="517" fill="#ffffff" font-size="13" font-weight="bold">Mở trên CVAT ↗</text>
+  <rect x="248" y="494" width="200" height="36" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="272" y="517" fill="#334155" font-size="13">Đánh dấu đã áp dụng</text>
+
+  <!-- Right: Question & Decision -->
+  <rect x="488" y="144" width="424" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="508" y="174" fill="#0f172a" font-size="15" font-weight="bold">Câu hỏi &amp; Bối cảnh</text>
+  <text x="508" y="202" fill="#334155" font-size="13">Có vẽ bounding box cho phần thân bị che khuất không hay</text>
+  <text x="508" y="222" fill="#334155" font-size="13">chỉ vẽ phần nhìn thấy? Nếu vẽ cả phần ước lượng thì đánh</text>
+  <text x="508" y="242" fill="#334155" font-size="13">thuộc tính occluded=true thế nào?</text>
+  <text x="508" y="280" fill="#64748b" font-size="12">Đề xuất của người tạo: Vẽ ước lượng toàn thân + occluded=true.</text>
+  <text x="508" y="308" fill="#64748b" font-size="12">Tags: #pedestrian  #occluded</text>
+
+  <rect x="488" y="350" width="424" height="210" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="508" y="380" fill="#166534" font-size="15" font-weight="bold">Quyết định chính thức</text>
+  <text x="508" y="408" fill="#0f172a" font-size="13" font-weight="bold">Kết luận: Vẽ box bao phần nhìn thấy + phần ước lượng hợp lý.</text>
+  <text x="508" y="434" fill="#334155" font-size="13">Lý do: Đảm bảo model ADAS dự đoán đủ kích thước người</text>
+  <text x="508" y="454" fill="#334155" font-size="13">khi bị cột che; bắt buộc bật occluded=true.</text>
+  <text x="508" y="490" fill="#64748b" font-size="12">Reviewer: Trần Anh Văn · Ngày duyệt: 04/12/2026 · Guideline v1.0</text>
+  <rect x="508" y="508" width="180" height="34" rx="6" fill="#2563eb"/>
+  <text x="526" y="530" fill="#ffffff" font-size="13" font-weight="bold">Review quyết định</text>
+  <text x="700" y="530" fill="#64748b" font-size="11">(Chỉ hiện cho Reviewer)</text>
+</svg>
