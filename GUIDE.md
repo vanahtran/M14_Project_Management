@@ -68,9 +68,25 @@ T01 chỉ bàn giao phạm vi và tiêu chí, không xác nhận T04–T12 đã 
 4. Đặt dữ liệu mẫu trong `data/`, công cụ hỗ trợ trong `scripts/`, kiểm thử trong `tests/`. Thử nghiệm cá nhân dùng `work/`.
 5. Đẩy nhánh riêng lên remote rồi mở PR vào `product`, kèm cách kiểm tra để thành viên khác review. Chỉ merge vào `product` sau review; không push trực tiếp vào `product` hoặc `main`. Xem lệnh cụ thể trong [hướng dẫn GitHub](docs/GITHUB.md).
 
+## Thiết kế T05 — bản chờ review ngày 05/12/2026
+
+Minh đã soạn bộ tài liệu thiết kế để Hòa review và Tùng/Vũ đối chiếu trước khi triển khai. Đây là phương án được chọn trong bản T05, chưa phải xác nhận cả nhóm đã chốt hoặc T05 đã Done.
+
+Hòa và Tùng đọc trước [trang bàn giao T05 ngắn gọn](docs/T05_HANDOFF.md) để nắm endpoint dùng ngay, ranh giới module và các điểm cần phản hồi.
+
+| Tài liệu | Nội dung dùng để bàn giao |
+|---|---|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | FastAPI + SQLite + SQLAlchemy/Alembic; frontend HTML/CSS/JS cùng origin; auth, lưu ảnh, phân chia module và thứ tự tích hợp |
+| [DATA_MODEL.md](docs/DATA_MODEL.md) | ERD, trường/PK/FK, workflow, revision/release bất biến, mapping seed và dữ liệu KPI |
+| [API.md](docs/API.md) | DTO/request/response/lỗi, multipart upload, search/filter, quyền và hợp đồng review/release/reuse theo từng task |
+
+T05 chỉ thay đổi tài liệu. T09 mới triển khai API lưu/đọc case; Tùng triển khai review T10 theo model/auth thống nhất với Minh. Auth tối thiểu cần được bàn giao trước khi mở route review, T15 hoàn thiện phân quyền. T17/T18/T20 triển khai release/export/reuse theo các mốc đã giao; mô tả trong tài liệu không có nghĩa chức năng đã hoạt động.
+
+Điểm cần nhóm xác nhận: Hòa đối chiếu bốn màn hình và DTO; Tùng đối chiếu review/upload/snapshot; Vũ đối chiếu seed/nguồn ảnh/timing protocol; Văn xác nhận thứ tự bàn giao nếu ảnh hưởng lịch. Chưa có xác nhận thì không tự đánh dấu Done hoặc cập nhật nghiệm thu thay người khác.
+
 ## Cài đặt và chạy
 
-Repo hiện là khung thư mục và tài liệu, chưa có ứng dụng hoặc công nghệ được chốt. Vì vậy chưa có lệnh cài đặt, chạy hay test ứng dụng. Khi khởi tạo code, người phụ trách cần bổ sung phiên bản runtime, dependency, cấu hình môi trường, lệnh chạy và lệnh kiểm thử vào mục này.
+Repo hiện có tài liệu thiết kế và dữ liệu mẫu, chưa có mã nguồn ứng dụng. Phương án công nghệ được đề nghị chốt tại T05 nằm trong ARCHITECTURE; chưa có lệnh cài đặt, chạy hay test ứng dụng được kiểm chứng. T09 sẽ bổ sung phiên bản dependency đã kiểm, cấu hình môi trường, lệnh migration/chạy/test và cách lưu database/ảnh bền sau khi khởi tạo code. Không chạy các endpoint ví dụ trong API.md như thể server đã tồn tại.
 
 ## Tài liệu liên quan
 
