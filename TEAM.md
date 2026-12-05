@@ -26,6 +26,22 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 
 Đây là kế hoạch ước lượng; từng thành viên cần xác nhận thời gian thực tế ở tab Nhan su. Không tự đánh dấu xác nhận hoặc hoàn thành thay người khác.
 
+## T03 — Tiếp nhận xác nhận thực tế
+
+Đối chiếu ngày 05/12/2026: tab Nhan su vẫn ghi **Chưa xác nhận** cho cả 5 người ở tuần 1. Các giờ trên là ước lượng task; 12 giờ/người/tuần trong bảng chung là giả định công suất. Không coi việc có tên trong phân công là đã đồng ý.
+
+| Thành viên | Task tuần 1 | Giờ task dự kiến | Reviewer cho task của người này | Xác nhận vai trò/giờ/reviewer |
+|---|---|---:|---|---|
+| Trần Anh Văn | T01/T02/T03/T13 | 6 | Tùng | Chờ xác nhận và evidence |
+| Nguyễn Huy Thiên Hòa | T04/T08 | 10 | Văn (T04), Minh (T08) | Chờ xác nhận và evidence |
+| Đinh Hữu Minh | T05/T09 | 10 | Hòa | Chờ xác nhận và evidence |
+| Tạ Xuân Anh Vũ | T06/T11 | 10 | Văn | Chờ xác nhận và evidence |
+| Nguyễn Thế Tùng | T07/T10/T12 | 11 | Văn (T07/T12), Minh (T10) | Chờ xác nhận và evidence |
+
+Mỗi người trả lời đủ: “Tôi nhận [Task ID], xác nhận reviewer [tên], sẵn có [số giờ từng tuần], vướng/phụ thuộc [nếu có]”. Văn ghi người xác nhận, thời điểm, nguồn/link và điều chỉnh giờ nếu khác kế hoạch vào tab Nhan su; Tùng review T03 sau khi đủ 5 xác nhận. Không tự điền thay thành viên.
+
+Mỗi thành viên dùng một nhánh riêng theo tên mình, ví dụ `van`, `hoa`, `minh`, `vu`, `tung`, xuyên suốt các giai đoạn. Tạo lần đầu từ `product`; push nhánh riêng rồi mở PR vào `product`, không đưa thay đổi vào `main`. Khi người dùng yêu cầu chỉ làm cục bộ thì chưa push hay mở PR.
+
 ## Bắt đầu ngay
 
 | Thành viên | Task đầu tiên | Bàn giao trước khi code/tích hợp |
