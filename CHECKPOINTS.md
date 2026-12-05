@@ -19,6 +19,15 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 - T08/T09/T10 nối được tạo case → review; T12 dùng API thật để tạo → duyệt → tìm → mở lại CVAT, chạy theo GUIDE trên máy thành viên khác. TC01–TC05 được kiểm theo phạm vi triển khai.
 - T11 chốt protocol và đáp án tham chiếu trước pilot. T13 tổng hợp mốc 06/12 ở nơi lưu báo cáo riêng.
 
+### Ghi nhận cục bộ của Văn ngày 05/12
+
+- Làm trên nhánh `van`, chưa push phần việc của Văn.
+- Đã tổng hợp phạm vi T01 theo kế hoạch hiện có, giữ bản báo cáo khởi động T02 ngoài repo và tạo mẫu thu xác nhận T03 chưa điền.
+- Phần độc lập đã có: tài liệu phạm vi/luồng T01, lưu nguyên bản T02, đối chiếu phân công và mẫu xác nhận T03, danh mục bằng chứng và bản nháp đề nghị review cục bộ. Các đầu ra này chưa thay cho xác nhận hoặc nghiệm thu.
+- T13 đang chờ đầu vào T12; chưa hoàn thành báo cáo kết quả mốc hoặc xác nhận nghiệm thu.
+- Các đầu vào review T04/T06/T07/T11/T12 chưa được nhận trên checkout đã kiểm. Không kết luận tác giả chưa làm; không triển khai hoặc điền thay.
+- Không tự đặt giờ bàn giao/cam kết cho thành viên; chờ phản hồi thật. Chi tiết người/task/đầu vào đang chờ ở [WEEK1_HANDOFF.md](docs/WEEK1_HANDOFF.md).
+
 ## Tuần 2 · 07–13/12/2026 — Beta, guideline và export
 
 - **Trần Anh Văn:** [T25](CONG_VIEC.md#t25).
