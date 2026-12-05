@@ -3,9 +3,10 @@
 ## Nhận việc và review
 
 - Mỗi task có ID, đầu ra, owner, reviewer, hạn, phụ thuộc và tiêu chí nghiệm thu.
-- Làm việc trên nhánh riêng, ví dụ `codex/T01-case-search` hoặc nhánh theo quy ước của nhóm.
+- Tất cả thành viên bắt buộc tạo nhánh riêng từ `product` đã cập nhật. Tên nhánh tùy ý, không bắt buộc cú pháp, tiền tố, tên thành viên hoặc Task ID.
+- Đẩy nhánh riêng lên remote, sau đó mở PR vào `product` (base: `product`, compare: nhánh riêng). Không push trực tiếp vào `product` hoặc `main`.
 - Một PR giải quyết một thay đổi rõ ràng, kèm cách kiểm tra và bằng chứng.
-- Reviewer phải khác tác giả; chỉ merge sau khi đạt tiêu chí task.
+- Reviewer phải khác tác giả; chỉ merge vào `product` sau khi đạt tiêu chí task.
 
 ## Trạng thái
 

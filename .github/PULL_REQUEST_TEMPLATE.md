@@ -13,6 +13,7 @@ Bước thực hiện, dữ liệu thử và kết quả:
 Database / API / phân quyền / export / guideline:
 
 ## Checklist
+- [ ] Thay đổi được thực hiện trên nhánh riêng của thành viên; PR có base là `product`
 - [ ] Đáp ứng tiêu chí task
 - [ ] Đã kiểm luồng thành công và lỗi liên quan
 - [ ] Không chứa mật khẩu, token hoặc dữ liệu không được phép

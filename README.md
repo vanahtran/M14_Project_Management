@@ -20,18 +20,19 @@ git clone https://github.com/vanahtran/M14_Project_Management.git
 cd M14_Project_Management
 ```
 
-Nếu đã clone repo, lưu hoặc commit việc đang làm rồi cập nhật nhánh `main`:
+Nếu đã clone repo, lưu hoặc commit việc đang làm rồi cập nhật nhánh tích hợp `product`:
 
 ```bash
-git switch main
-git pull --ff-only origin main
+git fetch origin
+git switch product
+git pull --ff-only origin product
 ```
 
 ## Nhóm làm việc như thế nào?
 
 1. Xem [TEAM.md](TEAM.md) để biết phần phụ trách. Phân công hiện là dự kiến, cần cả nhóm xác nhận.
 2. Chọn việc từ [CONG_VIEC.md](CONG_VIEC.md), tạo issue bằng mẫu **Công việc M14**. Ghi Task ID, owner, reviewer, hạn và tiêu chí nghiệm thu.
-3. Từ `main` đã cập nhật, tạo nhánh theo task; ví dụ dưới đây dùng `T01`:
+3. Tất cả thành viên bắt buộc tạo nhánh riêng từ `product` đã cập nhật. Tên nhánh tùy ý, không bắt buộc cú pháp; tên dưới đây chỉ là ví dụ:
 
    ```bash
    git switch -c anhvan/T01-case-search
@@ -50,7 +51,7 @@ git pull --ff-only origin main
 
    Thay `<cac-file-thuoc-task>` bằng đường dẫn file thực tế, không nhập nguyên dấu `< >`.
 
-6. Trên GitHub, mở **Compare & pull request** vào `main`, liên kết issue, ghi cách kiểm tra và chọn reviewer khác tác giả. Sau review và merge, cập nhật lại `main` trước khi nhận task mới.
+6. Trên GitHub, mở **Compare & pull request**, chọn **base: `product`** và **compare: nhánh riêng của bạn**; liên kết issue, ghi cách kiểm tra và chọn reviewer khác tác giả. Sau review và merge vào `product`, cập nhật lại `product` trước khi nhận task mới. Mọi thành viên đều đẩy nhánh riêng lên remote rồi tích hợp vào `product` qua PR; không push trực tiếp vào `product` hoặc `main`.
 
 | Phần việc | Thư mục chính | Phụ trách dự kiến |
 |---|---|---|
