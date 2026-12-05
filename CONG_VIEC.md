@@ -12,6 +12,10 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 
 Đề xuất công nghệ: FastAPI/Python + SQLite ở backend, HTML/CSS/JavaScript thuần ở frontend. Khi T05 chốt phương án khác, cập nhật các đường dẫn trước khi bắt đầu code. Báo cáo, slide, video và log có dữ liệu cá nhân lưu ở nơi riêng; `work/` chỉ là file tạm trên máy, không được Git theo dõi.
 
+## Chuẩn bị phần việc của Văn trước 12:00 ngày 06/12
+
+Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `van`, chưa push; T13 đang chờ đầu vào T12, chưa có báo cáo kết quả mốc hoàn chỉnh. Xem [bộ bàn giao tuần 1](docs/WEEK1_HANDOFF.md): phạm vi T01 ở GUIDE.md, xác nhận T03 ở TEAM.md, báo cáo T02/T13 giữ ngoài repo. T04/T06/T07/T11/T12 là các đầu vào Văn review, không đổi owner sang Văn. Chỉ chốt Done sau evidence và review thực tế; không dùng prototype thay T12.
+
 ## Danh sách task
 
 - **Trần Anh Văn:** [T01](#t01), [T02](#t02), [T03](#t03), [T13](#t13), [T25](#t25), [T31](#t31), [T33](#t33).
