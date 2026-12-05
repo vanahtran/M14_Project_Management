@@ -1,0 +1,122 @@
+{
+  "_note": "Bộ câu hỏi tương đương cho T11, đã gắn đủ 10 ảnh scene độc lập trong data/pilot/images/.",
+  "baseline_set": [
+    {
+      "question_id": "Q_BASE_01",
+      "category": "false-positive-sign",
+      "image_ref": "data/pilot/images/pilot_q_01.jpg",
+      "prompt": "Trên ảnh có một biển báo người đi bộ và một người đi bộ thật đang đứng chờ ở vỉa hè. Cần gán nhãn pedestrian cho những đối tượng nào?",
+      "options": [
+        "A. Chỉ gán nhãn người đi bộ thật ở vỉa hè, bỏ qua hình trên biển báo",
+        "B. Gán nhãn cả người thật và hình người trên biển báo",
+        "C. Không gán nhãn cả hai"
+      ]
+    },
+    {
+      "question_id": "Q_BASE_02",
+      "category": "rider-vs-vehicle",
+      "image_ref": "data/pilot/images/pilot_q_02.jpg",
+      "prompt": "Có 2 người cùng đi trên 1 chiếc xe máy (1 người lái, 1 người ngồi sau). Bạn cần tạo bao nhiêu bounding box và gán nhãn gì?",
+      "options": [
+        "A. 1 box motorcycle bao cả xe và 2 người",
+        "B. 1 box motorcycle + 1 box rider gộp cả 2 người",
+        "C. 1 box motorcycle + 2 box rider riêng cho từng người"
+      ]
+    },
+    {
+      "question_id": "Q_BASE_03",
+      "category": "occlusion",
+      "image_ref": "data/pilot/images/pilot_q_03.jpg",
+      "prompt": "Một chiếc xe buýt bị cột đèn mảnh che cắt ngang thân (vẫn thấy rõ 2 đầu và thân xe). Cách vẽ box đúng là gì?",
+      "options": [
+        "A. Tách thành 2 box bus ở hai bên cột đèn",
+        "B. Vẽ 1 box bus duy nhất nối liền qua phần bị che hẹp",
+        "C. Bỏ qua không vẽ vì bị che khuất"
+      ]
+    },
+    {
+      "question_id": "Q_BASE_04",
+      "category": "truncation",
+      "image_ref": "data/pilot/images/pilot_q_04.jpg",
+      "prompt": "Một người đi bộ đang bước vào khung hình ở sát mép trái, chỉ thấy nửa thân phải. Cần xử lý thế nào?",
+      "options": [
+        "A. Không vẽ vì không thấy đủ toàn thân",
+        "B. Vẽ box pedestrian ôm sát phần nhìn thấy tới đúng mép ảnh",
+        "C. Kéo box vượt ra ngoài mép ảnh để ước lượng phần bị mất"
+      ]
+    },
+    {
+      "question_id": "Q_BASE_05",
+      "category": "cargo-and-glare",
+      "image_ref": "data/pilot/images/pilot_q_05.jpg",
+      "prompt": "Ban đêm, một xe ô tô bật đèn pha gây chói sáng mạnh ở đầu xe. Box car nên vẽ đến đâu?",
+      "options": [
+        "A. Bao luôn cả vùng quầng sáng đèn pha hắt ra phía trước",
+        "B. Chỉ ôm sát thân xe thực tế, không tính quầng sáng",
+        "C. Chỉ vẽ phần đuôi xe không bị chói"
+      ]
+    }
+  ],
+  "pilot_set": [
+    {
+      "question_id": "Q_PILOT_01",
+      "category": "false-positive-sign",
+      "image_ref": "data/pilot/images/pilot_q_06.jpg",
+      "related_case_id": "ADAS-006",
+      "prompt": "Ảnh giao lộ có hình người in trên bảng hiệu đứng bên lề đường và 1 người đang chạy qua vạch kẻ đường (hơi nhòe). Xử lý thế nào?",
+      "options": [
+        "A. Chỉ vẽ pedestrian cho người thật đang qua đường, bỏ qua hình trên bảng hiệu",
+        "B. Vẽ cả hai vì đều có dáng người",
+        "C. Bỏ qua người đang chạy vì bị nhòe chuyển động"
+      ]
+    },
+    {
+      "question_id": "Q_PILOT_02",
+      "category": "rider-vs-vehicle",
+      "image_ref": "data/pilot/images/pilot_q_07.jpg",
+      "related_case_id": "ADAS-010",
+      "prompt": "Một shipper đeo ba lô giao hàng lớn trên lưng, đang ngồi trên xe máy đỗ bên lề đường. Gán nhãn thế nào?",
+      "options": [
+        "A. Gán shipper là pedestrian vì xe đang đỗ",
+        "B. Gán 1 box motorcycle cho xe và 1 box rider bao gồm cả ba lô trên lưng shipper",
+        "C. Tách ba lô thành box cargo riêng, shipper là rider"
+      ]
+    },
+    {
+      "question_id": "Q_PILOT_03",
+      "category": "occlusion",
+      "image_ref": "data/pilot/images/pilot_q_08.jpg",
+      "related_case_id": "ADAS-004",
+      "prompt": "Người đi bộ đứng trên vỉa hè bị thân cây mảnh che dọc giữa người (mỗi bên vẫn thấy rõ nửa thân). Vẽ mấy box?",
+      "options": [
+        "A. 2 box pedestrian cho 2 nửa người",
+        "B. 1 box pedestrian thống nhất nối 2 phần nhìn thấy",
+        "C. Không vẽ vì bị cây che"
+      ]
+    },
+    {
+      "question_id": "Q_PILOT_04",
+      "category": "truncation",
+      "image_ref": "data/pilot/images/pilot_q_09.jpg",
+      "related_case_id": "ADAS-009",
+      "prompt": "Ô tô phía trước bị taplo xe mình che mất phần bánh và cản dưới (nhìn qua kính lái). Cạnh dưới box car đặt ở đâu?",
+      "options": [
+        "A. Dừng đúng tại đường viền taplo che khuất",
+        "B. Ước lượng kéo xuống sát đáy ảnh",
+        "C. Không vẽ xe bị che phần bánh"
+      ]
+    },
+    {
+      "question_id": "Q_PILOT_05",
+      "category": "cargo-and-glare",
+      "image_ref": "data/pilot/images/pilot_q_10.jpg",
+      "related_case_id": "ADAS-007",
+      "prompt": "Xe máy chở sọt hàng nhựa gắn cố định ở yên sau. Sọt hàng tính vào box nào?",
+      "options": [
+        "A. Tính vào box rider",
+        "B. Tính vào box motorcycle",
+        "C. Bỏ qua sọt hàng không bao vào box nào"
+      ]
+    }
+  ]
+}

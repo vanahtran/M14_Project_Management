@@ -1,0 +1,539 @@
+{
+  "_schema_note": "Bản nháp mở rộng 30 case cho T16. Tên trường sẽ đối chiếu lại theo schema chính thức từ T05 (Minh) trước khi import.",
+  "cases": [
+    {
+      "case_id": "ADAS-001",
+      "title": "Biển báo hình người đi bộ và người đi xe đạp bị cột che",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_01.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_001",
+      "tags": [
+        "pedestrian",
+        "bicycle",
+        "rider",
+        "occlusion",
+        "false-positive-sign"
+      ],
+      "question": "Hình người màu đen trên biển báo giao thông màu xanh bên phải có gán nhãn pedestrian không? Và người đi xe đạp bị cột đèn che một phần ở góc phải xử lý như thế nào?",
+      "reference_answer": "1) Không gán nhãn pedestrian cho hình người trên biển báo giao thông (R04). 2) Với người đi xe đạp bên phải bị cột che nhẹ phần bánh/chân, vẫn tách thành 1 box rider và 1 box bicycle bao phần nhìn thấy (R02, quy tắc occlusion).",
+      "guideline_ref": "R02, R04",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-002",
+      "title": "Đoàn người đi xe đạp chồng lấn và người đi bộ bị cắt mép phải",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_02.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_002",
+      "tags": [
+        "bicycle",
+        "rider",
+        "pedestrian",
+        "occlusion",
+        "truncation"
+      ],
+      "question": "Khi nhiều người đi xe đạp đi thành cụm chồng lấn lên nhau và có một người đi bộ ở mép phải bị cắt một phần chân/vai, cần vẽ box như thế nào?",
+      "reference_answer": "1) Với cụm xe đạp, tách từng cặp rider và bicycle cho các đối tượng nhìn rõ ranh giới ở hàng đầu/giữa; những xe phía sau bị che >80% không đoán bừa. 2) Người đi bộ ở mép phải bị cắt vẫn vẽ 1 box pedestrian ôm sát tới đúng mép ảnh (quy tắc truncation).",
+      "guideline_ref": "R01, R02, Occlusion, Truncation",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-003",
+      "title": "Nhiều người (gia đình 4 người) ngồi trên cùng một xe máy",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_03.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_003",
+      "tags": [
+        "motorcycle",
+        "rider",
+        "multi-rider",
+        "occlusion"
+      ],
+      "question": "Có 4 người cùng ngồi trên 1 xe máy ở giữa ảnh. Nên vẽ 1 box rider gộp chung cả 4 người hay tách 4 box rider riêng biệt?",
+      "reference_answer": "Vẽ 1 box motorcycle cho chiếc xe, và tách 4 box rider riêng cho từng người vì đầu và thân của cả 4 người đều nhận diện được ranh giới rõ ràng (R02).",
+      "guideline_ref": "R02, V04",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-004",
+      "title": "Ban đêm chói đèn pha và người đứng sau cột biển báo",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_04.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_004",
+      "tags": [
+        "car",
+        "pedestrian",
+        "night",
+        "glare",
+        "occlusion"
+      ],
+      "question": "Xe ô tô ngược chiều bật đèn pha gây chói sáng vùng đầu xe thì box car có bao quát quầng sáng không? Nhóm người đứng bên lề phải bị cột biển báo che dọc thân vẽ thế nào?",
+      "reference_answer": "1) Box car chỉ ôm sát thân xe thực tế, không mở rộng theo quầng sáng đèn pha. 2) Nhóm người bên phải vẫn tách từng box pedestrian cho các người thấy ≥20% cơ thể; người bị cột che chia đôi vẫn giữ 1 box thống nhất nối 2 phần nhìn thấy.",
+      "guideline_ref": "R01, V01, Tight Box, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-005",
+      "title": "Xe buýt bị tán cây che khuất giữa thân và người ở rất xa",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_05.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_005",
+      "tags": [
+        "bus",
+        "pedestrian",
+        "occlusion",
+        "small-object"
+      ],
+      "question": "Xe buýt màu xanh trắng bị thân cây cọ che cắt ngang giữa thân có tách thành 2 box không? Các chấm nhỏ là người nằm/đi trên bãi biển phía xa có gán nhãn pedestrian không?",
+      "reference_answer": "1) Xe buýt vẽ 1 box bus duy nhất nối liền qua phần bị thân cây che hẹp vì rõ ràng là cùng một thân xe (V03). 2) Các chấm người rất nhỏ trên bãi biển (<12px và nằm ngoài khu vực giao thông) không gán nhãn (quy tắc kích thước tối thiểu).",
+      "guideline_ref": "V03, Small Objects",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-006",
+      "title": "Giao lộ ban đêm, người đi bộ bị nhòe chuyển động và biển báo người",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_06.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_006",
+      "tags": [
+        "pedestrian",
+        "night",
+        "motion-blur",
+        "false-positive-sign"
+      ],
+      "question": "Người đang băng qua đường phía trước ô tô trắng bị nhòe do motion blur có vẽ box không? Hình người màu đen trên biển báo vàng lớn bên phải có vẽ không?",
+      "reference_answer": "1) Người đang băng qua đường dù bị nhòe vẫn nhận diện rõ dáng người và vị trí trên lòng đường nên vẫn vẽ box pedestrian. 2) Hình người trên biển báo vàng không gán nhãn (R04).",
+      "guideline_ref": "R01, R04",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-007",
+      "title": "Xe máy chở giỏ hàng lớn và hàng xe máy đỗ sát vỉa hè",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_07.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_007",
+      "tags": [
+        "motorcycle",
+        "rider",
+        "cargo",
+        "parked-row"
+      ],
+      "question": "Chiếc xe máy màu đỏ ở tiền cảnh gắn giỏ nhựa trắng lớn phía sau thì giỏ hàng thuộc box motorcycle hay box rider? Hàng xe máy đỗ dọc vỉa hè bên phải xử lý sao?",
+      "reference_answer": "1) Giỏ hàng gắn cố định trên yên sau xe tính vào box motorcycle (không tính vào rider). 2) Hàng xe máy đỗ vỉa hè: tách riêng từng xe ở đầu hàng còn rõ khung; các xe bị che khuất >80% phía trong không đoán bừa (V06).",
+      "guideline_ref": "R02, V04, V06",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-008",
+      "title": "Đường nhiều làn, xe bán tải có thùng bạt và xe máy cắt mép trái",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_08.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_008",
+      "tags": [
+        "truck",
+        "car",
+        "motorcycle",
+        "truncation",
+        "small-object"
+      ],
+      "question": "Xe bán tải lắp thùng khung bạt cao ở làn bên phải phân loại là car hay truck? Xe máy đang đi vào mép trái khung hình có vẽ không?",
+      "reference_answer": "1) Xe bán tải có thùng chở hàng kín/bạt cao cỡ lớn xếp vào nhóm truck (hoặc pickup-truck theo cấu hình batch, thống nhất trong V02). 2) Xe máy và người lái ở mép trái thấy gần như trọn vẹn nên vẫn vẽ đủ rider + motorcycle sát mép ảnh.",
+      "guideline_ref": "V02, R02, Truncation",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-009",
+      "title": "Ô tô nhìn qua kính chắn gió mờ nước mưa và bị cắt bởi taplo",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_09.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_009",
+      "tags": [
+        "car",
+        "rain",
+        "blur",
+        "truncation"
+      ],
+      "question": "Hai chiếc ô tô phía trước bị mờ do giọt nước mưa trên kính và phần thân dưới bị taplo xe mình che khuất thì có vẽ box car không?",
+      "reference_answer": "Vẫn vẽ 2 box car cho 2 xe ở tiền cảnh vì đường viền thân xe, đèn hậu và kính xe còn nhận diện rõ; cạnh dưới của box dừng ngay tại ranh giới taplo che khuất (không kéo xuống dưới taplo).",
+      "guideline_ref": "V01, Occlusion, Truncation",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-010",
+      "title": "Shipper đeo túi giao hàng lớn ngồi trên xe máy đỗ ban đêm",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_10.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_01_FRAME_010",
+      "tags": [
+        "motorcycle",
+        "rider",
+        "cargo",
+        "night"
+      ],
+      "question": "Tài xế giao hàng mặc áo cam đeo ba lô/thùng xanh lớn trên lưng khi đang ngồi trên xe máy đỗ lề phải: thùng xanh tính vào rider hay motorcycle? Xe đang đỗ nhưng có người ngồi trên thì người đó là pedestrian hay rider?",
+      "reference_answer": "1) Vì tài xế đang ngồi trực tiếp trên yên xe máy ở tư thế điều khiển/chờ, gán nhãn người là rider (không phải pedestrian). 2) Thùng giao hàng đeo trên vai/lưng người tính vào box rider (tương tự ba lô ở R01); nếu thùng gắn cố định vào đuôi xe mới tính vào motorcycle.",
+      "guideline_ref": "R01, R02, V04",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-011",
+      "title": "Người đi bộ qua vạch kẻ đường che khuất nhau một phần",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_11.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_011",
+      "tags": [
+        "pedestrian",
+        "crosswalk",
+        "occlusion"
+      ],
+      "question": "Khi hai người đi bộ đi sát nhau qua vạch kẻ đường và người phía sau bị che 40% thân, có gộp chung 1 box pedestrian không?",
+      "reference_answer": "Không gộp. Tách thành 2 box pedestrian riêng biệt vì phần đầu và thân nhìn thấy của cả hai đều >=20% và nhận diện rõ ranh giới.",
+      "guideline_ref": "R01, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-012",
+      "title": "Đường ướt phản chiếu mạnh xe ô tô và xe tải bị che phía sau",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_12.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_012",
+      "tags": [
+        "car",
+        "truck",
+        "reflection",
+        "rain",
+        "occlusion"
+      ],
+      "question": "Mặt đường ướt tạo bóng phản chiếu rõ của các xe và đèn pha, đồng thời xe tải trắng bên trái bị xe bán tải/SUV che một phần đầu: xử lý bóng phản chiếu và xe bị che thế nào?",
+      "reference_answer": "1) Không gán nhãn cho hình phản chiếu của xe và cột đèn trên mặt đường ướt (R05). 2) Xe tải trắng bị che vẫn thấy >=20% thùng xe nên vẽ box truck ôm phần nhìn thấy.",
+      "guideline_ref": "R05, V02, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-013",
+      "title": "Đám đông người đi bộ ở vạch qua đường đô thị",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_13.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_013",
+      "tags": [
+        "pedestrian",
+        "crowd",
+        "occlusion"
+      ],
+      "question": "Tại vạch qua đường đông người, các người đi bộ ở hàng sau chỉ lộ đầu và vai trên 15px thì xử lý thế nào?",
+      "reference_answer": "Vẽ box pedestrian cho từng người còn xác định được vị trí đầu/vai tách biệt; các cụm quá xa/nhòe không phân biệt được ranh giới từng người thì không đoán bừa.",
+      "guideline_ref": "R01, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-014",
+      "title": "Người đi bộ bị cắt mép dưới và che bởi xe đỗ",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_14.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_014",
+      "tags": [
+        "pedestrian",
+        "car",
+        "truncation",
+        "occlusion"
+      ],
+      "question": "Người đi bộ đi ngang qua phía sau xe đang đỗ (bị che từ thắt lưng trở xuống) thì vẽ box đến đâu?",
+      "reference_answer": "Vẽ box pedestrian ôm phần nhìn thấy từ đỉnh đầu xuống tới đúng mép trên của thân xe che khuất, không kéo xuyên qua thân xe.",
+      "guideline_ref": "R01, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-015",
+      "title": "Phố đông người đi bộ cầm túi và xe đỗ ven đường",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_15.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_015",
+      "tags": [
+        "pedestrian",
+        "car",
+        "parked-row"
+      ],
+      "question": "Người đi bộ xách túi lớn ngang hông thì box pedestrian có bao gồm cả túi xách không?",
+      "reference_answer": "Có bao gồm túi xách/ba lô đang mang sát người nếu gắn liền với dáng người; không kéo rộng ra khoảng trống xung quanh.",
+      "guideline_ref": "R01, Tight Box",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-016",
+      "title": "Xe tải bán hàng (food truck) đỗ cạnh người xếp hàng",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_16.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_016",
+      "tags": [
+        "truck",
+        "pedestrian",
+        "occlusion"
+      ],
+      "question": "Xe tải bán hàng mở cửa hông có mái che nhô ra và người đứng sát bên: phân loại xe là car hay truck? Mái che mở có tính vào box không?",
+      "reference_answer": "Phân loại là truck (xe tải chuyên dụng). Box truck bao gồm phần mái che gắn liền vào thân xe đang mở cố định.",
+      "guideline_ref": "V02, Tight Box",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-017",
+      "title": "Kẹt xe nhiều làn có xe máy xen kẽ giữa các ô tô",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_17.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_017",
+      "tags": [
+        "motorcycle",
+        "rider",
+        "car",
+        "occlusion"
+      ],
+      "question": "Xe máy lách giữa 2 ô tô chỉ lộ phần đầu xe và mũ bảo hiểm người lái (>=25%) thì có vẽ đủ 2 box rider và motorcycle không?",
+      "reference_answer": "Có. Vẽ 1 box rider và 1 box motorcycle ôm sát phần nhìn thấy được của từng đối tượng.",
+      "guideline_ref": "R02, V04, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-018",
+      "title": "Ngã tư tắc nghẽn nhiều lớp xe chồng lấn",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_18.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_018",
+      "tags": [
+        "car",
+        "bus",
+        "occlusion",
+        "small-object"
+      ],
+      "question": "Ở ngã tư kẹt xe nhìn từ góc rộng, các ô tô ở hàng thứ 3-4 bị che >80% chỉ lộ nóc xe có vẽ box car không?",
+      "reference_answer": "Không vẽ nếu bị che >80% và chỉ thấy một mảnh nóc xe không xác định được ranh giới thân xe.",
+      "guideline_ref": "Occlusion, V06",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-019",
+      "title": "Dòng xe nối đuôi nhau ở cự ly xa trên đường thẳng",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_19.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_019",
+      "tags": [
+        "car",
+        "truck",
+        "small-object"
+      ],
+      "question": "Các chấm xe ở rất xa cuối đường có kích thước nhỏ hơn 12px có bắt buộc vẽ box không?",
+      "reference_answer": "Không bắt buộc. Chỉ gán nhãn các xe có kích thước >=12-15px và phân biệt rõ loại phương tiện.",
+      "guideline_ref": "Small Objects",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-020",
+      "title": "Xe buýt nối toa (articulated bus) và màn hình LED lớn có hình người",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_20.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_020",
+      "tags": [
+        "bus",
+        "false-positive-sign",
+        "reflection",
+        "pedestrian"
+      ],
+      "question": "1) Xe buýt dài 2 toa nối nhau bằng khớp mềm giữa thân vẽ 1 box bus hay tách 2 box? 2) Màn hình LED lớn trên tòa nhà chiếu hình người rõ nét có gán nhãn pedestrian không?",
+      "reference_answer": "1) Vẽ 1 box bus duy nhất cho toàn bộ xe buýt nối toa. 2) Không gán nhãn hình người trên màn hình LED/biển quảng cáo (R04).",
+      "guideline_ref": "V03, R04",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-021",
+      "title": "Vũng nước trên làn xe đạp phản chiếu hình người và xe",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_21.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_021",
+      "tags": [
+        "reflection",
+        "pedestrian",
+        "bicycle"
+      ],
+      "question": "Hình phản chiếu của người đi xe đạp hoặc ô tô in xuống vũng nước trên mặt đường có vẽ box không?",
+      "reference_answer": "Tuyệt đối không vẽ box cho ảnh phản chiếu dưới vũng nước hoặc trên mặt kính.",
+      "guideline_ref": "R05",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-022",
+      "title": "Người đi xe đạp mặc áo 2 màu trên đường hẹp không vạch làn",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_22.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_022",
+      "tags": [
+        "bicycle",
+        "rider",
+        "small-object"
+      ],
+      "question": "Người đi xe đạp đang di chuyển ra xa ở cự ly trung bình, lưng áo chia 2 mảng màu trắng-xanh: tách rider và bicycle thế nào để không bị mất phần chân/yên xe?",
+      "reference_answer": "Vẽ 1 box rider ôm toàn thân người (từ mũ bảo hiểm xuống hết bàn chân) và 1 box bicycle ôm toàn bộ khung xe + 2 bánh; hai box giao nhau phần thân giữa là hợp lệ.",
+      "guideline_ref": "R02, V05",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-023",
+      "title": "Ngã tư cực đông đúc: hàng chục xe máy, ô dù và người đi bộ chồng lấn",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_23.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_023",
+      "tags": [
+        "motorcycle",
+        "rider",
+        "pedestrian",
+        "crowd",
+        "occlusion"
+      ],
+      "question": "Tại ngã tư hỗn hợp cực kỳ đông đúc, nhiều xe máy gắn ô che nắng lớn và người ngồi sau chồng lấn nhau: mức độ tách box xử lý thế nào?",
+      "reference_answer": "Ưu tiên tách từng cặp rider + motorcycle và pedestrian ở tiền cảnh/trung cảnh còn rõ ranh giới (>=20%); cụm ở rất xa phía sau bị che >80% thì không đoán bừa. Ô che gắn trên xe tính vào box xe.",
+      "guideline_ref": "R01, R02, V04, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-024",
+      "title": "Làn xe đạp cắt gần với xe đạp bị cắt nửa khung",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_24.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_024",
+      "tags": [
+        "bicycle",
+        "truncation"
+      ],
+      "question": "Xe đạp ở sát mép ảnh chỉ còn thấy 1 bánh và phần ghi-đông (>=25% xe) có vẽ box bicycle không?",
+      "reference_answer": "Có. Vẽ box bicycle ôm phần nhìn thấy tới đúng mép ảnh theo quy tắc truncation.",
+      "guideline_ref": "V05, Truncation",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-025",
+      "title": "Người đi xe đạp mặc áo phản quang qua trụ đếm",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_25.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_025",
+      "tags": [
+        "bicycle",
+        "rider",
+        "occlusion"
+      ],
+      "question": "Người đi xe đạp đội mũ bảo hiểm và đeo ba lô đi qua sau trụ đếm thấp: mũ bảo hiểm và ba lô có nằm trong box rider không?",
+      "reference_answer": "Có. Box rider bao toàn bộ người lái gồm mũ bảo hiểm và ba lô đang đeo.",
+      "guideline_ref": "R01, R02",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-026",
+      "title": "Người ngồi xe lăn di chuyển trên vỉa hè cạnh làn đường và xe cắt mép trái",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_26.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_026",
+      "tags": [
+        "pedestrian",
+        "wheelchair",
+        "truncation",
+        "car"
+      ],
+      "question": "1) Người ngồi trên xe lăn đi trên vỉa hè sát lòng đường gán nhãn thế nào (chỉ người hay bao cả xe lăn)? 2) Xe ô tô ở sát mép trái chỉ lộ đuôi xe có vẽ không?",
+      "reference_answer": "1) Vẽ 1 box pedestrian bao trọn cả người ngồi và chiếc xe lăn (xe lăn không tính là phương tiện cơ giới, R06). 2) Đuôi xe bên trái thấy đủ đèn hậu/cản sau (>=20%) nên vẫn vẽ box car sát mép trái.",
+      "guideline_ref": "R06, V01, Truncation",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-027",
+      "title": "Người đi bộ cầm ô xanh qua đường trời mưa che khuất người đi cùng",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_27.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_027",
+      "tags": [
+        "pedestrian",
+        "umbrella",
+        "rain",
+        "occlusion",
+        "truncation"
+      ],
+      "question": "1) Chiếc ô màu xanh người đi bộ đang cầm có nằm trong box pedestrian không? 2) Xe ô tô trắng phía sau bị cắt nửa thân ở mép phải xử lý sao?",
+      "reference_answer": "1) Ô cầm tay đang che trực tiếp trên đầu người tính vào box pedestrian của người cầm ô; người đi cạnh bị vành ô che phần đầu vẫn vẽ box pedestrian riêng cho phần thân nhìn thấy. 2) Xe trắng cắt mép phải vẽ box car sát mép ảnh.",
+      "guideline_ref": "R01, V01, Occlusion, Truncation",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-028",
+      "title": "Đêm tối ánh sáng yếu: người mặc đồ tối gần hàng rào và người bị cột che",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_28.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_028",
+      "tags": [
+        "pedestrian",
+        "night",
+        "low-light",
+        "occlusion"
+      ],
+      "question": "Ban đêm rất tối, có một người mặc đồ tối đứng sát hàng rào bên phải khó thấy và một người trên vỉa hè bên trái bị biển báo trạm xe buýt che một phần: có vẽ box pedestrian cho cả hai không?",
+      "reference_answer": "Có. Cả hai đối tượng vẫn nhận diện được dáng người thực tế (>=20% thân) nên đều vẽ box pedestrian ôm sát phần nhìn thấy được.",
+      "guideline_ref": "R01, Occlusion",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-029",
+      "title": "Xe tải lớn có hình quảng cáo khổ lớn trên thùng xe",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_29.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_029",
+      "tags": [
+        "truck",
+        "false-positive-sign"
+      ],
+      "question": "Thùng xe tải có in hình nhân vật/người rất lớn và rõ nét: có vẽ box pedestrian lên thùng xe không?",
+      "reference_answer": "Không. Hình ảnh in trên thân xe tải/xe buýt là hình 2D giả, không phải người thật (R04).",
+      "guideline_ref": "R04, V02",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    },
+    {
+      "case_id": "ADAS-030",
+      "title": "Xe tải trang trí đèn LED rực rỡ ban đêm",
+      "project": "ADAS-2D-Street",
+      "image_path": "data/images/adas_case_30.jpg",
+      "cvat_link": "TBD_PENDING_T07_JOB_02_FRAME_030",
+      "tags": [
+        "truck",
+        "night",
+        "glare"
+      ],
+      "question": "Xe tải gắn đèn trang trí phát sáng rực rỡ ban đêm gây lóa nhẹ viền thùng xe: xác định biên box như thế nào?",
+      "reference_answer": "Bám theo khung viền thực tế của đầu xe và thùng xe, không mở rộng box ra vùng quầng sáng đèn LED.",
+      "guideline_ref": "V02, Tight Box",
+      "status": "draft_for_review",
+      "created_by": "Tạ Xuân Anh Vũ"
+    }
+  ]
+}
