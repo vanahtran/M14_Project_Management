@@ -213,6 +213,10 @@
     return parseCvatUrl(input, options).ok;
   }
 
+  function isCvatPlaceholder(input) {
+    return typeof input === "string" && PLACEHOLDER_VALUE.test(input.trim());
+  }
+
   function getCvatFrame(input, options) {
     var info = parseCvatUrl(input, options);
     return info.ok ? info.frame : null;
@@ -257,6 +261,7 @@
     REASONS: REASONS,
     parseCvatUrl: parseCvatUrl,
     isValidCvatUrl: isValidCvatUrl,
+    isCvatPlaceholder: isCvatPlaceholder,
     getCvatFrame: getCvatFrame,
     getCvatJobId: getCvatJobId,
     formatCvatLabel: formatCvatLabel,

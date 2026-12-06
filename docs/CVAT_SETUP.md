@@ -145,7 +145,57 @@ Các giá trị này **không phải URL** và không được mở như hyperli
 - Reviewer không được approve case nếu chưa có `cvat_url` thật (theo T05/T10).
 - T07 điền link thật vào bảng bằng chứng bên dưới và cập nhật seed/importer khi có.
 
-## 7. Bằng chứng kiểm ba link thật
+## 7. Đối chiếu với các nhánh đã có
+
+Phần này là hợp đồng ghép T07 với frontend của Hòa, API của Minh và seed của Vũ. `cvat-link.js` chỉ là helper phía client; backend vẫn phải kiểm lại.
+
+### 7.1. Nhánh `hoa` — frontend
+
+`src/frontend/js/cases.js` đang có hàm local `isValidCvatUrl(url)` và gọi ở form tạo case lẫn trang chi tiết. `src/frontend/js/api.js` chứa ba URL mock. Khi ghép, nạp helper trước và thay hàm local:
+
+```html
+<script src="js/cvat-link.js"></script>
+<script src="js/api.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/app.js"></script>
+```
+
+```js
+// Thay thân hàm local bằng một dòng:
+function isValidCvatUrl(url) {
+  return M14CvatLink.isValidCvatUrl(url);
+}
+```
+
+- Dùng `M14CvatLink.parseCvatUrl(url)` để lấy `reason`/`message` thay cho thông báo chung.
+- Dùng `M14CvatLink.createCvatAnchor(url)` cho nút “Mở trên CVAT”; không tự ghép `href` từ chuỗi.
+- Ba URL mock trong `js/api.js` của Hòa (`tasks/12/jobs/42?frame=185`, `tasks/12/jobs/45?frame=92`, `tasks/14/jobs/41?frame=304`) đã có test pass.
+- Không sửa `cases.js` trong PR T07; Hòa hoặc T12 ghép sau khi cả hai nhánh vào `product`.
+
+### 7.2. Nhánh `minh` — API T05
+
+| Input | Helper | Trạng thái API |
+|---|---|---|
+| `null`/rỗng | `EMPTY` | `missing` |
+| `TBD_PENDING_T07...` | `PLACEHOLDER` | `pending_verification` |
+| URL đúng cấu trúc + host | `ok: true` | `provided` |
+| URL sai | `ok: false` + `reason` | trả `422`, không lưu |
+
+- API dùng `cvat_url` và `cvat_link_status`; helper không tự ghi DB.
+- Backend dùng `CVAT_ALLOWED_HOSTS`; helper không thay kiểm tra server.
+- `provided` chỉ xác nhận đúng cấu trúc/allowlist, không xác nhận đã mở đúng frame.
+
+### 7.3. Nhánh `vu` — seed
+
+- 30 `cvat_link` hiện là placeholder; `M14CvatLink.isCvatPlaceholder(value)` nhận diện.
+- Importer map placeholder → `cvat_url=null`, `cvat_link_status=pending_verification`, giữ raw trong `import_metadata`.
+- Test `test_seed_placeholders_are_rejected` bảo đảm không placeholder nào bị hiển thị thành hyperlink.
+
+### 7.4. `product`
+
+Helper mới nằm trên nhánh `tung`/PR #4, chưa có trên `product`. Sau khi merge, Hòa/T12 chỉ cần nạp `cvat-link.js` và thay hàm local; không cần đổi cấu trúc dữ liệu `cvat_url`.
+
+## 8. Bằng chứng kiểm ba link thật
 
 Ba dòng dưới đây là **điều kiện bắt buộc** của T07. Chỉ điền sau khi mở link trên CVAT và đối chiếu đúng job/frame với case. Không dùng các URL tổng hợp trong test để thay thế.
 
@@ -159,7 +209,7 @@ Gợi ý vị trí theo placeholder nguồn: ADAS-001 (job 01, frame 001), ADAS-
 
 Khi điền, ghi kèm một trong các evidence sau: ảnh chụp màn hình CVAT có URL/frame, video ngắn, hoặc ghi chú thời điểm kiểm. Không commit ảnh chụp chứa dữ liệu nhạy cảm vào repo; để trong thư mục báo cáo riêng nếu cần.
 
-## 8. Test tự động
+## 9. Test tự động
 
 Yêu cầu: Python 3 và Node.js (để chạy trực tiếp helper JavaScript).
 
@@ -167,7 +217,7 @@ Yêu cầu: Python 3 và Node.js (để chạy trực tiếp helper JavaScript).
 python -m unittest discover -s tests -p "test_cvat_links.py" -v
 ```
 
-Test hiện có 9 nhóm kiểm tra:
+Test hiện có 11 nhóm kiểm tra:
 
 - 3 vị trí hợp lệ khác nhau (task/job/frame, job-only, host cấu hình).
 - Frame trong hash của link cũ.
@@ -177,21 +227,23 @@ Test hiện có 9 nhóm kiểm tra:
 - `getCvatFrame`/`getCvatJobId` trả `null` với link lỗi.
 - Helper không gọi mạng (`fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`).
 - Toàn bộ placeholder `TBD_PENDING_T07_...` hiện có trong seed bị từ chối và không tạo nhãn hyperlink.
+- Ba URL mock của nhánh `hoa` được chấp nhận.
+- `isCvatPlaceholder` nhận diện đúng placeholder seed và không nhầm URL hợp lệ.
 
-Các URL trong test là URL tổng hợp; test **không** chứng minh một job CVAT thật mở đúng. Bằng chứng thật nằm ở mục 7.
+Các URL trong test là URL tổng hợp; test **không** chứng minh một job CVAT thật mở đúng. Bằng chứng thật nằm ở mục 8.
 
-## 9. Checklist T07
+## 10. Checklist T07
 
 - [x] Tài liệu cấu trúc link job/frame và allowlist.
 - [x] Helper kiểm tra/hiển thị link, không gọi API CVAT.
 - [x] Test cho link hợp lệ, link lỗi và placeholder.
-- [ ] Ba link CVAT thật mở đúng job/frame (mục 7).
+- [ ] Ba link CVAT thật mở đúng job/frame (mục 8).
 - [ ] Reviewer Trần Anh Văn xác nhận.
 - [ ] Cập nhật evidence/TC03 khi có link thật.
 
-## 10. Giới hạn và việc cần phối hợp
+## 11. Giới hạn và việc cần phối hợp
 
 - Helper không xác nhận link “mở đúng frame” — chỉ kiểm tra cấu trúc. Việc mở và đối chiếu phải làm thủ công.
 - Nếu CVAT đổi format URL, cập nhật `TASK_JOB_PATH`/`JOB_ONLY_PATH`, test và tài liệu này.
 - Backend T09/T10 phải validate lại bằng allowlist; không tin kết quả từ client.
-- Khi có 3 link thật, cập nhật bảng mục 7, chụp evidence và nhờ Văn review trước khi đánh dấu Done.
+- Khi có 3 link thật, cập nhật bảng mục 8, chụp evidence và nhờ Văn review trước khi đánh dấu Done.

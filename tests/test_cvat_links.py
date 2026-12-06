@@ -89,6 +89,30 @@ class CvatLinkTests(unittest.TestCase):
         self.assertTrue(result["ok"], result)
         self.assertEqual(99, result["frame"])
 
+    def test_frontend_mock_urls_from_hoa_branch_are_supported(self):
+        urls = [
+            "https://app.cvat.ai/tasks/12/jobs/42?frame=185",
+            "https://app.cvat.ai/tasks/12/jobs/45?frame=92",
+            "https://app.cvat.ai/tasks/14/jobs/41?frame=304",
+        ]
+
+        results = run_helper("parseCvatUrl", [[url, None] for url in urls])
+
+        self.assertEqual([True, True, True], [result["ok"] for result in results])
+
+    def test_placeholder_detection_matches_seed_format(self):
+        results = run_helper(
+            "isCvatPlaceholder",
+            [
+                ["TBD_PENDING_T07_JOB_01_FRAME_001", None],
+                ["PLACEHOLDER", None],
+                ["https://app.cvat.ai/jobs/7?frame=3", None],
+                ["", None],
+            ],
+        )
+
+        self.assertEqual([True, True, False, False], results)
+
     def test_rejects_invalid_and_unsafe_links(self):
         cases = [
             ["", None, "EMPTY"],
