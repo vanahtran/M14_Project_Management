@@ -3,6 +3,7 @@
 Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách kết nối CVAT tại đây khi triển khai.
 
 - [Bàn giao nhanh T05 cho Hòa và Tùng](T05_HANDOFF.md): đọc trước khi review công nghệ, schema và API.
+- [Hướng dẫn CVAT và kiểm link job/frame](CVAT_SETUP.md): cấu trúc link, allowlist và bằng chứng T07.
 
 - [Sổ tay làm việc](So_tay_dieu_hanh_M14.html)
 - [Quy trình GitHub](GITHUB.md)
