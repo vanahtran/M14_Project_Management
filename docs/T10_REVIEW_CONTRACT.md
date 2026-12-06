@@ -40,7 +40,7 @@ plan = plan_review(case, actor, request, latest_revision=None)
 | `DecisionRevisionRef` | `id`, `revision_no` | Revision mới nhất; `None` nếu chưa có |
 | `ReviewRequest` | `expected_version`, `action`, `reason`, `decision_text`, `guideline_ref`, `supersedes_revision_id`, `change_reason` | Field approve có thể `None` với action khác |
 
-`has_real_cvat_link` do route tính bằng validator CVAT phía server, dùng cùng allowlist `CVAT_ALLOWED_HOSTS` với T07. Placeholder `TBD_PENDING_T07_...`, URL sai host hoặc thiếu frame phải là `False`. Service không tự parse URL để tránh hai bộ luật lệch nhau.
+`has_real_cvat_link` do route tính bằng validator CVAT phía server, dùng cùng allowlist `CVAT_ALLOWED_HOSTS` với T07. Placeholder `TBD_PENDING_T07_...`, URL sai host hoặc thiếu frame phải là `False`. Service không tự parse URL để tránh hai bộ luật lệch nhau. Bản Python dùng chung đã có tại `src/backend/services/cvat_url.py` (parity với helper JS T07).
 
 ### 3.2. Output
 
