@@ -168,7 +168,7 @@ function isValidCvatUrl(url) {
 ```
 
 - Dùng `M14CvatLink.parseCvatUrl(url)` để lấy `reason`/`message` thay cho thông báo chung.
-- Dùng `M14CvatLink.createCvatAnchor(url)` cho nút “Mở trên CVAT”; không tự ghép `href` từ chuỗi.
+- Trang chi tiết hiện in `${escapeHtml(c.cvat_url)}` và tự ghép `<a href=...>`. Thay bằng: nếu `parseCvatUrl` lỗi thì hiện “Chưa có link CVAT thật” hoặc `message`; nếu hợp lệ thì gắn anchor từ `M14CvatLink.createCvatAnchor(url)`.
 - Ba URL mock trong `js/api.js` của Hòa (`tasks/12/jobs/42?frame=185`, `tasks/12/jobs/45?frame=92`, `tasks/14/jobs/41?frame=304`) đã có test pass.
 - Không sửa `cases.js` trong PR T07; Hòa hoặc T12 ghép sau khi cả hai nhánh vào `product`.
 
