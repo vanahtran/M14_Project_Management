@@ -177,6 +177,23 @@ class CvatLinkTests(unittest.TestCase):
         for token in ("fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket"):
             self.assertNotIn(token, source)
 
+    def test_seed_placeholders_are_rejected(self):
+        seed_path = ROOT / "data" / "cases" / "seed_cases.json"
+        seed = json.loads(seed_path.read_text(encoding="utf-8"))
+        placeholders = [
+            case["cvat_link"]
+            for case in seed["cases"]
+            if str(case.get("cvat_link", "")).startswith("TBD_PENDING_T07")
+        ]
+
+        self.assertTrue(placeholders, "seed phải còn placeholder T07 để test")
+        results = run_helper("parseCvatUrl", [[url, None] for url in placeholders])
+
+        for url, result in zip(placeholders, results):
+            self.assertFalse(result["ok"], result)
+            self.assertEqual("PLACEHOLDER", result["reason"], result)
+            self.assertEqual("", result["label"], result)
+
 
 if __name__ == "__main__":
     unittest.main()

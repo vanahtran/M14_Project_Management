@@ -167,7 +167,7 @@ Yêu cầu: Python 3 và Node.js (để chạy trực tiếp helper JavaScript).
 python -m unittest discover -s tests -p "test_cvat_links.py" -v
 ```
 
-Test hiện có 8 nhóm kiểm tra:
+Test hiện có 9 nhóm kiểm tra:
 
 - 3 vị trí hợp lệ khác nhau (task/job/frame, job-only, host cấu hình).
 - Frame trong hash của link cũ.
@@ -176,6 +176,7 @@ Test hiện có 8 nhóm kiểm tra:
 - Allowlist host dạng mảng và chuỗi.
 - `getCvatFrame`/`getCvatJobId` trả `null` với link lỗi.
 - Helper không gọi mạng (`fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`).
+- Toàn bộ placeholder `TBD_PENDING_T07_...` hiện có trong seed bị từ chối và không tạo nhãn hyperlink.
 
 Các URL trong test là URL tổng hợp; test **không** chứng minh một job CVAT thật mở đúng. Bằng chứng thật nằm ở mục 7.
 
