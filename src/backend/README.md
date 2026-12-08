@@ -1,5 +1,7 @@
 # Backend
 
+**Auth mới nhất:** Văn đã nối auth dựa trên code Tùng; xem [AUTH_HANDOFF.md](../../docs/AUTH_HANDOFF.md) để tạo tài khoản, đặt APP_ORIGIN và chạy login/session/CSRF với SQLite. Review/export của Tùng giữ nguyên, chưa bật trong app. Các mô tả chưa có auth bên dưới là trạng thái bàn giao T09/T17 trước đợt này.
+
 Phần việc dự kiến của Đinh Hữu Minh: API, lưu trữ, phân quyền, review và phiên bản. Phối hợp Nguyễn Thế Tùng về liên kết CVAT, export và kiểm thử.
 
 T09 của Minh đã có app FastAPI, migration SQLite, API case/search/upload và test API. T17 thêm draft/publish guideline, snapshot bất biến và tìm bản hiện hành/lịch sử, migration `0002_t17`. Xem [bàn giao T09](../../docs/T09_HANDOFF.md) để chạy và ghép auth do Tùng phụ trách; [bàn giao T17](../../docs/T17_HANDOFF.md) ghi API và helper ghép Tùng/Hòa/Vũ. App mặc định chặn endpoint có bảo vệ khi auth chưa được nối; chưa có login, route review/export hoặc reuse/metrics.

@@ -86,6 +86,8 @@ T05 chỉ thay đổi tài liệu. T09 mới triển khai API lưu/đọc case; 
 
 ## Cài đặt và chạy
 
+**Cập nhật auth của Văn:** xem [AUTH_HANDOFF.md](docs/AUTH_HANDOFF.md) cho phần auth SQLite đã nối dựa trên code Tùng, lệnh tạo tài khoản và APP_ORIGIN. Ghi nhận Văn/Tùng phụ trách auth trong các bản bàn giao cũ không thay chỉ đạo mới nhất; lần này không chia lại task khác, không xác nhận tích hợp review/export/UI.
+
 Ngày 08/12/2026, Minh xác nhận dùng T05 đã merge làm cơ sở T09. Theo phân công mới được cung cấp: Tùng phụ trách auth theo điều chỉnh của Văn ngày 08/12/2026; Minh làm API case/ảnh/database; review của Tùng, reuse/metrics của Vũ. Đây là ghi nhận phạm vi triển khai, không phải tự xác nhận review/nghiệm thu thay thành viên.
 
 T09 đã có backend FastAPI và migration SQLite; cách cài/chạy/test và điểm nối auth ở [T09_HANDOFF.md](docs/T09_HANDOFF.md) hoặc [backend README](src/backend/README.md). API có tạo/list/detail/patch case, tìm kiếm và upload/đọc ảnh. Endpoint có bảo vệ vẫn trả 401 khi chưa tích hợp auth của Tùng; chưa có luồng người dùng thật xuyên UI/auth/review. Frontend Hòa hiện là prototype mock và cần ghép đúng DTO/multipart.

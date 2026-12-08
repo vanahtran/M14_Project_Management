@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng nhập · M14</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="home.html" class="brand" aria-label="M14 — về trang chủ"><span class="brand-badge">M14</span> Guideline Decision Log</a>
+      <a class="nav-link" href="home.html">Trang chủ</a>
+    </div>
+  </header>
+  <main class="auth-layout">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <p class="auth-eyebrow">KHÔNG GIAN LÀM VIỆC M14</p>
+      <h1 id="auth-title">Đăng nhập</h1>
+      <p class="auth-intro">Dùng tài khoản được cấp để truy cập các quyết định và guideline của nhóm.</p>
+      <p id="auth-status" class="auth-status" role="status" aria-live="polite">Đang kiểm tra phiên đăng nhập…</p>
+      <p id="auth-error" class="auth-error" role="alert" hidden></p>
+      <form id="login-form" hidden>
+        <label for="username">Tên đăng nhập</label>
+        <input id="username" name="username" autocomplete="username" maxlength="64" required />
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="1024" required />
+        <button id="login-button" type="submit" class="btn btn-primary">Đăng nhập</button>
+        <p class="auth-help">Chưa có tài khoản? Liên hệ người quản lý dự án để được cấp.</p>
+      </form>
+      <div id="session-panel" hidden>
+        <dl class="auth-details">
+          <div><dt>Tài khoản</dt><dd id="session-user"></dd></div>
+          <div><dt>Vai trò</dt><dd id="session-role"></dd></div>
+          <div><dt>Phiên hết hạn</dt><dd id="session-expiry"></dd></div>
+        </dl>
+        <button id="logout-button" type="button" class="btn btn-primary">Đăng xuất</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
