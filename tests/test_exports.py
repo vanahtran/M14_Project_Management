@@ -340,7 +340,27 @@ class ExportRendererTests(unittest.TestCase):
         text = render_release_markdown(make_release([item])).markdown
 
         self.assertIn("**Revision:** r2 (id 202)", text)
-        self.assertIn("**Revision thay thế:** r201", text)
+        self.assertIn("**ID revision trước:** 201", text)
+
+    def test_custom_cvat_host_must_be_explicitly_allowed(self):
+        case = make_case(cvat_url="https://cvat.example.org/jobs/42?frame=2")
+        release = make_release([make_item(case=case)])
+        self.assert_export_error(ERR_SNAPSHOT_INVALID, 409, render_release_markdown, release)
+        rendered = render_release_markdown(
+            release, allowed_cvat_hosts=["cvat.example.org"]
+        )
+        self.assertIn("https://cvat.example.org/jobs/42?frame=2", rendered.markdown)
+
+    def test_invalid_first_item_is_reported_as_snapshot_error(self):
+        self.assert_export_error(
+            ERR_SNAPSHOT_INVALID, 409, render_release_markdown, make_release([None])
+        )
+
+    def test_invalid_supersedes_id_is_rejected(self):
+        item = make_item(supersedes_revision_id=True)
+        self.assert_export_error(
+            ERR_SNAPSHOT_INVALID, 409, render_release_markdown, make_release([item])
+        )
 
 
 if __name__ == "__main__":

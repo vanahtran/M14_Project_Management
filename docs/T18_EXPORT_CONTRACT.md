@@ -1,9 +1,9 @@
 # T18 — Hợp đồng export Markdown/PDF
 
 - **Task:** T18 — Xây export Markdown/PDF. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
-- **Trạng thái:** **Pre-work, chưa phải T18 Done.** T17 chưa có release/snapshot thật, nên mới có renderer Markdown thuần + test; chưa có route, PDF, file mẫu hay evidence TC07.
-- **Đã làm trước:** `src/backend/services/export_service.py`, 17 test trong `tests/test_exports.py`, hợp đồng này.
-- **Chưa làm:** `src/backend/routes/exports.py`, PDF engine/font, route kiểm ảnh thật, mẫu export lưu ngoài repo, Hòa review.
+- **Trạng thái:** **Pre-work, chưa phải T18 Done.** Có renderer Markdown/PDF từ snapshot mẫu; chưa có route, dữ liệu T17 hay evidence TC07.
+- **Đã làm trước:** `src/backend/services/export_service.py`, `src/backend/services/pdf_export_service.py` và test.
+- **Chưa làm:** `src/backend/routes/exports.py`, ghép storage T09/T17, mẫu export thực và Hòa review.
 - **Phụ thuộc:** T17 (ReleaseDetail + snapshot) và API.md mục 6.
 
 ## 1. Nguyên tắc
@@ -17,7 +17,10 @@
 ## 2. Interface
 
 ```python
-rendered = render_release_markdown(release, attachment_url_prefix="/api/attachments")
+rendered = render_release_markdown(
+    release, attachment_url_prefix="/api/attachments",
+    allowed_cvat_hosts=allowed_hosts_from_env(),
+)
 ```
 
 `release` là `ReleaseDetail` dạng dict:
@@ -89,7 +92,7 @@ Kết quả `RenderedExport`:
   - `case_code`, title, revision `rN` + id, project, creator, tags, CVAT.
   - Câu hỏi.
   - Ảnh: `![filename](/api/attachments/{id})`, SHA-256, nguồn.
-  - Quyết định: nội dung, lý do, quy tắc, người/ngày duyệt, revision bị thay thế.
+  - Quyết định: nội dung, lý do, quy tắc, người/ngày duyệt, ID revision bị thay thế (ID không phải số thứ tự revision).
 - Phụ lục `guideline_markdown` của release (giữ Markdown gốc).
 
 ## 4. Mã lỗi
@@ -113,19 +116,20 @@ Route còn phải trả 404 khi release không tồn tại, 401 khi chưa đăng
 
 ## 6. PDF
 
-PDF **chưa triển khai**. Cần chốt với Minh:
-
-- Engine: ReportLab (ARCHITECTURE đề xuất) hay WeasyPrint.
-- Font TTF tiếng Việt: file nào, license, kích thước; kiểm dấu đủ.
-- Ảnh: nhúng bytes gốc, giữ tỉ lệ, không cắt; thiếu ảnh vẫn 409.
-- Dependency chỉ thêm sau khi T17/T18 được duyệt, không cài ở T05.
-
-Đề xuất: dùng chung model snapshot với Markdown; PDF renderer nhận cùng `RenderedExport`/release để nội dung không lệch. Test PDF cần so text trích xuất + kích thước ảnh, không chỉ mở file.
+`render_release_pdf(release, load_attachment=..., allowed_cvat_hosts=...)` dùng
+ReportLab và font Lato theo giấy phép OFL trong `src/backend/assets/fonts/`.
+Renderer nạp bytes qua callback, đối chiếu SHA-256 trước khi xuất và giữ tỉ lệ
+ảnh. Cài dependency bằng `pip install -r src/backend/requirements-tung.txt`.
+Guideline Markdown hỗ trợ heading, đoạn văn, danh sách, bảng, đậm/nghiêng,
+link HTTP(S)/mailto và code. Không tự tải ảnh từ Markdown hoặc thực thi HTML;
+ảnh trong snapshot được xử lý riêng. Cần kiểm tra glyph, nội dung, ảnh và bố cục
+với snapshot T17 thực.
 
 ## 7. Test
 
 ```bash
 python -m unittest discover -s tests -p "test_exports.py" -v
+python -m unittest discover -s tests -p "test_pdf_export.py" -v
 ```
 
 17 test:
@@ -144,7 +148,7 @@ python -m unittest discover -s tests -p "test_exports.py" -v
 - [x] Hợp đồng input/output/lỗi.
 - [ ] `routes/exports.py` + ghép T17.
 - [ ] Kiểm ảnh/hash thật trước khi trả file.
-- [ ] PDF + font tiếng Việt.
+- [ ] Kiểm nội dung và font PDF tiếng Việt với snapshot thật.
 - [ ] Mẫu export v1/v1.1 lưu ngoài repo + evidence TC07.
 - [ ] Hòa review T18.
 

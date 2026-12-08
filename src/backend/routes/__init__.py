@@ -1,1 +1,1 @@
-"""T09 HTTP routes; T10 review routes remain owned by Tùng."""
+"""HTTP routers for T09/T17 and Tùng integration factories."""
