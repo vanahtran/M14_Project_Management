@@ -1,6 +1,6 @@
 # Kiểm tra beta của Văn trước trưa thứ Năm
 
-Cập nhật chuẩn bị ngày 08/12/2026 cho mốc 10/12. Code đã kiểm: `92aa87cf3e794b187f046eceb387e68d909597ea` trên `van`; `product` đang ở `90eeb08`. PR #12 vẫn là bản nháp, chưa merge hoặc được reviewer xác nhận.
+Cập nhật chuẩn bị ngày 08/12/2026 cho mốc 10/12. Code đã kiểm: `92aa87cf3e794b187f046eceb387e68d909597ea` trên `van`; `product` đang ở `90eeb08`. PR #12 đã sẵn sàng review, chưa merge hoặc được reviewer xác nhận.
 
 ## Kết quả đã chạy
 

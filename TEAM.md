@@ -14,7 +14,7 @@ Theo bảng Văn đã gửi và chỉ đạo mới nhất: hoàn tất đợt n�
 | Vũ | Reuse/metrics T20 và dashboard tối giản T21; rà bộ 30 case hiện có, không mở rộng thêm. |
 | Tùng | Review T10; export Markdown/PDF T18; xác minh link CVAT T07. Auth dùng chung là đầu vào phối hợp với Văn. |
 
-Không đổi code review/export của Tùng hoặc nhận làm thay thành viên. Auth backend của Văn đã ở PR nháp #12; chưa tính cả luồng nhóm Done. Hòa/Minh/Tùng/Vũ bàn giao phần mình để Văn tích hợp và kiểm thật. Chưa phân công lại task sau mốc này; T30/T32 giữ owner cũ là Tùng, không chuyển sang Văn trong lần này.
+Không đổi code review/export của Tùng hoặc nhận làm thay thành viên. Auth backend của Văn đã ở PR #12 chờ review; chưa tính cả luồng nhóm Done. Hòa/Minh/Tùng/Vũ bàn giao phần mình để Văn tích hợp và kiểm thật. Chưa phân công lại task sau mốc này; T30/T32 giữ owner cũ là Tùng, không chuyển sang Văn trong lần này.
 
 ## Task và ước lượng
 

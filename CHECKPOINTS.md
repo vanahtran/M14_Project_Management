@@ -50,7 +50,7 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 
 ## Chuẩn bị mốc 10/12 cập nhật ngày 08/12
 
-- Văn đã hoàn thiện auth backend và trang `/login.html` dựa trên code Tùng, giữ nguyên module review/export và UI nghiệp vụ. Code đã kiểm `92aa87c`, PR nháp #12 chưa merge/review độc lập.
+- Văn đã hoàn thiện auth backend và trang `/login.html` dựa trên code Tùng, giữ nguyên module review/export và UI nghiệp vụ. Code đã kiểm `92aa87c`, PR #12 chờ review chưa merge/review độc lập.
 - Toàn suite 223 test và 71 subtest qua; có 13 test auth thật và 1 test mới chạy backup/restore CLI trên DB app đã migration có case/ảnh. Browser desktop/mobile kiểm login/reload/logout qua. Kết quả này không thay nghiệm thu luồng nhóm hoặc TC đầy đủ.
 - Đã soạn kịch bản demo, ma trận QA và danh sách nhận bài ở [THURSDAY_HANDOFF.md](docs/THURSDAY_HANDOFF.md), [TEST_MATRIX.md](docs/TEST_MATRIX.md), [DEMO_FLOW.md](docs/DEMO_FLOW.md).
 - T25 có bản nháp chuẩn bị `M14_Project_Reports/bao-cao-M14-10-12-2026.md` cạnh repo và evidence riêng. Chưa nộp, chưa Tùng review, không ghi kết quả tương lai.

@@ -33,3 +33,7 @@ App kiểm trên code `92aa87c` với auth thật báo schema `0002_t17`, auth/r
 ## Nguyên tắc tiếp tục
 
 Chỉ nhận bài có commit/PR, bước chạy, kỳ vọng/thực tế và lỗi còn lại. Có đầu vào thì Văn ghép cấu hình, chạy QA và ghi issue đúng owner; không tự viết repository, route hoặc UI nghiệp vụ thay thành viên. Không đăng ký nguyên khối `create_tung_router` vì auth đã được đăng ký riêng. Chưa có review độc lập thì không ghi Done, không tự hứa giờ bàn giao của người khác. Giữ phân công đợt hiện tại; chưa chia việc giai đoạn sau.
+
+## Chốt phần độc lập của Văn
+
+Auth có lối vào Đăng nhập từ trang chủ Văn trên desktop và mobile (commit `d76464f`), đã kiểm mở đúng `/login.html`. PR #12 đã chuyển sang sẵn sàng review, chưa có review độc lập và chưa merge. Rà remote lần cuối vẫn giữ các ref phía trên; chưa có đầu vào mới để chạy tích hợp toàn luồng. Báo cáo T25 vẫn là nháp hiện trạng chờ kết quả nhóm, không tự ghi Done.
