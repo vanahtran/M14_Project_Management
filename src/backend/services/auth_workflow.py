@@ -67,10 +67,12 @@ class Argon2PasswordVerifier:
     """Argon2id password verification; failed or malformed hashes return False."""
 
     def verify(self, password_hash: str, password: str) -> bool:
-        from argon2 import PasswordHasher
+        from argon2 import PasswordHasher, Type, extract_parameters
         from argon2.exceptions import InvalidHashError, VerificationError
 
         try:
+            if extract_parameters(password_hash).type != Type.ID:
+                return False
             return PasswordHasher().verify(password_hash, password)
         except (InvalidHashError, VerificationError):
             return False

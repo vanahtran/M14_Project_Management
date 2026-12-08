@@ -9,6 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from backend.services.export_service import ExportError
 from backend.services.pdf_export_service import DEFAULT_FONT, render_release_pdf
+from backend.services.guideline_pdf import render_guideline
 from test_exports import make_release
 
 FONT = DEFAULT_FONT
@@ -50,3 +51,33 @@ class PdfExportTests(unittest.TestCase):
         with self.assertRaises(ExportError):
             render_release_pdf(release, load_attachment=lambda ref: self.data,
                                font_path=FONT)
+
+    def test_guideline_markdown_and_table_render(self):
+        from reportlab.lib.styles import getSampleStyleSheet
+        from reportlab.platypus import LongTable, Paragraph
+
+        styles = getSampleStyleSheet()
+        markdown = (
+            "# Quy tắc\n\nĐường **đậm**, *nghiêng*, [nguồn](https://example.org).\n\n"
+            "| Mã | Ý nghĩa |\n|---|---|\n| R01 | Người đi bộ |\n\n"
+            "1. Đầu tiên\n2. Tiếp theo\n"
+        )
+        blocks = render_guideline(markdown, body_style=styles["BodyText"],
+                                  heading_style=styles["Heading1"], width=450)
+        paragraphs = [x.text for x in blocks if isinstance(x, Paragraph)]
+        self.assertTrue(any("<b>đậm</b>" in p and "<i>nghiêng</i>" in p for p in paragraphs))
+        self.assertTrue(any('href="https://example.org"' in p for p in paragraphs))
+        self.assertTrue(any("1. Đầu tiên" in p for p in paragraphs))
+        self.assertTrue(any("2. Tiếp theo" in p for p in paragraphs))
+        self.assertTrue(any(isinstance(x, LongTable) for x in blocks))
+        self.release["guideline_markdown"] = markdown
+        pdf = render_release_pdf(self.release, load_attachment=lambda ref: self.data)
+        self.assertTrue(pdf.startswith(b"%PDF"))
+
+    def test_invalid_image_even_with_matching_hash_is_rejected(self):
+        self.release["items"][0]["snapshot"]["case"]["attachments"][0]["sha256"] = (
+            hashlib.sha256(b"not an image").hexdigest()
+        )
+        with self.assertRaises(ExportError) as error:
+            render_release_pdf(self.release, load_attachment=lambda ref: b"not an image")
+        self.assertEqual("SNAPSHOT_SOURCE_MISSING", error.exception.code)

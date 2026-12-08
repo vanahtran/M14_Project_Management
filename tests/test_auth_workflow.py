@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from backend.services.auth_workflow import (
-    AuthError, Session, User, authenticate, authorize_mutation, login, logout,
+    Argon2PasswordVerifier, AuthError, Session, User, authenticate, authorize_mutation, login, logout,
     require_reviewer,
 )
 
@@ -69,3 +69,15 @@ class AuthWorkflowTests(unittest.TestCase):
         self.repo.user = replace(self.repo.user, is_active=False)
         with self.assertRaises(AuthError):
             login(self.repo, self.verifier, "user", "correct", self.now, dummy_hash="dummy-hash")
+
+    def test_password_verifier_accepts_only_argon2id(self):
+        from argon2 import PasswordHasher, Type
+        verifier = Argon2PasswordVerifier()
+        hasher = PasswordHasher(time_cost=1, memory_cost=1024, parallelism=1)
+        hashed = hasher.hash("correct")
+        self.assertTrue(verifier.verify(hashed, "correct"))
+        self.assertFalse(verifier.verify(hashed, "wrong"))
+        self.assertFalse(verifier.verify("not-a-hash", "correct"))
+        argon2i = PasswordHasher(time_cost=1, memory_cost=1024, parallelism=1,
+                                 type=Type.I).hash("correct")
+        self.assertFalse(verifier.verify(argon2i, "correct"))

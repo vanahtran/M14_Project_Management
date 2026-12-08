@@ -120,9 +120,10 @@ Route còn phải trả 404 khi release không tồn tại, 401 khi chưa đăng
 ReportLab và font Lato theo giấy phép OFL trong `src/backend/assets/fonts/`.
 Renderer nạp bytes qua callback, đối chiếu SHA-256 trước khi xuất và giữ tỉ lệ
 ảnh. Cài dependency bằng `pip install -r src/backend/requirements-tung.txt`.
-Guideline Markdown hỗ trợ heading, đoạn văn và danh sách cơ bản; các cú pháp
-Markdown phức tạp chưa được render đầy đủ. Cần kiểm tra glyph, nội dung, ảnh
-và bố cục với snapshot T17 thực.
+Guideline Markdown hỗ trợ heading, đoạn văn, danh sách, bảng, đậm/nghiêng,
+link HTTP(S)/mailto và code. Không tự tải ảnh từ Markdown hoặc thực thi HTML;
+ảnh trong snapshot được xử lý riêng. Cần kiểm tra glyph, nội dung, ảnh và bố cục
+với snapshot T17 thực.
 
 ## 7. Test
 

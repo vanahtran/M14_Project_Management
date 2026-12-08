@@ -2,10 +2,13 @@
 
 from io import BytesIO
 from pathlib import Path
-import re
 from xml.sax.saxutils import escape
 
-from .export_service import render_release_markdown, verify_attachment_bytes
+from .export_service import (
+    ERR_SNAPSHOT_SOURCE_MISSING, ExportError, render_release_markdown,
+    verify_attachment_bytes,
+)
+from .guideline_pdf import render_guideline
 
 
 DEFAULT_FONT = Path(__file__).resolve().parents[1] / "assets/fonts/Lato-Regular.ttf"
@@ -36,6 +39,18 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
     font_name = "M14_" + hashlib.sha256(font_bytes).hexdigest()[:20]
     if font_name not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(TTFont(font_name, str(font_path)))
+        variants = {}
+        for suffix, filename in (
+            ("bold", "Lato-Bold.ttf"), ("italic", "Lato-Italic.ttf"),
+            ("boldItalic", "Lato-BoldItalic.ttf"),
+        ):
+            path = font_path.parent / filename if font_path == DEFAULT_FONT else font_path
+            if not path.is_file():
+                raise FileNotFoundError(f"PDF font variant missing: {filename}")
+            name = font_name + "_" + suffix
+            pdfmetrics.registerFont(TTFont(name, str(path)))
+            variants[suffix] = name
+        pdfmetrics.registerFontFamily(font_name, normal=font_name, **variants)
 
     rendered = render_release_markdown(release, allowed_cvat_hosts=allowed_cvat_hosts)
     images = {}
@@ -55,35 +70,6 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
     def text(value):
         return escape(str(value or "")).replace("\n", "<br/>")
 
-    def guideline_blocks(markdown):
-        """Render basic headings, paragraphs and lists without interpreting HTML."""
-        blocks = []
-        paragraph = []
-
-        def flush():
-            if paragraph:
-                blocks.append(Paragraph(text(" ".join(paragraph)), style))
-                blocks.append(Spacer(1, 4))
-                paragraph.clear()
-
-        for line in markdown.splitlines():
-            stripped = line.strip()
-            if not stripped:
-                flush()
-                continue
-            heading_match = re.match(r"^#{1,6}\s+(.+)$", stripped)
-            list_match = re.match(r"^(?:[-*+]|\d+[.)])\s+(.+)$", stripped)
-            if heading_match:
-                flush()
-                blocks.append(Paragraph(text(heading_match.group(1)), heading))
-            elif list_match:
-                flush()
-                blocks.append(Paragraph(text("• " + list_match.group(1)), style))
-            else:
-                paragraph.append(stripped)
-        flush()
-        return blocks
-
     story = [
         Paragraph(text(f"Release {release['id']} — {release['version_label']}"), heading),
         Paragraph(text(f"Phát hành: {release['published_at']}"), style),
@@ -95,7 +81,8 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
         story.append(Paragraph(text(f"Người phát hành: {publisher}"), style))
     if release.get("guideline_markdown"):
         story.append(Paragraph("Hướng dẫn của release", heading))
-        story.extend(guideline_blocks(release["guideline_markdown"]))
+        story.extend(render_guideline(release["guideline_markdown"], body_style=style,
+                                      heading_style=heading, width=A4[0] - 80))
     max_width = A4[0] - 80
     max_height = A4[1] - 160
     for item in release["items"]:
@@ -107,7 +94,13 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
             story.append(Paragraph(text(f"CVAT: {case['cvat_url']}"), style))
         for attachment in case["attachments"]:
             raw = images[attachment["id"]]
-            width, height = ImageReader(BytesIO(raw)).getSize()
+            try:
+                width, height = ImageReader(BytesIO(raw)).getSize()
+                if width <= 0 or height <= 0:
+                    raise ValueError("invalid image dimensions")
+            except Exception as exc:
+                raise ExportError(ERR_SNAPSHOT_SOURCE_MISSING,
+                                  f"Ảnh {attachment['id']} không đọc được.", 409) from exc
             scale = min(max_width / width, max_height / height, 1)
             story.extend([Spacer(1, 6), Image(BytesIO(raw), width=width * scale,
                                              height=height * scale),

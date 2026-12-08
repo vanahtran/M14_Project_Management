@@ -69,7 +69,8 @@ trạng thái needs_info, ảnh/câu hỏi; CAS và audit cùng transaction.
 `get_release(id)` (ReleaseDetail snapshot) và `load_attachment(ref)` (bytes
 hoặc None). Cả hai định dạng chỉ export published; hash ảnh được kiểm trước
 khi trả file. PDF dùng ReportLab và Lato/OFL; hướng dẫn gốc Markdown hiện được
-hỗ trợ heading, đoạn văn và danh sách cơ bản, chưa render đầy đủ cú pháp Markdown.
+hỗ trợ heading, đoạn văn, danh sách, bảng, đậm/nghiêng, link và code; không tự
+tải tài nguyên từ Markdown hoặc render HTML tùy ý.
 
 Chữ ký cụ thể của adapter được khai báo bằng `Protocol` tại:
 
