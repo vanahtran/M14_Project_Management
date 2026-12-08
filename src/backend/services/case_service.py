@@ -14,6 +14,7 @@ from ..models import ActivityLog, Attachment, DecisionRevision, EdgeCase, Projec
 from ..schemas import AttachmentMetadata, CaseFilters, CaseMetadata, CasePatch
 from .cvat_url import parse_cvat_url
 from .image_service import FileBatch, PreparedImage
+from .release_service import effective_decision, publication_status
 
 
 def get_case(db: Session, case_id: int) -> EdgeCase:
@@ -114,8 +115,9 @@ def case_dto(
             "approved_by": {"id": approver.id, "display_name": approver.display_name},
             "approved_at": revision.approved_at,
             "supersedes_revision_id": revision.supersedes_revision_id,
-            "publication_status": "unpublished",
+            "publication_status": publication_status(db, revision.id, project.current_release_id),
         }
+    effective = effective_decision(db, case.id, project.current_release_id)
     result = {
         "id": case.id,
         "case_code": case.case_code,
@@ -130,7 +132,7 @@ def case_dto(
         "created_at": case.created_at,
         "updated_at": case.updated_at,
         "latest_decision": decision,
-        "effective_decision": None,
+        "effective_decision": effective,
     }
     if not detail:
         return {

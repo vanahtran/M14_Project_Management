@@ -347,11 +347,8 @@ def test_search_unicode_filters_pagination_and_literal_wildcards(client, api):
         "page=1&page=2",
     ):
         assert client.get("/api/cases?" + query).status_code == 422
-    assert client.get("/api/cases?release_id=1").status_code == 409
-    assert (
-        client.get("/api/cases?scope=effective").json()["error"]["code"]
-        == "FEATURE_NOT_READY"
-    )
+    assert client.get("/api/cases?release_id=1").status_code == 422
+    assert client.get("/api/cases?scope=effective").json()["items"] == []
     assert client.get("/api/cases?project_id=999").status_code == 404
 
 

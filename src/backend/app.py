@@ -1,4 +1,4 @@
-"""T09 application factory. No login, review, releases, reuse or metrics routes."""
+"""T09/T17 application factory; auth, review, exports, reuse and metrics integrate separately."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from .db import make_engine, session_factory
 from .dependencies import configure_auth
 from .errors import ApiError, validation_error
 from .routes.cases import router
+from .routes.releases import router as release_router
 
 log = logging.getLogger(__name__)
 
@@ -82,7 +83,7 @@ def create_app(
     app.state.mutation_guard = None
     app.state.capabilities = {
         "reviews": False,
-        "releases": False,
+        "releases": True,
         "exports": False,
         "reuse": False,
         "metrics": False,
@@ -146,9 +147,22 @@ def create_app(
 
     @app.get("/api/health")
     def health():
-        if not inspect(app.state.engine).has_table("alembic_version"):
+        schema = inspect(app.state.engine)
+        if not all(
+            schema.has_table(name)
+            for name in (
+                "alembic_version",
+                "projects",
+                "guideline_releases",
+                "release_items",
+            )
+        ) or "current_release_id" not in {
+            column["name"] for column in schema.get_columns("projects")
+        }:
             raise ApiError(
-                503, "SCHEMA_NOT_READY", "Database chưa được migration bằng Alembic."
+                503,
+                "SCHEMA_NOT_READY",
+                "Database chưa được migration đủ T09/T17 bằng Alembic.",
             )
         with app.state.engine.connect() as connection:
             revision = connection.scalar(
@@ -170,10 +184,12 @@ def create_app(
         }
 
     app.include_router(router)
+    app.include_router(release_router)
 
     # The landing page is an entry point; the original index and case UI stay intact.
     frontend = Path(__file__).resolve().parents[1] / "frontend"
     if frontend.is_dir():
+
         @app.get("/", include_in_schema=False)
         def homepage():
             return FileResponse(frontend / "home.html")
