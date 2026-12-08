@@ -90,3 +90,7 @@ Dependency: `pip install -r src/backend/requirements-tung.txt`. Đây là danh s
 tạm để Minh hợp nhất với backend T09, không thay requirements của Minh.
 Các test adapter/route giả lập không thay test server, database, concurrency,
 TC07 hoặc xác nhận link CVAT thực.
+
+## Điều chỉnh sau tích hợp ngày 08/12/2026
+
+Theo chỉ đạo Văn: Tùng tiếp tục auth T15 (Minh review dự kiến), review T10 và export T18. Văn nhận phần thực hiện còn lại T22/T32, giữ nguyên pre-work Tùng. Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn yêu cầu Pillow <13. Router/workflow được hợp nhất vào repo không có nghĩa đã nối repository SQLite hoặc bật capability app; Tùng tiếp tục phần tích hợp này.

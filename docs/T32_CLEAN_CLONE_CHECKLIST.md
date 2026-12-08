@@ -1,8 +1,10 @@
 # T32 — Checklist clone sạch và video demo (pre-work)
 
-- **Task:** T32 — Quay video demo và kiểm cách chạy. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Task:** T32 — Quay video demo và kiểm cách chạy. **Owner:** Trần Anh Văn. **Reviewer dự kiến:** Nguyễn Huy Thiên Hòa.
 - **Trạng thái:** **Pre-work, chưa chạy trên máy khác.** T32 phụ thuộc T30; chưa có app hoàn chỉnh để clone/chạy. Tài liệu này chỉ là checklist, không phải evidence.
 - **Điều kiện bắt đầu:** T30 đã đạt TC bắt buộc trên commit `product`; có lệnh cài/chạy/migration trong `GUIDE.md`.
+
+**Điều chỉnh 08/12/2026:** Văn nhận phần thực hiện còn lại; giữ nguyên pre-work của Tùng. Chưa có nghiệm thu cuối, không đánh dấu Done.
 
 ## 1. Chuẩn bị trước khi nhờ người khác
 
