@@ -57,6 +57,8 @@ Chỉ mount `src/frontend/` làm static. Không mount gốc repo, `data/`, datab
 
 ### Bản đồ module dự kiến, chưa phải file đã triển khai
 
+**Điều chỉnh auth 08/12/2026 theo Văn:** Tùng sở hữu auth/T15, dùng phần đã chuẩn bị trên nhánh `tung`; Minh review dự kiến và giữ DB/model. Các ghi nhận Minh cung cấp auth trong thiết kế T05 bên dưới là phân công cũ; xem TEAM.md, CONG_VIEC.md và T09_HANDOFF.md cho điểm nối hiện hành.
+
 | Module | Trách nhiệm | Owner |
 |---|---|---|
 | `src/backend/app.py`, `db.py`, `models.py`, `schemas.py` | Khởi tạo, connection, model, DTO | Minh |

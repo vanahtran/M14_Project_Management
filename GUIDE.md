@@ -86,9 +86,9 @@ T05 chỉ thay đổi tài liệu. T09 mới triển khai API lưu/đọc case; 
 
 ## Cài đặt và chạy
 
-Ngày 08/12/2026, Minh xác nhận dùng T05 đã merge làm cơ sở T09. Theo phân công mới được cung cấp: Văn phụ trách auth; Minh làm API case/ảnh/database; review của Tùng, reuse/metrics của Vũ. Đây là ghi nhận phạm vi triển khai, không phải tự xác nhận review/nghiệm thu thay thành viên.
+Ngày 08/12/2026, Minh xác nhận dùng T05 đã merge làm cơ sở T09. Theo phân công mới được cung cấp: Tùng phụ trách auth theo điều chỉnh của Văn ngày 08/12/2026; Minh làm API case/ảnh/database; review của Tùng, reuse/metrics của Vũ. Đây là ghi nhận phạm vi triển khai, không phải tự xác nhận review/nghiệm thu thay thành viên.
 
-T09 đã có backend FastAPI và migration SQLite; cách cài/chạy/test và điểm nối auth ở [T09_HANDOFF.md](docs/T09_HANDOFF.md) hoặc [backend README](src/backend/README.md). API có tạo/list/detail/patch case, tìm kiếm và upload/đọc ảnh. Endpoint có bảo vệ vẫn trả 401 khi chưa tích hợp auth Văn; chưa có luồng người dùng thật xuyên UI/auth/review. Frontend Hòa hiện là prototype mock và cần ghép đúng DTO/multipart.
+T09 đã có backend FastAPI và migration SQLite; cách cài/chạy/test và điểm nối auth ở [T09_HANDOFF.md](docs/T09_HANDOFF.md) hoặc [backend README](src/backend/README.md). API có tạo/list/detail/patch case, tìm kiếm và upload/đọc ảnh. Endpoint có bảo vệ vẫn trả 401 khi chưa tích hợp auth của Tùng; chưa có luồng người dùng thật xuyên UI/auth/review. Frontend Hòa hiện là prototype mock và cần ghép đúng DTO/multipart.
 
 T17 đã thêm API draft/publish guideline, snapshot bất biến và tìm bản hiện hành/lịch sử; chạy `alembic upgrade head` lên `0002_t17`. Xem [T17_HANDOFF.md](docs/T17_HANDOFF.md) cho payload, helper ghép review/export và kiểm thử. T17 tiếp tục dùng auth callback của Văn và DecisionRevision do review của Tùng tạo; không có login/review/export/reuse/metrics mới trong đợt này.
 

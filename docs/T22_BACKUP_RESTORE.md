@@ -1,9 +1,11 @@
 # T22 — Backup/restore SQLite và ảnh (TC11)
 
-- **Task:** T22 — Kiểm thử quyền, version và export. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
+- **Task:** T22 — Kiểm thử quyền, version và export. **Owner:** Trần Anh Văn. **Reviewer dự kiến:** Đinh Hữu Minh.
 - **Trạng thái:** **Pre-work, chưa phải T22 Done.** Script và test đã có, nhưng chưa chạy trên database/ảnh thật của app, chưa có evidence TC11.
 - **Đã làm trước:** `src/backend/services/backup_service.py`, `scripts/backup_data.py`, `scripts/restore_data.py`, 16 test trong `tests/test_backup_restore.py`.
 - **Phụ thuộc:** T09 (đường dẫn DB/`UPLOAD_DIR`, migration), T15/T18 cho phần quyền/export của T22.
+
+**Điều chỉnh 08/12/2026:** Văn nhận phần thực hiện còn lại; giữ nguyên pre-work của Tùng. Chưa có nghiệm thu cuối, không đánh dấu Done.
 
 ## 1. Vì sao dùng manifest
 
@@ -114,6 +116,6 @@ python -m unittest discover -s tests -p "test_backup_restore.py" -v
 - [ ] Chạy trên DB/ảnh thật sau T09.
 - [ ] Kiểm quyền/version/export beta (TC04/TC06/TC07) cùng Hòa/Minh.
 - [ ] Evidence TC11: trước/sau restore, case/release/ảnh/hash.
-- [ ] Văn review T22.
+- [ ] Minh review T22 (dự kiến, chưa xác nhận).
 
 Chỉ đánh dấu T22 Done sau khi có kết quả thật trên database beta và evidence TC11.

@@ -151,7 +151,7 @@ Phần này là hợp đồng ghép T07 với frontend của Hòa, API của Min
 
 ### 7.1. Nhánh `hoa` — frontend
 
-`src/frontend/js/cases.js` đang có hàm local `isValidCvatUrl(url)` và gọi ở form tạo case lẫn trang chi tiết. `src/frontend/js/api.js` chứa ba URL mock. Khi ghép, nạp helper trước và thay hàm local:
+Form tạo case và trang chi tiết dùng chung validator T07. `src/frontend/js/api.js` chứa ba URL mock. `index.html` nạp helper trước `cases.js`:
 
 ```html
 <script src="js/cvat-link.js"></script>
@@ -163,14 +163,14 @@ Phần này là hợp đồng ghép T07 với frontend của Hòa, API của Min
 ```js
 // Thay thân hàm local bằng một dòng:
 function isValidCvatUrl(url) {
-  return M14CvatLink.isValidCvatUrl(url);
+  return Boolean(window.M14CvatLink && window.M14CvatLink.isValidCvatUrl(url));
 }
 ```
 
 - Dùng `M14CvatLink.parseCvatUrl(url)` để lấy `reason`/`message` thay cho thông báo chung.
 - Trang chi tiết hiện in `${escapeHtml(c.cvat_url)}` và tự ghép `<a href=...>`. Thay bằng: nếu `parseCvatUrl` lỗi thì hiện “Chưa có link CVAT thật” hoặc `message`; nếu hợp lệ thì gắn anchor từ `M14CvatLink.createCvatAnchor(url)`.
 - Ba URL mock trong `js/api.js` của Hòa (`tasks/12/jobs/42?frame=185`, `tasks/12/jobs/45?frame=92`, `tasks/14/jobs/41?frame=304`) đã có test pass.
-- Không sửa `cases.js` trong PR T07; Hòa hoặc T12 ghép sau khi cả hai nhánh vào `product`.
+- Nếu helper không tải được, giao diện từ chối link thay vì dùng validator lỏng hơn. `tests/test_cvat_frontend_integration.py` kiểm tra trang chi tiết và thứ tự nạp script.
 
 ### 7.2. Nhánh `minh` — API T05
 
@@ -193,7 +193,7 @@ function isValidCvatUrl(url) {
 
 ### 7.4. `product`
 
-Helper mới nằm trên nhánh `tung`/PR #4, chưa có trên `product`. Sau khi merge, Hòa/T12 chỉ cần nạp `cvat-link.js` và thay hàm local; không cần đổi cấu trúc dữ liệu `cvat_url`.
+Helper đã vào `product` qua PR #4; tích hợp với giao diện mock được chuẩn bị trên nhánh `tung`. Backend vẫn cần kiểm link độc lập.
 
 ## 8. Bằng chứng kiểm ba link thật
 

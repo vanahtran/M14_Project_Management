@@ -6,7 +6,7 @@ Ghi chú sau T09: nội dung dưới đây ghi phạm vi tại PR #7. Nhánh có
 
 ## Phạm vi đã triển khai
 
-Theo xác nhận của Minh trong chat ngày 08/12, dùng bản T05 đã merge ở [PR #3](https://github.com/vanahtran/M14_Project_Management/pull/3) làm cơ sở triển khai. Đây không phải ghi nhận Hòa đã Approve T05. Phân công mới: Văn làm auth; Minh chỉ làm dữ liệu/API case/ảnh; review vẫn của Tùng, reuse/metrics của Vũ. T17 chưa triển khai trong đợt T09 này.
+Theo xác nhận của Minh trong chat ngày 08/12, dùng bản T05 đã merge ở [PR #3](https://github.com/vanahtran/M14_Project_Management/pull/3) làm cơ sở triển khai. Đây không phải ghi nhận Hòa đã Approve T05. Phân công mới: Tùng làm auth (điều chỉnh của Văn ngày 08/12/2026, thay phân công auth cho Văn trước đó); Minh chỉ làm dữ liệu/API case/ảnh; review vẫn của Tùng, reuse/metrics của Vũ. T17 chưa triển khai trong đợt T09 này.
 
 | Có trong T09 | Trạng thái |
 |---|---|
@@ -15,7 +15,7 @@ Theo xác nhận của Minh trong chat ngày 08/12, dùng bản T05 đã merge �
 | POST/GET `/api/cases`, GET/PATCH `/api/cases/{id}` | Multipart create, lưu bền, đọc chi tiết, sửa theo owner/version |
 | POST `/api/cases/{id}/attachments`, GET `/api/attachments/{id}` | JPEG/PNG thật, hash/nguồn, giới hạn ảnh/request, quyền và rollback file/DB |
 | Search/filter | Tiếng Việt có/không dấu; project/category/tag/status/data_kind; pagination/sort; decision/rationale của revision mới nhất nếu T10 ghi dữ liệu |
-| Điểm tích hợp auth | Chặn mặc định, không tự đăng nhập; Văn phải nối resolver và CSRF guard thật |
+| Điểm tích hợp auth | Chặn mặc định, không tự đăng nhập; Tùng phải nối resolver và CSRF guard thật |
 | Model/helper để Tùng ghép T10 | Có bảng và snapshot/CAS/transaction; chưa có route review hoặc tự duyệt dữ liệu mẫu |
 
 Các route login/me/logout, review/history/resubmit, release/export, reuse/metrics chưa có trong app T09. Health báo các capability này false. `release_id`/`scope=effective` trả 409 FEATURE_NOT_READY thay vì bỏ qua bộ lọc. Không có project/user/decision giả được tạo lúc khởi động.
@@ -42,9 +42,9 @@ Mặc định DB nằm ở thư mục app-data `GuidelineHub/m14.db`, ảnh ở 
 
 GET `http://127.0.0.1:8000/api/health` sau migration trả status=ok, schema_revision=0001_t09. `/docs` và `/openapi.json` mô tả API, có form upload multipart. Trước khi ghép auth, GET `/api/cases` trả 401 AUTH_REQUIRED là đúng thiết kế; chưa có luồng đăng nhập/UI/API hoàn chỉnh cho người dùng thật. Frontend hiện tại của Hòa vẫn ở chế độ mock, app T09 không mount repo/frontend tự động.
 
-## Văn — điểm nối auth
+## Tùng — điểm nối auth
 
-Không có file `auth.py` hoặc route auth được Minh triển khai. Văn giữ quyền sở hữu phần này, dùng hai callback **đồng bộ**:
+Không có file `auth.py` hoặc route auth được Minh triển khai. Tùng giữ quyền sở hữu phần này, dùng hai callback **đồng bộ**:
 
 | Interface trong `backend.dependencies` | Hợp đồng |
 |---|---|
@@ -53,7 +53,7 @@ Không có file `auth.py` hoặc route auth được Minh triển khai. Văn gi�
 | `require_csrf(request, user) -> None` | Kiểm CSRF/origin thực tế; trả None khi hợp lệ, raise ApiError(403, CSRF_FAILED, ...) khi sai; không commit DB |
 | `get_current_user`, `require_reviewer` | Dependency dùng chung: đọc lại user từ DB, kiểm active/role; không trả hash qua API |
 
-Callback nhận Session cùng request, không tự commit/close session. User phải tồn tại trong DB. UserSession có `csrf_token` theo DATA_MODEL T05 đã merge, **không có** `csrf_token_hash` như đề nghị trong phản hồi Tùng; Văn muốn thay cách lưu thì thêm migration riêng và đồng bộ tài liệu, không tự đổi cột đang dùng. Không có mật khẩu/tài khoản demo mặc định.
+Callback nhận Session cùng request, không tự commit/close session. User phải tồn tại trong DB. UserSession có `csrf_token` theo DATA_MODEL T05 đã merge, **không có** `csrf_token_hash` như đề nghị trong phản hồi Tùng; Tùng muốn thay cách lưu thì thêm migration riêng và đồng bộ tài liệu, không tự đổi cột đang dùng. Không có mật khẩu/tài khoản demo mặc định.
 
 Auth chưa nối → 401; thiếu guard khi identity đã có → thao tác ghi bị chặn 503. Khai `X-Role` hoặc `X-User` không cấp quyền. Fixture trong `tests/conftest.py` dùng identity/CSRF riêng **chỉ trong tiến trình test**, không phải chế độ auth của app triển khai.
 
@@ -89,7 +89,7 @@ Giữ model/API T05 làm chuẩn; không sửa file UI của Hòa trong PR T09. 
 
 ## Bằng chứng và giới hạn
 
-Test T09 dùng API ASGI thật, migration SQLite/file thật và identity adapter test: kiểm restart còn dữ liệu, bytes/hash ảnh, tìm kiếm, quyền owner, CSRF boundary, optimistic concurrency, giới hạn upload, rollback khi ổ đĩa/DB lỗi, immutable history và migration lặp/downgrade DB rỗng. Test không chứng minh auth Văn hoặc UI Hòa đã tích hợp.
+Test T09 dùng API ASGI thật, migration SQLite/file thật và identity adapter test: kiểm restart còn dữ liệu, bytes/hash ảnh, tìm kiếm, quyền owner, CSRF boundary, optimistic concurrency, giới hạn upload, rollback khi ổ đĩa/DB lỗi, immutable history và migration lặp/downgrade DB rỗng. Test không chứng minh auth của Tùng hoặc UI Hòa đã tích hợp.
 
 Kiểm ngày 08/12/2026: **137 test qua** (32 test T09 và 105 test hiện có), thêm 67 subtest qua. HTTP smoke với Uvicorn/DB tạm thật qua: health 200/schema 0001_t09, OpenAPI có multipart, case/projects chưa auth trả 401, đường dẫn dữ liệu repo và route reuse chưa triển khai trả 404; server đã dừng sau kiểm. Pip check và lint các file Python mới đều qua.
 

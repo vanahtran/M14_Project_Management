@@ -18,11 +18,11 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## Danh sách task
 
-- **Trần Anh Văn:** [T01](#t01), [T02](#t02), [T03](#t03), [T13](#t13), [T25](#t25), [T31](#t31), [T33](#t33).
+- **Trần Anh Văn:** [T01](#t01), [T02](#t02), [T03](#t03), [T13](#t13), [T25](#t25), [T31](#t31), [T33](#t33), [T22](#t22), [T32](#t32).
 - **Nguyễn Huy Thiên Hòa:** [T04](#t04), [T08](#t08), [T14](#t14), [T19](#t19), [T21](#t21), [T27](#t27).
-- **Đinh Hữu Minh:** [T05](#t05), [T09](#t09), [T15](#t15), [T17](#t17), [T20](#t20), [T28](#t28).
+- **Đinh Hữu Minh:** [T05](#t05), [T09](#t09), [T17](#t17), [T20](#t20), [T28](#t28).
 - **Tạ Xuân Anh Vũ:** [T06](#t06), [T11](#t11), [T16](#t16), [T23](#t23), [T24](#t24), [T26](#t26), [T29](#t29).
-- **Nguyễn Thế Tùng:** [T07](#t07), [T10](#t10), [T12](#t12), [T18](#t18), [T22](#t22), [T30](#t30), [T32](#t32).
+- **Nguyễn Thế Tùng:** [T07](#t07), [T10](#t10), [T12](#t12), [T15](#t15), [T18](#t18), [T30](#t30).
 
 <a id="t01"></a>
 
@@ -196,13 +196,13 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T15 — Phân quyền ở backend
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Đinh Hữu Minh.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T09,T10.
-- **File cần tạo/sửa:** `src/backend/auth.py`; `src/backend/routes/auth.py`; `src/backend/app.py`; `tests/test_permissions.py`.
+- **File cần tạo/sửa:** `src/backend/services/auth_service.py`; `src/backend/services/auth_workflow.py`; `src/backend/routes/auth.py`; adapter DB/session; `src/backend/app.py`; `tests/test_permissions.py`.
 - **Thực hiện:** Làm đăng nhập, role phía server và ràng buộc quyền tại API; lấy identity từ xác thực, không tin role client.
 - **Tiêu chí hoàn thành:** Annotator gọi trực tiếp API duyệt nhận từ chối; reviewer đúng quyền duyệt được; tài khoản chưa đăng nhập bị chặn. TC04.
 - **Đầu ra bàn giao:** Auth, ma trận quyền và test trực tiếp API.
-- **Bắt đầu/lưu ý:** Sau T09/T10; Minh sở hữu auth.py; không dùng role chọn trên UI làm quyền.
+- **Bắt đầu/lưu ý:** Theo điều chỉnh của Văn ngày 08/12/2026: dùng auth Tùng đã chuẩn bị ở `0965a65` (nhánh `tung`), không làm auth riêng cho Văn. Tùng tiếp tục adapter SQLite và nối resolver/CSRF vào T09/T17; Minh review tích hợp dự kiến. Chưa nghiệm thu tích hợp app thật. Không dùng role chọn trên UI làm quyền. 5 giờ là ước lượng cũ; tải tuần 2 của Tùng cần thống nhất lại, chưa cam kết lịch mới.
 
 <a id="t16"></a>
 
@@ -280,13 +280,15 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T22 — Kiểm thử quyền, version và export
 
-- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
+- **Owner:** Trần Anh Văn. **Reviewer:** Đinh Hữu Minh.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T15,T18,T19.
 - **File cần tạo/sửa:** `tests/test_permissions.py`; `tests/test_versions.py`; `tests/test_exports.py`; `tests/test_reuse.py`; `docs/TEST_MATRIX.md`; `scripts/backup_data.py`; `scripts/restore_data.py`; `tests/test_restore.py`.
 - **Thực hiện:** Chạy quyền/version/export và backup/restore cho beta; ghi lỗi thành issue. Hòa kiểm export do Tùng viết. Viết scripts/backup_data.py và scripts/restore_data.py cho TC11; reuse/metrics kiểm ở T30 tuần 3.
 - **Tiêu chí hoàn thành:** TC04/TC06/TC07/TC11 có kết quả thật và evidence; lỗi chặn beta được xử lý. TC08/TC09/TC10 để T30 sau khi có T20/T21.
 - **Đầu ra bàn giao:** Test matrix và evidence tại tab Nghiem thu; PR tại tab Cong viec.
 - **Bắt đầu/lưu ý:** Tuần 2; 5h ước lượng cho kiểm tra beta, backup/restore. Chưa chạy không ghi đạt.
+
+**Bàn giao lại 08/12/2026:** Văn nhận phần thực hiện còn lại theo chỉ đạo trong chat; giữ nguyên công cụ/tài liệu Tùng đã chuẩn bị. Chưa có evidence nghiệm thu, không đánh dấu Done hoặc xác nhận reviewer thay thành viên.
 
 <a id="t23"></a>
 
@@ -400,13 +402,15 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T32 — Quay video demo và kiểm cách chạy
 
-- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Huy Thiên Hòa.
 - **Kế hoạch:** tuần 3, 4 giờ dự kiến. **Phụ thuộc:** T30.
 - **File cần tạo/sửa:** `README.md`; `GUIDE.md`; `src/frontend/README.md`; `src/backend/README.md`; ngoài repo: video demo.
 - **Thực hiện:** Cho thành viên khác clone và chạy theo hướng dẫn; quay video dự phòng sau khi test đạt.
 - **Tiêu chí hoàn thành:** Người khác chạy từ clone sạch bằng lệnh đã ghi; không cần file riêng trên máy tác giả; video mở được.
 - **Đầu ra bàn giao:** PR hướng dẫn đã kiểm + link video riêng.
 - **Bắt đầu/lưu ý:** Sau T30; 4h cho clone sạch, kiểm hướng dẫn và quay video. Không tự ghi đạt khi máy khác chưa chạy.
+
+**Bàn giao lại 08/12/2026:** Văn nhận phần thực hiện còn lại theo chỉ đạo trong chat; giữ nguyên công cụ/tài liệu Tùng đã chuẩn bị. Chưa có evidence nghiệm thu, không đánh dấu Done hoặc xác nhận reviewer thay thành viên.
 
 <a id="t33"></a>
 

@@ -30,15 +30,15 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 
 ## Tuần 2 · 07–13/12/2026 — Beta, guideline và export
 
-- **Trần Anh Văn:** [T25](CONG_VIEC.md#t25).
+- **Trần Anh Văn:** [T22](CONG_VIEC.md#t22), [T25](CONG_VIEC.md#t25).
 - **Nguyễn Huy Thiên Hòa:** [T14](CONG_VIEC.md#t14), [T19](CONG_VIEC.md#t19).
-- **Đinh Hữu Minh:** [T15](CONG_VIEC.md#t15), [T17](CONG_VIEC.md#t17).
+- **Đinh Hữu Minh:** [T17](CONG_VIEC.md#t17).
 - **Tạ Xuân Anh Vũ:** [T16](CONG_VIEC.md#t16), [T23](CONG_VIEC.md#t23), [T24](CONG_VIEC.md#t24).
-- **Nguyễn Thế Tùng:** [T18](CONG_VIEC.md#t18), [T22](CONG_VIEC.md#t22).
+- **Nguyễn Thế Tùng:** [T15](CONG_VIEC.md#t15), [T18](CONG_VIEC.md#t18).
 
 Điều kiện kiểm tra:
 
-- Hòa hoàn thiện tìm kiếm T14 và lịch sử guideline T19; Minh làm phân quyền T15 và revision/release T17.
+- Hòa hoàn thiện tìm kiếm T14 và lịch sử guideline T19; Tùng làm auth/phân quyền T15 bằng phần auth đã chuẩn bị, Minh làm revision/release T17 và review auth dự kiến. Điều chỉnh T15 do Văn chỉ đạo ngày 08/12; chưa xác nhận tích hợp hoặc Done.
 - T18 xuất đúng snapshot, ảnh và tiếng Việt. Hòa kiểm lại export của Tùng.
 - T16 nâng bộ case lên khoảng 30 case được review, có nguồn hợp lệ.
 - T22 kiểm beta: TC04/TC06/TC07/TC11 cho quyền, phiên bản, export và khôi phục dữ liệu; có evidence và lỗi chặn được xử lý.
@@ -48,11 +48,11 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 
 ## Tuần 3 · 14–20/12/2026 — Reuse, pilot và bàn giao
 
-- **Trần Anh Văn:** [T31](CONG_VIEC.md#t31), [T33](CONG_VIEC.md#t33).
+- **Trần Anh Văn:** [T32](CONG_VIEC.md#t32), [T31](CONG_VIEC.md#t31), [T33](CONG_VIEC.md#t33).
 - **Nguyễn Huy Thiên Hòa:** [T21](CONG_VIEC.md#t21), [T27](CONG_VIEC.md#t27).
 - **Đinh Hữu Minh:** [T20](CONG_VIEC.md#t20), [T28](CONG_VIEC.md#t28).
 - **Tạ Xuân Anh Vũ:** [T26](CONG_VIEC.md#t26), [T29](CONG_VIEC.md#t29).
-- **Nguyễn Thế Tùng:** [T30](CONG_VIEC.md#t30), [T32](CONG_VIEC.md#t32).
+- **Nguyễn Thế Tùng:** [T30](CONG_VIEC.md#t30).
 
 Thứ tự và điều kiện kiểm tra:
 
@@ -67,12 +67,12 @@ Thứ tự và điều kiện kiểm tra:
 
 | Thành viên | Tuần 1 | Tuần 2 | Tuần 3 | Tổng giờ task |
 |---|---:|---:|---:|---:|
-| Trần Anh Văn | 6 | 2 | 6 | 14 |
+| Trần Anh Văn | 6 | 7 | 10 | 23 |
 | Nguyễn Huy Thiên Hòa | 10 | 12 | 10 | 32 |
-| Đinh Hữu Minh | 10 | 12 | 10 | 32 |
+| Đinh Hữu Minh | 10 | 7 | 10 | 27 |
 | Tạ Xuân Anh Vũ | 10 | 12 | 10 | 32 |
-| Nguyễn Thế Tùng | 11 | 12 | 9 | 32 |
+| Nguyễn Thế Tùng | 11 | 12 | 5 | 28 |
 
-Bốn thành viên triển khai đều 32 giờ dự kiến, tối đa 12 giờ/tuần; Văn bao quát điều phối và review ngoài 14 giờ task trực tiếp. Đây là giả định cần thành viên xác nhận tại tab Nhan su. Khi có vướng hoặc thiếu công suất, cập nhật issue/Google Sheets và thống nhất điều chỉnh trước khi đổi cam kết.
+Điều chỉnh theo chỉ đạo của Văn ngày 08/12: Văn nhận phần còn lại T22/T32 để giảm tải Tùng; Tùng giữ auth/review/export và T30. Bảng là giờ task dự kiến sau điều chỉnh, không phải xác nhận giờ sẵn có hoặc nghiệm thu. Reviewer dự kiến T22 là Minh, T32 là Hòa; không tự ghi xác nhận thay thành viên.
 
 Chỉ tính hoàn thành khi đạt tiêu chí task, reviewer khác owner xác nhận, có evidence/PR và ngày hoàn thành thực tế. Báo cáo và bản nộp mentor lưu riêng ngoài repo main.
