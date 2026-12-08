@@ -16,3 +16,14 @@ python3 -m unittest discover -s tests -v
 ```
 
 Test T10 không cần FastAPI/DB/session; test T12 không ghi DB; test T18 dùng snapshot mẫu; test T22 dùng SQLite/ảnh tạm. Test T07 cần Node.js vì chạy trực tiếp `src/frontend/js/cvat-link.js`; nếu thiếu Node, nhóm test này được skip. Test kiểm tra việc phát hiện tự review, dependency sai/vòng lặp và tránh tính file rỗng là đầu ra. Kết quả không thay TC01–TC12 của ứng dụng.
+
+## T09 — API và database thật trong môi trường test
+
+Cài `src/backend/requirements-dev.txt`, rồi từ gốc repo:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q
+.\.venv\Scripts\python.exe -X utf8 -m pytest tests/test_cases.py tests/test_t09_boundaries.py -q
+```
+
+pytest chạy cả các unittest cũ và test T09. Fixture cấp DB/ảnh tạm riêng qua Alembic, không dùng DB app-data hoặc cấu hình dữ liệu thật. Identity/CSRF trong conftest chỉ dùng cho test, không phải auth app triển khai. Các ca kiểm dùng bytes ảnh thật, restart app, search/filter, quyền owner, tranh chấp version, file/DB rollback và migration. Trên Windows, `-X utf8` và dev dependency tzdata giúp các test kế hoạch cũ đọc tiếng Việt/múi giờ nhất quán. Không sửa module/test pre-work của thành viên khác để làm test qua.

@@ -2,7 +2,9 @@
 
 Phần việc dự kiến của Đinh Hữu Minh: API, lưu trữ, phân quyền, review và phiên bản. Phối hợp Nguyễn Thế Tùng về liên kết CVAT, export và kiểm thử.
 
-Các module Tùng chuẩn bị trước, **chưa có route/app/database thật**:
+T09 của Minh đã có app FastAPI, migration SQLite, API case/search/upload và test API. Xem [bàn giao T09](../../docs/T09_HANDOFF.md) để chạy và ghép auth do Văn phụ trách. App mặc định chặn endpoint có bảo vệ khi auth chưa được nối; chưa có login, route review, release hoặc reuse/metrics.
+
+Các module Tùng chuẩn bị trước, giữ nguyên phần sở hữu và trạng thái tích hợp:
 
 | File | Task | Trạng thái |
 |---|---|---|
@@ -11,4 +13,13 @@ Các module Tùng chuẩn bị trước, **chưa có route/app/database thật**
 | `services/export_service.py` | T18 | Renderer Markdown từ release snapshot |
 | `services/backup_service.py` | T22 | Backup/restore SQLite + ảnh, manifest hash |
 
-Khi khởi tạo ứng dụng, bổ sung code tại đây và cập nhật lệnh cài đặt, chạy vào [GUIDE.md](../../GUIDE.md).
+Từ gốc repo trên Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r src/backend/requirements-dev.txt
+.\.venv\Scripts\python.exe -X utf8 -m alembic upgrade head
+.\.venv\Scripts\python.exe -X utf8 -m uvicorn backend.app:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+Kiểm tra `GET /api/health`, OpenAPI ở `/docs`. Lệnh test từ gốc: `.\.venv\Scripts\python.exe -X utf8 -m pytest -q`. Database và ảnh mặc định ở app-data ngoài repo; override bằng biến môi trường như `.env.example`, file .env không tự được load. Không dùng database production để chạy test/downgrade.
