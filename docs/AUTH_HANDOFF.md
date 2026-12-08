@@ -8,6 +8,7 @@ Ngày 08/12/2026. Văn hoàn thiện auth theo yêu cầu mới nhất trong cha
 - Văn thêm `backend/auth.py`: adapter SQLAlchemy cho user/session, lưu hash token, đọc lại user hiện tại, thu hồi session và nối `configure_auth` của T09/T17.
 - Login/me/logout được đăng ký dưới `/api/auth`. Origin/CSRF được kiểm cho thao tác ghi; role lấy từ DB, không nhận role/actor client tự khai.
 - Không có tài khoản mặc định. Tạo tài khoản bằng `backend.manage_users`, mật khẩu nhập kín; account trùng bị từ chối, không ghi đè.
+- Trang đăng nhập riêng `/login.html` và `js/auth.js` do Văn bổ sung; không đổi UI nghiệp vụ của Hòa.
 - Không đổi schema/migration. Không sửa hoặc đăng ký route review/export, không bật capability reviews/exports. Không thay giao diện nghiệp vụ mock của Hòa.
 
 ## Chạy trên macOS/Linux
@@ -41,7 +42,7 @@ App không tự đọc `.env`. Phải đặt `APP_ORIGIN` đúng origin trình d
 
 Giữ CSRF trong bộ nhớ trang; role hiển thị lấy từ DTO server. Không lưu password/session token trong JS hoặc localStorage. Thông tin đăng nhập sai/không tồn tại/tài khoản khóa trả lỗi chung. Lỗi auth có cùng envelope `error.code/message/fields/request_id`; response auth dùng `Cache-Control: no-store`.
 
-Giao diện Hòa vẫn mock; chưa xác nhận luồng UI thật hoặc tạo trang login. Phần frontend chỉ cần dùng các API trên khi Hòa ghép nghiệp vụ.
+Giao diện nghiệp vụ Hòa vẫn mock. Trang `/login.html` riêng đã có; Hòa có thể nạp `js/auth.js` và dùng `M14Auth.me()`/`M14Auth.request(path, options)` để lấy session hoặc gửi cookie/CSRF khi ghép nghiệp vụ. Helper không đổi DTO, không tự chuyển UI mock sang API thật. Không đăng ký lại auth qua router tổng của Tùng.
 
 ## Bàn giao Tùng — giữ nguyên review/export
 
@@ -59,6 +60,10 @@ Khi Tùng nối repository review/export, có thể dùng `backend.auth.auth_rep
 
 13 test tích hợp auth dùng database SQLite đã migration và mật khẩu Argon2 thật, không dùng header identity test: session qua restart, tạo case và release theo quyền, thiếu/sai CSRF/Origin, session giả/hết hạn/thu hồi, khóa user, đổi role trong DB, cookie HTTPS, logout/replay và nhiều session độc lập. Có probe riêng kiểm compatibility dependency Tùng; không dùng route probe trong app triển khai.
 
-Toàn bộ suite: 222 test và 71 subtest qua trên macOS; còn cảnh báo deprecation của Starlette/httpx và model review cũ. Đây không thay evidence nghiệm thu review/export/UI hoặc review độc lập của nhóm. Phân công task còn lại chờ Văn chốt riêng.
+Toàn bộ suite sau bổ sung QA restore DB app: 223 test và 71 subtest qua trên macOS; còn cảnh báo deprecation của Starlette/httpx và model review cũ. Đây không thay evidence nghiệm thu review/export/UI hoặc review độc lập của nhóm. Phân công task còn lại chờ Văn chốt riêng.
 
 HTTP smoke trên Uvicorn với DB/user tạm đã migration: health báo auth=true, reviews/exports=false; login/me/cases trả 200, logout 204, phát lại cookie đã thu hồi trả 401. Đã dừng server và xóa dữ liệu tạm sau kiểm.
+
+## Bàn giao mốc trước trưa thứ Năm
+
+Trang login đã kiểm bằng Chromium desktop/mobile: sai/đúng mật khẩu, reload giữ session, logout và storage không giữ token. Kiểm backup–restore DB app có case/ảnh/auth/schema tại `tests/test_beta_restore_integration.py` đã qua. Ma trận và đầu vào còn chờ ở [THURSDAY_HANDOFF.md](THURSDAY_HANDOFF.md) và [TEST_MATRIX.md](TEST_MATRIX.md). Chưa nghiệm thu luồng UI nghiệp vụ/review/export của nhóm.

@@ -43,3 +43,9 @@ Trang chủ không nhận file guideline V0 hoặc link CVAT.
 trước; backend T09 có API case/ảnh nhưng yêu cầu ghép auth và DTO theo
 `docs/T09_HANDOFF.md` trước khi chuyển frontend sang API thật. Không coi
 việc thêm trang chủ là đã hoàn tất tích hợp frontend/backend.
+
+## Auth của Văn
+
+Trang riêng `/login.html`, CSS `css/auth.css`, helper `js/auth.js` và UI `js/login.js` dùng cookie/session thật. Cần backend có APP_ORIGIN; xem `docs/AUTH_HANDOFF.md` từ gốc repo. `M14Auth.me()` đọc user/CSRF sau reload; `M14Auth.request(path, options)` chỉ gọi API cùng origin và thêm CSRF cho thao tác ghi. Không lưu mật khẩu/token vào storage.
+
+UI nghiệp vụ và `api.js` của Hòa được giữ nguyên, vẫn cần Hòa ghép multipart/DTO/auth/API thật. Văn không đổi chế độ mock hoặc thêm nghiệp vụ thay Hòa.

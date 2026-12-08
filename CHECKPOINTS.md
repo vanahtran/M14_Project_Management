@@ -48,6 +48,15 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 - Vũ chủ trì rà soát T24, Tùng review, Văn chốt phạm vi beta. T25 cập nhật mốc 10/12 và 13/12 ở nơi lưu báo cáo riêng.
 - **Reuse/metrics T20 và dashboard T21 chuyển sang tuần 3.** Beta tuần 2 chưa cần hai phần này để rehearsal; pilot chính thức chờ T20. Không ghi beta đã có tính năng chưa triển khai.
 
+## Chuẩn bị mốc 10/12 cập nhật ngày 08/12
+
+- Văn đã hoàn thiện auth backend và trang `/login.html` dựa trên code Tùng, giữ nguyên module review/export và UI nghiệp vụ. Code đã kiểm `92aa87c`, PR nháp #12 chưa merge/review độc lập.
+- Toàn suite 223 test và 71 subtest qua; có 13 test auth thật và 1 test mới chạy backup/restore CLI trên DB app đã migration có case/ảnh. Browser desktop/mobile kiểm login/reload/logout qua. Kết quả này không thay nghiệm thu luồng nhóm hoặc TC đầy đủ.
+- Đã soạn kịch bản demo, ma trận QA và danh sách nhận bài ở [THURSDAY_HANDOFF.md](docs/THURSDAY_HANDOFF.md), [TEST_MATRIX.md](docs/TEST_MATRIX.md), [DEMO_FLOW.md](docs/DEMO_FLOW.md).
+- T25 có bản nháp chuẩn bị `M14_Project_Reports/bao-cao-M14-10-12-2026.md` cạnh repo và evidence riêng. Chưa nộp, chưa Tùng review, không ghi kết quả tương lai.
+- Chờ Hòa UI thật T08/T14/T19; Tùng review/export nối DB/route T10/T18 và ba link CVAT T07; Vũ reuse/metrics/dashboard T20/T21. Minh T09/T17 đã có; cần phối hợp seed và review chéo theo phân công dự kiến.
+- Văn không triển khai thay các module còn chờ; chưa ghi T15/T22/T25 hoặc TC01–TC12 Done và chưa chia lại việc giai đoạn sau.
+
 ## Tuần 3 · 14–20/12/2026 — Reuse, pilot và bàn giao
 
 - **Trần Anh Văn:** [T31](CONG_VIEC.md#t31), [T33](CONG_VIEC.md#t33).
