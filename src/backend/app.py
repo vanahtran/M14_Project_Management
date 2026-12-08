@@ -14,6 +14,7 @@ from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError, OperationalError
 from starlette.exceptions import HTTPException
 
+from .auth import install_auth
 from .config import Settings
 from .db import make_engine, session_factory
 from .dependencies import configure_auth
@@ -92,6 +93,8 @@ def create_app(
         configure_auth(app, resolve_user_id=resolve_user_id, require_csrf=require_csrf)
     elif resolve_user_id is not None or require_csrf is not None:
         raise ValueError("Configure both identity resolver and CSRF guard.")
+    else:
+        install_auth(app)
     app.add_middleware(RequestBoundary, max_bytes=settings.max_request_bytes)
 
     @app.exception_handler(ApiError)
