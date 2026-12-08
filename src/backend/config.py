@@ -1,0 +1,41 @@
+"""Configuration for the T09 data API; authentication is supplied by Văn."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Settings:
+    database_url: str
+    upload_dir: Path
+    cvat_allowed_hosts: tuple[str, ...] = ("app.cvat.ai",)
+    max_upload_bytes: int = 5 * 1024 * 1024
+    max_images: int = 5
+    max_image_pixels: int = 40_000_000
+
+    @property
+    def max_request_bytes(self) -> int:
+        return self.max_upload_bytes * self.max_images + 128 * 1024
+
+    @classmethod
+    def from_env(cls) -> Settings:
+        data_dir = (
+            Path(os.environ.get("LOCALAPPDATA", str(Path.home() / ".local/share")))
+            / "GuidelineHub"
+        )
+        return cls(
+            database_url=os.environ.get(
+                "DATABASE_URL", f"sqlite:///{(data_dir / 'm14.db').as_posix()}"
+            ),
+            upload_dir=Path(
+                os.environ.get("UPLOAD_DIR", str(data_dir / "uploads"))
+            ).resolve(),
+            cvat_allowed_hosts=tuple(
+                h.strip().lower()
+                for h in os.environ.get("CVAT_ALLOWED_HOSTS", "app.cvat.ai").split(",")
+                if h.strip()
+            ),
+        )

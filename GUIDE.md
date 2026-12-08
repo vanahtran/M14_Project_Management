@@ -86,7 +86,11 @@ T05 chỉ thay đổi tài liệu. T09 mới triển khai API lưu/đọc case; 
 
 ## Cài đặt và chạy
 
-Repo hiện có tài liệu thiết kế và dữ liệu mẫu, chưa có mã nguồn ứng dụng. Phương án công nghệ được đề nghị chốt tại T05 nằm trong ARCHITECTURE; chưa có lệnh cài đặt, chạy hay test ứng dụng được kiểm chứng. T09 sẽ bổ sung phiên bản dependency đã kiểm, cấu hình môi trường, lệnh migration/chạy/test và cách lưu database/ảnh bền sau khi khởi tạo code. Không chạy các endpoint ví dụ trong API.md như thể server đã tồn tại.
+Ngày 08/12/2026, Minh xác nhận dùng T05 đã merge làm cơ sở T09. Theo phân công mới được cung cấp: Văn phụ trách auth; Minh làm API case/ảnh/database; review của Tùng, reuse/metrics của Vũ. Đây là ghi nhận phạm vi triển khai, không phải tự xác nhận review/nghiệm thu thay thành viên.
+
+T09 đã có backend FastAPI và migration SQLite; cách cài/chạy/test và điểm nối auth ở [T09_HANDOFF.md](docs/T09_HANDOFF.md) hoặc [backend README](src/backend/README.md). API có tạo/list/detail/patch case, tìm kiếm và upload/đọc ảnh. Endpoint có bảo vệ vẫn trả 401 khi chưa tích hợp auth Văn; chưa có luồng người dùng thật xuyên UI/auth/review. Frontend Hòa hiện là prototype mock và cần ghép đúng DTO/multipart.
+
+Tài liệu T05 ở trên là bản thiết kế lịch sử; trạng thái module thực tế và các giới hạn tích hợp xem bàn giao T09. Không coi endpoint release/export/reuse trong thiết kế là đã được đăng ký vào app.
 
 ## Tài liệu liên quan
 

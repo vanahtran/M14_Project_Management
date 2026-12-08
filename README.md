@@ -2,7 +2,7 @@
 
 Web app dùng bên cạnh CVAT để lưu, tìm kiếm và duyệt quyết định cho các tình huống khó khi gán nhãn. MVP tập trung vào bounding box người và phương tiện trong ảnh đường phố, theo hướng dữ liệu ADAS.
 
-Cấu trúc theo cách làm quen thuộc của các lab Day07/Day09: đọc hướng dẫn, nhận việc, triển khai, kiểm tra và review. Repo hiện có khung thư mục và tài liệu; chưa có mã nguồn ứng dụng chạy được.
+Cấu trúc theo cách làm quen thuộc của các lab Day07/Day09: đọc hướng dẫn, nhận việc, triển khai, kiểm tra và review. Đã có backend T09 cho case/ảnh/database và các module pre-work của nhóm. Xem [bàn giao T09](docs/T09_HANDOFF.md) để cài/chạy; còn cần ghép auth của Văn, UI của Hòa và review của Tùng trước khi demo luồng người dùng đầy đủ. Frontend hiện vẫn có chế độ mock được đánh dấu riêng.
 
 ## Bắt đầu từ đâu?
 

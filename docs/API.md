@@ -4,6 +4,8 @@ Ngày 05/12/2026 · Owner: Đinh Hữu Minh · Reviewer: Nguyễn Huy Thiên Hò
 
 **Đây là hợp đồng thiết kế chờ review. Chưa có endpoint nào được triển khai hoặc kiểm thử trong T05.** Tất cả ID, timestamp, nội dung và số liệu trong ví dụ là minh họa, không phải kết quả vận hành/pilot. Xem [ARCHITECTURE](ARCHITECTURE.md) và [DATA_MODEL](DATA_MODEL.md).
 
+**Cập nhật triển khai 08/12:** Minh đã được yêu cầu bắt đầu T09 theo bản T05 đã merge. Trạng thái endpoint và điểm nối auth (Văn phụ trách), review (Tùng), reuse/metrics (Vũ) ở [T09_HANDOFF](T09_HANDOFF.md). Lộ trình task trong tài liệu dưới đây là bản thiết kế ban đầu; không thay xác nhận phân công mới hoặc bằng chứng tích hợp. Auth/review/release/reuse chưa được triển khai trong app T09; dữ liệu case/ảnh đã có route và test riêng.
+
 ## 1. Quy ước chung
 
 - Base path `/api`; cùng origin với frontend. JSON UTF-8, ID INTEGER dương, timestamp ISO 8601 UTC `Z`, không có trailing slash trong contract.
