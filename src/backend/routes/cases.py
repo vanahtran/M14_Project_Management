@@ -19,6 +19,7 @@ from ..models import Attachment, Project, User
 from ..schemas import AttachmentMetadata, CaseFilters, CaseMetadata, CasePatch
 from ..services import case_service as service
 from ..services.image_service import attachment_path, prepare_images
+from ..services.release_service import list_snapshot_cases
 
 router = APIRouter(prefix="/api", tags=["cases"])
 Id = Annotated[int, Path(gt=0)]
@@ -105,7 +106,7 @@ def projects(request: Request, db: Db, user: Actor):
                 "name": p.name,
                 "description": p.description,
                 "is_active": p.is_active,
-                "current_release_id": None,
+                "current_release_id": p.current_release_id,
             }
             for p in items
         ],
@@ -118,6 +119,14 @@ def projects(request: Request, db: Db, user: Actor):
 @router.get("/cases")
 def cases(request: Request, db: Db, user: Actor):
     filters = parse_filters(request)
+    if filters.scope == "effective" or filters.release_id is not None:
+        items, total = list_snapshot_cases(db, filters)
+        return {
+            "items": items,
+            "page": filters.page,
+            "page_size": filters.page_size,
+            "total": total,
+        }
     items, total = service.list_cases(db, filters)
     return {
         "items": [service.case_dto(db, case, user, detail=False) for case in items],

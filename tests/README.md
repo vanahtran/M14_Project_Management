@@ -1,5 +1,11 @@
 # Kiểm thử
 
+## T17 — guideline release trên SQLite thật
+
+Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_releases.py` từ gốc repo (44 test), hoặc `pytest -q` cho cả T09/T17 và các unittest cũ. Xem [bàn giao T17](../docs/T17_HANDOFF.md).
+
+T17 kiểm v1 → r2 → v1.1, snapshot/export cũ bất biến sau khi đổi dữ liệu live, restart, role/CSRF, patch/publish CAS, hai người publish đồng thời, ảnh thiếu/hash sai và audit lỗi rollback, xác nhận case bị bỏ, tìm/lọc/phân trang snapshot qua nhiều project, trigger DB, upgrade T09 có dữ liệu và health từ chối schema cũ. Fixture approve chỉ tạo model bàn giao T09; không thay bằng chứng route review/auth/UI thật. Export kiểm renderer Markdown của Tùng; không có route hoặc PDF T18 mới trong T17.
+
 Đặt kiểm thử luồng tạo–duyệt–tìm, phân quyền, phiên bản và export tại đây; kiểm thử gắn với framework có thể nằm cạnh module tương ứng trong `src/`.
 
 Ưu tiên kiểm tra annotator không tự duyệt qua API, phiên bản cũ không bị sửa và export đúng snapshot. Bổ sung lệnh chạy vào GUIDE.md khi có bộ kiểm thử. Hiện có test cho state machine review T10, validator CVAT, seed dry-run T12, export T18, backup/restore T22 và công cụ kiểm tra kế hoạch của Văn:

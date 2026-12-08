@@ -104,7 +104,7 @@ Endpoint không hỗ trợ HTTP method trả 405; lỗi framework cũng dùng en
 GET `/health` → 200, ví dụ giai đoạn T09 trước T10:
 
 ```json
-{"status":"ok","contract_version":"0.1","capabilities":{"reviews":false,"releases":false,"exports":false,"reuse":false,"metrics":false}}
+{"status":"ok","contract_version":"0.1","schema_revision":"0002_t17","capabilities":{"auth":false,"reviews":false,"releases":true,"exports":false,"reuse":false,"metrics":false}}
 ```
 
 Capabilities chỉ true khi module được triển khai và bật, không dựa trên tài liệu. GET `/projects?page=1&page_size=20` trả `{items:[{id,name,description,is_active,current_release_id}],page,page_size,total}`, sắp theo name rồi id tăng dần; page_size 1–100. current_release_id=null trước release đầu tiên. Không có CRUD project UI trong T09; project do công cụ nội bộ tạo/import.
@@ -191,6 +191,8 @@ Các nhóm filter kết hợp AND; status lặp OR. Tag/token trùng được de
 
 T09 trước T17 phải từ chối scope=effective/release_id với 409 FEATURE_NOT_READY; không bỏ qua filter âm thầm. Trước T10, tìm decision fields chưa có thì chỉ tìm case fields. Sau T10, scope=all tìm latest approved revision và hiển thị rõ publication_status; history không được trộn vào library effective. UI gọi health rồi disable chức năng chưa có.
 
+T17 đã triển khai hai bộ lọc snapshot này. CaseListItem lấy từ snapshot có `row_version=null` (chỉ đọc), `selected_release_id` là bản đã chọn; tìm scope=effective dùng các current release. `release_id` trả `effective_decision=null`; đọc current decision qua case detail. Health yêu cầu schema có đủ bảng/cột T17, schema cũ trả 503 SCHEMA_NOT_READY. auth chỉ true khi đã đăng ký đủ hai callback của Văn.
+
 Ví dụ GET `/api/cases?project_id=1&tag=occlusion&status=open&page=1&page_size=20`:
 
 ```json
@@ -274,6 +276,8 @@ POST `/guideline-releases` body:
 
 Chỉ reviewer, cùng project, revision IDs không trùng case. Tạo draft và release_items snapshot từ revision, 201 trả ReleaseDetail. GET `/guideline-releases?project_id=1&page=1&page_size=20` sắp created_at_desc/id_desc; annotator chỉ thấy published, reviewer thấy cả draft, cùng list envelope. GET `/guideline-releases/{id}` trả ReleaseDetail; draft chỉ reviewer xem.
 
+List trả metadata ReleaseDetail, bỏ `items` để tránh tải toàn bộ snapshots; GET detail mới có items. Version 1–40 ký tự, change_reason 1–10000, guideline_markdown 1–100000; draft có thể chưa chọn revision, nhưng publish phải có case và nội dung guideline không chỉ là khoảng trắng. Phần triển khai/bàn giao cụ thể ở [T17_HANDOFF.md](T17_HANDOFF.md).
+
 ReleaseDetail gồm id/project_id/version_label/status/row_version/change_reason/guideline_markdown/supersedes_release_id/created_by/created_at/published_by/published_at/is_current/items. created_by/published_by là `{id,display_name}` hoặc null khi chưa publish. Mỗi item `{id,case_id,revision_id,snapshot}`; snapshot có shape `{schema_version:1,case:{...},decision:{...}}`. case chứa toàn bộ trường snapshot case/timestamps/project name/creator/attachments như DATA_MODEL, decision chứa id/case_id/revision_no/decision_text/rationale/guideline_ref/approved_by/approved_at/supersedes_revision_id. Không lưu publication_status/can_reuse biến động vào snapshot bất biến. Không dựa vào case detail hiện tại khi xem release.
 
 PATCH `/guideline-releases/{id}` chỉ draft, nhận expected_version và tập con change_reason/guideline_markdown/revision_ids. Danh sách revision_ids nếu gửi là thay toàn bộ items của draft, không delta; version_label/project/supersedes không đổi, draft mới được tạo lại nếu chọn sai. HTTP 200 ReleaseDetail row_version+1. Published trả 409 IMMUTABLE_RELEASE.
@@ -287,6 +291,8 @@ POST `/guideline-releases/{id}/publish` body:
 Phải có ít nhất một item, tất cả revision mới nhất đã duyệt trong cùng project, ảnh/hash tồn tại, guideline chung không rỗng. expected_current_release_id và supersedes_release_id phải cùng trỏ current release (hoặc cả null khi đầu tiên). Nếu case bị bỏ khỏi bản trước, acknowledged_removed_case_ids phải đúng tập mã ID bị bỏ; backend trả lỗi chi tiết các ID cần xác nhận khi lệch. Không tự copy tất cả revision sang release mới.
 
 HTTP 200 ReleaseDetail status=published, is_current=true. Transaction khóa ngắn: kiểm draft version/current pointer/revision → snapshot → published fields → project current pointer → first_usable_at còn null → audit. Tranh chấp trả 409; ảnh thiếu/hash sai trả 409 SNAPSHOT_SOURCE_MISSING; sai project hoặc item chưa được duyệt trả 422. Publish lại một release đã published trả 409 IMMUTABLE_RELEASE, không đổi timestamp.
+
+T17 trả `REVISION_NOT_LATEST` khi có revision mới hơn draft; `RELEASE_NOT_CURRENT` khi expected current/supersedes lệch pointer; `REMOVAL_ACK_REQUIRED` kèm `fields[].required_case_ids` khi tập case bị bỏ chưa được xác nhận đúng; `INVALID_REVISION` cho revision thiếu/chưa approve/sai project/trùng case; `SNAPSHOT_INVALID` khi source snapshot không hợp lệ. Bản published chỉ thay `is_current` suy ra khi bản sau phát hành; content/tên/ngày trong snapshot và release bất biến.
 
 ### 6.2. Export
 

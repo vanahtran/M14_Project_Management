@@ -1,4 +1,4 @@
-"""T09 persistence and the shared model interface for Văn's auth and Tùng's review."""
+"""T09/T17 persistence and shared interfaces for auth, review, export and reuse."""
 
 from __future__ import annotations
 
@@ -66,6 +66,10 @@ class Project(Base):
     description: Mapped[str] = mapped_column(Text, default="", server_default="")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="1")
     created_at: Mapped[str] = mapped_column(String(24), default=utc_now)
+    current_release_id: Mapped[int | None] = mapped_column(
+        ForeignKey("guideline_releases.id", use_alter=True),
+        index=True,
+    )
 
 
 class EdgeCase(Base):
@@ -216,3 +220,85 @@ class ActivityLog(Base):
     action: Mapped[str] = mapped_column(String(80))
     payload: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[str] = mapped_column(String(24), default=utc_now)
+
+
+class GuidelineRelease(Base):
+    __tablename__ = "guideline_releases"
+    __table_args__ = (
+        UniqueConstraint("project_id", "version_label"),
+        UniqueConstraint("id", "project_id"),
+        ForeignKeyConstraint(
+            ["supersedes_release_id", "project_id"],
+            ["guideline_releases.id", "guideline_releases.project_id"],
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint("status IN ('draft','published')", name="status"),
+        CheckConstraint("row_version > 0", name="version"),
+        CheckConstraint("length(trim(version_label)) BETWEEN 1 AND 40", name="label"),
+        CheckConstraint(
+            "length(trim(change_reason)) BETWEEN 1 AND 10000", name="reason"
+        ),
+        CheckConstraint(
+            "length(guideline_markdown) BETWEEN 1 AND 100000", name="markdown"
+        ),
+        CheckConstraint(
+            "(status = 'draft' AND published_by IS NULL AND published_at IS NULL "
+            "AND publisher_name IS NULL) OR (status = 'published' "
+            "AND published_by IS NOT NULL AND published_at IS NOT NULL "
+            "AND publisher_name IS NOT NULL)",
+            name="publication",
+        ),
+        Index("ix_guideline_releases_project_published", "project_id", "published_at"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[int] = mapped_column(
+        ForeignKey("projects.id", ondelete="RESTRICT")
+    )
+    version_label: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(
+        String(20), default="draft", server_default="draft"
+    )
+    row_version: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    change_reason: Mapped[str] = mapped_column(Text)
+    guideline_markdown: Mapped[str] = mapped_column(Text)
+    supersedes_release_id: Mapped[int | None] = mapped_column(Integer)
+    created_by: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"))
+    creator_name: Mapped[str] = mapped_column(String(120))
+    created_at: Mapped[str] = mapped_column(String(24), default=utc_now)
+    published_by: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="RESTRICT")
+    )
+    publisher_name: Mapped[str | None] = mapped_column(String(120))
+    published_at: Mapped[str | None] = mapped_column(String(24))
+
+
+class ReleaseItem(Base):
+    __tablename__ = "release_items"
+    __table_args__ = (
+        UniqueConstraint("release_id", "case_id"),
+        UniqueConstraint("id", "revision_id"),
+        ForeignKeyConstraint(
+            ["release_id", "project_id"],
+            ["guideline_releases.id", "guideline_releases.project_id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["case_id", "project_id"],
+            ["edge_cases.id", "edge_cases.project_id"],
+            ondelete="RESTRICT",
+        ),
+        ForeignKeyConstraint(
+            ["revision_id", "case_id"],
+            ["decision_revisions.id", "decision_revisions.case_id"],
+            ondelete="RESTRICT",
+        ),
+        Index("ix_release_items_revision", "revision_id"),
+        Index("ix_release_items_case", "case_id"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    release_id: Mapped[int] = mapped_column(Integer)
+    project_id: Mapped[int] = mapped_column(Integer)
+    case_id: Mapped[int] = mapped_column(Integer)
+    revision_id: Mapped[int] = mapped_column(Integer)
+    snapshot_json: Mapped[dict] = mapped_column(JSON)
+    search_text: Mapped[str] = mapped_column(Text)
