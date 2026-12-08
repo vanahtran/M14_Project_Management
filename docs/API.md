@@ -4,7 +4,7 @@ Ngày 05/12/2026 · Owner: Đinh Hữu Minh · Reviewer: Nguyễn Huy Thiên Hò
 
 **Đây là hợp đồng thiết kế chờ review. Chưa có endpoint nào được triển khai hoặc kiểm thử trong T05.** Tất cả ID, timestamp, nội dung và số liệu trong ví dụ là minh họa, không phải kết quả vận hành/pilot. Xem [ARCHITECTURE](ARCHITECTURE.md) và [DATA_MODEL](DATA_MODEL.md).
 
-**Cập nhật triển khai 08/12:** Minh đã được yêu cầu bắt đầu T09 theo bản T05 đã merge. Trạng thái endpoint và điểm nối auth (Văn phụ trách), review (Tùng), reuse/metrics (Vũ) ở [T09_HANDOFF](T09_HANDOFF.md). Lộ trình task trong tài liệu dưới đây là bản thiết kế ban đầu; không thay xác nhận phân công mới hoặc bằng chứng tích hợp. Auth/review/release/reuse chưa được triển khai trong app T09; dữ liệu case/ảnh đã có route và test riêng.
+**Cập nhật triển khai 08/12:** Minh đã được yêu cầu bắt đầu T09 theo bản T05 đã merge. Trạng thái endpoint và điểm nối auth (Tùng phụ trách theo điều chỉnh của Văn ngày 08/12/2026), review (Tùng), reuse/metrics (Vũ) ở [T09_HANDOFF](T09_HANDOFF.md). Lộ trình task trong tài liệu dưới đây là bản thiết kế ban đầu; không thay xác nhận phân công mới hoặc bằng chứng tích hợp. Auth/review/release/reuse chưa được triển khai trong app T09; dữ liệu case/ảnh đã có route và test riêng.
 
 ## 1. Quy ước chung
 
@@ -20,7 +20,7 @@ Ngày 05/12/2026 · Owner: Đinh Hữu Minh · Reviewer: Nguyễn Huy Thiên Hò
 | Endpoint | Task / owner | Quyền |
 |---|---|---|
 | GET `/health` | T09 Minh | Public, không chứa cấu hình bí mật |
-| POST `/auth/login`; GET `/auth/me`; POST `/auth/logout` | Auth tối thiểu T09 phối hợp T10; hoàn thiện T15 Minh | Login public; còn lại authenticated |
+| POST `/auth/login`; GET `/auth/me`; POST `/auth/logout` | Auth tối thiểu T09 phối hợp T10; hoàn thiện T15 Tùng | Login public; còn lại authenticated |
 | GET `/projects` | T09 Minh | Authenticated |
 | POST/GET `/cases`; GET/PATCH `/cases/{case_id}` | T09 Minh | Authenticated; PATCH chỉ owner open/needs_info |
 | POST `/cases/{case_id}/attachments`; GET `/attachments/{attachment_id}` | T09 Minh | Upload chỉ owner open/needs_info; xem ảnh authenticated |

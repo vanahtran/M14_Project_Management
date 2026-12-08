@@ -20,9 +20,9 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 - **Trần Anh Văn:** [T01](#t01), [T02](#t02), [T03](#t03), [T13](#t13), [T25](#t25), [T31](#t31), [T33](#t33).
 - **Nguyễn Huy Thiên Hòa:** [T04](#t04), [T08](#t08), [T14](#t14), [T19](#t19), [T21](#t21), [T27](#t27).
-- **Đinh Hữu Minh:** [T05](#t05), [T09](#t09), [T15](#t15), [T17](#t17), [T20](#t20), [T28](#t28).
+- **Đinh Hữu Minh:** [T05](#t05), [T09](#t09), [T17](#t17), [T20](#t20), [T28](#t28).
 - **Tạ Xuân Anh Vũ:** [T06](#t06), [T11](#t11), [T16](#t16), [T23](#t23), [T24](#t24), [T26](#t26), [T29](#t29).
-- **Nguyễn Thế Tùng:** [T07](#t07), [T10](#t10), [T12](#t12), [T18](#t18), [T22](#t22), [T30](#t30), [T32](#t32).
+- **Nguyễn Thế Tùng:** [T07](#t07), [T10](#t10), [T12](#t12), [T15](#t15), [T18](#t18), [T22](#t22), [T30](#t30), [T32](#t32).
 
 <a id="t01"></a>
 
@@ -196,13 +196,13 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T15 — Phân quyền ở backend
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Nguyễn Thế Tùng. **Reviewer dự kiến:** Đinh Hữu Minh.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T09,T10.
-- **File cần tạo/sửa:** `src/backend/auth.py`; `src/backend/routes/auth.py`; `src/backend/app.py`; `tests/test_permissions.py`.
+- **File cần tạo/sửa:** `src/backend/services/auth_service.py`; `src/backend/services/auth_workflow.py`; `src/backend/routes/auth.py`; adapter DB/session; `src/backend/app.py`; `tests/test_permissions.py`.
 - **Thực hiện:** Làm đăng nhập, role phía server và ràng buộc quyền tại API; lấy identity từ xác thực, không tin role client.
 - **Tiêu chí hoàn thành:** Annotator gọi trực tiếp API duyệt nhận từ chối; reviewer đúng quyền duyệt được; tài khoản chưa đăng nhập bị chặn. TC04.
 - **Đầu ra bàn giao:** Auth, ma trận quyền và test trực tiếp API.
-- **Bắt đầu/lưu ý:** Sau T09/T10; Minh sở hữu auth.py; không dùng role chọn trên UI làm quyền.
+- **Bắt đầu/lưu ý:** Theo điều chỉnh của Văn ngày 08/12/2026: dùng auth Tùng đã chuẩn bị ở `0965a65` (nhánh `tung`), không làm auth riêng cho Văn. Tùng tiếp tục adapter SQLite và nối resolver/CSRF vào T09/T17; Minh review tích hợp dự kiến. Chưa merge, chưa nghiệm thu. Không dùng role chọn trên UI làm quyền. 5 giờ là ước lượng cũ; tải tuần 2 của Tùng cần thống nhất lại, chưa cam kết lịch mới.
 
 <a id="t16"></a>
 
