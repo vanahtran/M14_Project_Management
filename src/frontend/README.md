@@ -30,3 +30,16 @@ Sau đó mở trình duyệt tại: `http://localhost:5500`
 
 - Hiện tại `js/api.js` đang bật `USE_MOCK: true`, dùng `localStorage` để lưu danh sách case mẫu và các case bạn tạo mới (tải lại trang vẫn giữ nguyên dữ liệu).
 - Khi Backend (Minh — **T09**) hoàn thành, đổi `USE_MOCK: false` và cập nhật `API_BASE_URL` trong `src/frontend/js/api.js`.
+
+## Trang chủ 3D trước giao diện hiện có
+
+Chạy FastAPI theo hướng dẫn backend, rồi mở `http://127.0.0.1:8000/`.
+Trang gốc phục vụ `home.html`; nút **Bắt đầu** mở `index.html#/cases`,
+nút **Tạo case mới** mở `index.html#/cases/new`. Giao diện index, CSS,
+router và API client hiện có được giữ nguyên. Khối hạt 3D được vẽ trực tiếp bằng canvas trong `home.html`.
+Trang chủ không nhận file guideline V0 hoặc link CVAT.
+
+Đây chỉ là lớp điều hướng trước ứng dụng. API client gốc vẫn dùng mock như
+trước; backend T09 có API case/ảnh nhưng yêu cầu ghép auth và DTO theo
+`docs/T09_HANDOFF.md` trước khi chuyển frontend sang API thật. Không coi
+việc thêm trang chủ là đã hoàn tất tích hợp frontend/backend.

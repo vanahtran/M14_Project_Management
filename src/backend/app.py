@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError, OperationalError
 from starlette.exceptions import HTTPException
@@ -168,6 +170,15 @@ def create_app(
         }
 
     app.include_router(router)
+
+    # The landing page is an entry point; the original index and case UI stay intact.
+    frontend = Path(__file__).resolve().parents[1] / "frontend"
+    if frontend.is_dir():
+        @app.get("/", include_in_schema=False)
+        def homepage():
+            return FileResponse(frontend / "home.html")
+
+        app.mount("/", StaticFiles(directory=frontend), name="frontend")
     return app
 
 
