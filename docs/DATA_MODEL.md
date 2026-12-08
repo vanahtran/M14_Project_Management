@@ -170,11 +170,15 @@ Revision được tạo chỉ khi approve thành công; không có revision draf
 | `guideline_markdown` | TEXT NOT NULL, 1–100000 | Quy tắc chung; copy nội dung tại lúc publish, không đọc file làm việc khi export |
 | `supersedes_release_id` | FK guideline_releases.id NULL | Bản hiện hành mà bản mới thay thế, cùng project |
 | `created_by` | FK users.id NOT NULL | Actor tạo draft |
+| `creator_name` | TEXT NOT NULL | T17 giữ tên actor tại lúc tạo draft, không đọc lại tên live khi export |
 | `created_at` | UTC NOT NULL | Thời điểm tạo |
 | `published_by` | FK users.id NULL | NOT NULL khi published |
+| `publisher_name` | TEXT NULL | T17 giữ tên actor tại lúc publish; NULL khi draft |
 | `published_at` | UTC NULL | NOT NULL khi published |
 
 Bản published và release_items tương ứng bất biến. `is_current` được tính từ projects.current_release_id, không ghi vào release. Publish transaction kiểm con trỏ hiện hành bằng expected_current_release_id; cập nhật con trỏ và first_usable_at cùng transaction. Composite FK `(supersedes_release_id, project_id)` → releases(id, project_id) và projects(current_release_id, id) → releases(id, project_id) bảo vệ cùng project; thêm UNIQUE(id, project_id) ở releases.
+
+T17 thực tế trên SQLite: supersedes và release_items dùng FK ghép như thiết kế. Riêng current pointer dùng FK một cột + trigger INSERT/UPDATE bắt buộc target cùng project, đã published; cột nullable thêm trực tiếp để tránh rebuild bảng projects đang được T09 tham chiếu. Xem [SQLite ADD COLUMN](https://www.sqlite.org/lang_altertable.html#alter_table_add_column). Không tắt foreign_keys. Các trigger bất biến T09 được giữ nguyên. Tên creator/publisher được lưu riêng như trên để bản lịch sử không đổi attribution sau khi user đổi tên.
 
 ### 4.2. `release_items`
 

@@ -90,7 +90,9 @@ Ngày 08/12/2026, Minh xác nhận dùng T05 đã merge làm cơ sở T09. Theo 
 
 T09 đã có backend FastAPI và migration SQLite; cách cài/chạy/test và điểm nối auth ở [T09_HANDOFF.md](docs/T09_HANDOFF.md) hoặc [backend README](src/backend/README.md). API có tạo/list/detail/patch case, tìm kiếm và upload/đọc ảnh. Endpoint có bảo vệ vẫn trả 401 khi chưa tích hợp auth của Tùng; chưa có luồng người dùng thật xuyên UI/auth/review. Frontend Hòa hiện là prototype mock và cần ghép đúng DTO/multipart.
 
-Tài liệu T05 ở trên là bản thiết kế lịch sử; trạng thái module thực tế và các giới hạn tích hợp xem bàn giao T09. Không coi endpoint release/export/reuse trong thiết kế là đã được đăng ký vào app.
+T17 đã thêm API draft/publish guideline, snapshot bất biến và tìm bản hiện hành/lịch sử; chạy `alembic upgrade head` lên `0002_t17`. Xem [T17_HANDOFF.md](docs/T17_HANDOFF.md) cho payload, helper ghép review/export và kiểm thử. T17 tiếp tục dùng auth callback của Văn và DecisionRevision do review của Tùng tạo; không có login/review/export/reuse/metrics mới trong đợt này.
+
+Tài liệu T05 ở trên là bản thiết kế lịch sử; trạng thái module thực tế và các giới hạn tích hợp xem bàn giao T09/T17. Health chỉ bật releases sau T17; các endpoint export/reuse trong thiết kế vẫn chờ module tương ứng được tích hợp.
 
 ## Tài liệu liên quan
 

@@ -2,6 +2,8 @@
 
 Ngày 08/12/2026 · Owner: Đinh Hữu Minh · Reviewer theo task: Nguyễn Huy Thiên Hòa.
 
+Ghi chú sau T09: nội dung dưới đây ghi phạm vi tại PR #7. Nhánh có T17 dùng migration `0002_t17`, bật releases và tìm snapshot; xem [bàn giao T17](T17_HANDOFF.md). Trang chủ/frontend đã được Văn mount ở product sau PR #7; phần mô tả chưa mount dưới đây là trạng thái tại bàn giao T09.
+
 ## Phạm vi đã triển khai
 
 Theo xác nhận của Minh trong chat ngày 08/12, dùng bản T05 đã merge ở [PR #3](https://github.com/vanahtran/M14_Project_Management/pull/3) làm cơ sở triển khai. Đây không phải ghi nhận Hòa đã Approve T05. Phân công mới: Tùng làm auth (điều chỉnh của Văn ngày 08/12/2026, thay phân công auth cho Văn trước đó); Minh chỉ làm dữ liệu/API case/ảnh; review vẫn của Tùng, reuse/metrics của Vũ. T17 chưa triển khai trong đợt T09 này.

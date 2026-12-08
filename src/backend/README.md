@@ -2,7 +2,7 @@
 
 Phần việc dự kiến của Đinh Hữu Minh: API, lưu trữ, phân quyền, review và phiên bản. Phối hợp Nguyễn Thế Tùng về liên kết CVAT, export và kiểm thử.
 
-T09 của Minh đã có app FastAPI, migration SQLite, API case/search/upload và test API. Xem [bàn giao T09](../../docs/T09_HANDOFF.md) để chạy và ghép auth do Tùng phụ trách theo điều chỉnh của Văn ngày 08/12/2026. App mặc định chặn endpoint có bảo vệ khi auth chưa được nối; chưa có login, route review, release hoặc reuse/metrics.
+T09 của Minh đã có app FastAPI, migration SQLite, API case/search/upload và test API. T17 thêm draft/publish guideline, snapshot bất biến và tìm bản hiện hành/lịch sử, migration `0002_t17`. Xem [bàn giao T09](../../docs/T09_HANDOFF.md) để chạy và ghép auth do Tùng phụ trách; [bàn giao T17](../../docs/T17_HANDOFF.md) ghi API và helper ghép Tùng/Hòa/Vũ. App mặc định chặn endpoint có bảo vệ khi auth chưa được nối; chưa có login, route review/export hoặc reuse/metrics.
 
 Các module Tùng chuẩn bị trước, giữ nguyên phần sở hữu và trạng thái tích hợp:
 
