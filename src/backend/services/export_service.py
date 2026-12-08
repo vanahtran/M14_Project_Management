@@ -250,7 +250,7 @@ def _parse_attachments(
     return parsed
 
 
-def _case_cvat_line(raw_url: object, case_code: str) -> str:
+def _case_cvat_line(raw_url: object, case_code: str, allowed_hosts) -> str:
     if raw_url is None or (isinstance(raw_url, str) and not raw_url.strip()):
         return "- **CVAT:** chưa có link."
 
@@ -261,7 +261,7 @@ def _case_cvat_line(raw_url: object, case_code: str) -> str:
             HTTP_CONFLICT,
         )
 
-    info = parse_cvat_url(raw_url)
+    info = parse_cvat_url(raw_url, allowed_hosts)
     if not info.ok:
         _fail(
             ERR_SNAPSHOT_INVALID,
@@ -277,7 +277,8 @@ def _render_item(
     number: int,
     *,
     attachment_prefix: str,
-) -> tuple[list[str], list[AttachmentRef]]:
+    allowed_hosts,
+) -> tuple[list[str], list[tuple[AttachmentRef, str | None]]]:
     snapshot = _as_mapping(item.get("snapshot"), "item.snapshot")
     schema_version = snapshot.get("schema_version")
     if schema_version != SCHEMA_VERSION:
@@ -311,6 +312,9 @@ def _render_item(
     approved_by = _display_name(decision.get("approved_by"), "decision.approved_by")
     approved_at = _required_text(decision.get("approved_at"), "decision.approved_at")
     revision_id = _positive_int(decision.get("id"), "decision.id")
+    supersedes_id = decision.get("supersedes_revision_id")
+    if supersedes_id is not None:
+        _positive_int(supersedes_id, "decision.supersedes_revision_id")
 
     project_name = case.get("project_name") or case.get("project")
     if isinstance(project_name, Mapping):
@@ -342,13 +346,13 @@ def _render_item(
     refs = _parse_attachments(case.get("attachments"), case_code)
 
     lines = [
-        f"## {number}. {case_code} — {_escape_heading(title)}",
+        f"## {number}. {_escape_heading(case_code)} — {_escape_heading(title)}",
         "",
         f"- **Revision:** r{revision_no} (id {revision_id})",
         f"- **Dự án:** {project_label}",
         f"- **Người tạo:** {creator_label}",
         f"- **Tags:** {tags_text}",
-        _case_cvat_line(case.get("cvat_url"), case_code),
+        _case_cvat_line(case.get("cvat_url"), case_code, allowed_hosts),
         "",
         "### Câu hỏi",
         "",
@@ -381,8 +385,7 @@ def _render_item(
             f"- **Quy tắc:** {_escape_inline(guideline_ref)}",
             f"- **Người duyệt:** {_escape_inline(approved_by)}",
             f"- **Ngày duyệt:** {_escape_inline(approved_at)}",
-            f"- **Revision thay thế:** "
-            f"{'r' + str(decision['supersedes_revision_id']) if isinstance(decision.get('supersedes_revision_id'), int) else '—'}",
+            f"- **ID revision trước:** {supersedes_id if supersedes_id is not None else '—'}",
             "",
             "---",
             "",
@@ -396,6 +399,7 @@ def render_release_markdown(
     release: Mapping,
     *,
     attachment_url_prefix: str = "/api/attachments",
+    allowed_cvat_hosts: Iterable[str] | str | None = None,
 ) -> RenderedExport:
     """Sinh Markdown từ ``ReleaseDetail`` snapshot.
 
@@ -449,8 +453,9 @@ def render_release_markdown(
     )
     published_at = _required_text(release.get("published_at"), "release.published_at")
 
+    first_item = _as_mapping(items[0], "release.items[1]")
     first_case = _as_mapping(
-        _as_mapping(items[0].get("snapshot"), "item.snapshot").get("case"),
+        _as_mapping(first_item.get("snapshot"), "item.snapshot").get("case"),
         "snapshot.case",
     )
     project_name = first_case.get("project_name")
@@ -464,6 +469,7 @@ def render_release_markdown(
             _as_mapping(item, f"release.items[{number}]"),
             number,
             attachment_prefix=attachment_url_prefix,
+            allowed_hosts=allowed_cvat_hosts,
         )
         body.extend(rendered)
         all_refs.extend(ref for ref, _ in refs)

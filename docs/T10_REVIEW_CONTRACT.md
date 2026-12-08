@@ -3,7 +3,7 @@
 - **Task:** T10 — Xây reviewer flow ban đầu. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Đinh Hữu Minh.
 - **Trạng thái:** **Pre-work, chưa phải T10 Done.** T09 chưa có `models.py`, `db.py`, `auth.py` và app FastAPI trong `product`, nên route/transaction/audit chưa thể ghép.
 - **Đã làm trước:** state machine thuần trong `src/backend/services/review_service.py`, 24 test trong `tests/test_reviews.py`, hợp đồng này.
-- **Chưa làm:** `src/backend/routes/reviews.py`, ghi DB, session/auth, audit, response API thật, evidence TC04/TC05.
+- **Chưa làm:** adapter DB/session/auth thật, audit thực tế, API ghép T09 và evidence TC04/TC05. Router factory review/history/resubmit và bộ điều phối transaction thử với adapter mẫu đã có; xem [bàn giao adapter](TUNG_ADAPTER_HANDOFF.md).
 - **Ranh giới:** không sửa `models.py`, `db.py`, `auth.py` của Minh. Không thay hợp đồng trong [API.md](API.md) mục 5; tài liệu này chỉ mô tả cách triển khai hợp đồng đó.
 
 ## 1. Vì sao làm trước được
@@ -21,7 +21,7 @@ T05 đã chốt ba action, trạng thái và điều kiện approve. Phần dễ
 | `src/backend/services/review_service.py` | State machine thuần; không import FastAPI/SQLAlchemy, không đọc DB/network |
 | `tests/test_reviews.py` | 24 test cho quyền, version, trạng thái, revision, validation |
 | `src/backend/__init__.py`, `src/backend/services/__init__.py` | Đánh dấu package Python |
-| `src/backend/routes/reviews.py` | **Chưa tạo** — chờ T09 cung cấp app/dependency/transaction |
+| `src/backend/routes/reviews.py` | Router factory — chờ T09 cung cấp app/dependency/transaction |
 
 Service không tự ghi DB. Nó trả `ReviewPlan`; route T10 chịu trách nhiệm ghi event/revision/case/audit trong một transaction.
 
