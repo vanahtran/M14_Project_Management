@@ -91,6 +91,8 @@ tạm để Minh hợp nhất với backend T09, không thay requirements của 
 Các test adapter/route giả lập không thay test server, database, concurrency,
 TC07 hoặc xác nhận link CVAT thực.
 
-## Điều chỉnh sau tích hợp ngày 08/12/2026
+## Giữ phân công đã gửi trước trưa thứ Năm
 
-Theo chỉ đạo Văn: Tùng tiếp tục auth T15 (Minh review dự kiến), review T10 và export T18. Văn nhận phần thực hiện còn lại T22/T32, giữ nguyên pre-work Tùng. Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn yêu cầu Pillow <13. Router/workflow được hợp nhất vào repo không có nghĩa đã nối repository SQLite hoặc bật capability app; Tùng tiếp tục phần tích hợp này.
+Văn hoàn thiện auth dựa trên code Tùng (AUTH_HANDOFF.md, PR #12), tổ chức tích hợp/QA tổng. Tùng giữ review/export/CVAT. Hòa giữ UI, Minh giữ dữ liệu/phiên bản, Vũ giữ reuse/metrics/dashboard theo bảng TEAM.md. Chưa chia thêm việc sau đợt này; T32 giữ Tùng như trước.
+
+Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn xung đột Pillow. Code review/export đã merge vào product nhưng chưa nối repository/bật capability app. Không thay code hoặc ghi nhận Done trong lần sửa phân công.

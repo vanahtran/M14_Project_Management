@@ -2,35 +2,23 @@
 
 Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Cong viec](https://docs.google.com/spreadsheets/d/1m2G86c2vRVnkY17Z9KEA75iBWuXUWj5J-uHEhPuJTVI/edit?gid=891297318#gid=891297318). Trạng thái, lịch, review và bằng chứng thực tế cập nhật trong Google Sheets; tài liệu repo ghi phạm vi công việc và tiêu chí. Khi đổi phân công, cập nhật bảng chung và các file này trong cùng đợt thay đổi.
 
-## Vai trò và công việc
+## Phân công giữ nguyên đến trước trưa thứ Năm 10/12/2026
 
-| Thành viên | Phạm vi phụ trách | Task |
-|---|---|---|
-| Trần Anh Văn | Điều phối, chốt phạm vi/ưu tiên, xác nhận phân công, review chung, kiểm thử beta T22, kiểm cách chạy/video T32 và bàn giao; báo cáo lưu riêng. | [T01](CONG_VIEC.md#t01), [T02](CONG_VIEC.md#t02), [T03](CONG_VIEC.md#t03), [T13](CONG_VIEC.md#t13), [T25](CONG_VIEC.md#t25), [T31](CONG_VIEC.md#t31), [T33](CONG_VIEC.md#t33), [T22](CONG_VIEC.md#t22), [T32](CONG_VIEC.md#t32) |
-| Nguyễn Huy Thiên Hòa | Frontend: luồng màn hình, tạo/xem case, tìm kiếm, lịch sử guideline, dashboard và sửa lỗi UI. | [T04](CONG_VIEC.md#t04), [T08](CONG_VIEC.md#t08), [T14](CONG_VIEC.md#t14), [T19](CONG_VIEC.md#t19), [T21](CONG_VIEC.md#t21), [T27](CONG_VIEC.md#t27) |
-| Đinh Hữu Minh | Backend: chốt công nghệ/schema/API, lưu trữ, phiên bản, reuse/metrics và sửa lỗi dữ liệu. | [T05](CONG_VIEC.md#t05), [T09](CONG_VIEC.md#t09), [T17](CONG_VIEC.md#t17), [T20](CONG_VIEC.md#t20), [T28](CONG_VIEC.md#t28) |
-| Tạ Xuân Anh Vũ | Case ADAS, guideline tham chiếu, protocol/pilot, rà soát beta và phân tích kết quả. | [T06](CONG_VIEC.md#t06), [T11](CONG_VIEC.md#t11), [T16](CONG_VIEC.md#t16), [T23](CONG_VIEC.md#t23), [T24](CONG_VIEC.md#t24), [T26](CONG_VIEC.md#t26), [T29](CONG_VIEC.md#t29) |
-| Nguyễn Thế Tùng | Auth/phân quyền, CVAT, module review, tích hợp, export và nghiệm thu cuối; bàn giao pre-work backup/restore và checklist chạy/video cho Văn. | [T07](CONG_VIEC.md#t07), [T10](CONG_VIEC.md#t10), [T12](CONG_VIEC.md#t12), [T15](CONG_VIEC.md#t15), [T18](CONG_VIEC.md#t18), [T30](CONG_VIEC.md#t30) |
+Theo bảng Văn đã gửi và chỉ đạo mới nhất: hoàn tất đợt này rồi mới tính việc tiếp; không chuyển thêm task tương lai để giảm tải. Ghi nhận trước đó chuyển toàn bộ auth cho Tùng và T32 cho Văn được rút lại. Giữ code đã merge, chỉ sửa lại phân công.
 
-## Điều chỉnh auth ngày 08/12/2026
+| Người | Phần đã gửi, giữ nguyên |
+|---|---|
+| Văn | Auth T15 dựa trên code Tùng; tổ chức tích hợp T12 và QA tổng/beta T22; báo cáo T25. |
+| Hòa | UI tạo/xem case T08 bằng API thật, phối hợp màn review, tìm kiếm/bộ lọc T14, lịch sử/chọn phiên bản/nút export T19. |
+| Minh | API case/upload/DB/seed T09; revision/phát hành guideline T17; model và hợp đồng API dùng chung. |
+| Vũ | Reuse/metrics T20 và dashboard tối giản T21; rà bộ 30 case hiện có, không mở rộng thêm. |
+| Tùng | Review T10; export Markdown/PDF T18; xác minh link CVAT T07. Auth dùng chung là đầu vào phối hợp với Văn. |
 
-Theo chỉ đạo trực tiếp của Văn trong chat: dùng tiếp auth của Tùng trên nhánh `tung` (commit `0965a65`, nằm trong `61fa83d`), không triển khai auth riêng cho Văn. T15 chuyển sang Tùng; Minh là reviewer dự kiến, chưa ghi nhận xác nhận review. Văn tiếp tục điều phối, review và báo cáo T25.
+Không đổi code review/export của Tùng hoặc nhận làm thay thành viên. Auth backend của Văn đã ở PR nháp #12; chưa tính cả luồng nhóm Done. Hòa/Minh/Tùng/Vũ bàn giao phần mình để Văn tích hợp và kiểm thật. Chưa phân công lại task sau mốc này; T30/T32 giữ owner cũ là Tùng, không chuyển sang Văn trong lần này.
 
-Code Tùng hiện là router/workflow và test adapter; hợp nhất qua PR tích hợp, chưa tích hợp SQLite/session/CSRF vào app T09/T17. Tùng tiếp tục adapter DB và điểm nối auth dùng chung. Đây không phải xác nhận T15 Done hoặc xác nhận thời gian của Tùng.
+## Task và ước lượng
 
-## Phân bổ giờ dự kiến
-
-| Thành viên | Tuần 1 | Tuần 2 | Tuần 3 | Tổng |
-|---|---:|---:|---:|---:|
-| Trần Anh Văn | 6 | 7 | 10 | **23** |
-| Nguyễn Huy Thiên Hòa | 10 | 12 | 10 | **32** |
-| Đinh Hữu Minh | 10 | 7 | 10 | **27** |
-| Tạ Xuân Anh Vũ | 10 | 12 | 10 | **32** |
-| Nguyễn Thế Tùng | 11 | 12 | 5 | **28** |
-
-Đơn vị: giờ ước lượng task. Theo chỉ đạo của Văn ngày 08/12, Văn nhận phần còn lại T22 (5 giờ tuần 2) và T32 (4 giờ tuần 3); giữ nguyên code/tài liệu Tùng đã chuẩn bị. Tùng giữ auth T15, review T10, export T18, tích hợp T12 và nghiệm thu T30. Minh review T22 dự kiến; Hòa review T32 dự kiến. Không ghi nhận hoàn thành hoặc đồng ý giờ sẵn có thay thành viên.
-
-Đây là kế hoạch ước lượng; từng thành viên cần xác nhận thời gian thực tế ở tab Nhan su. Không tự đánh dấu xác nhận hoặc hoàn thành thay người khác.
+Owner/reviewer cụ thể ở CONG_VIEC.md và bảng chung. Các nhãn tuần/giờ cũ chỉ là ước lượng từ kế hoạch gốc; chưa tính lại tải theo đợt trước trưa thứ Năm, không coi là giờ thành viên đã cam kết. Tiêu chí mốc hiện hành là bảng đã gửi phía trên. Chỉ thay trạng thái khi có evidence/review thật.
 
 ## T03 — Tiếp nhận xác nhận thực tế
 
@@ -61,9 +49,9 @@ Mỗi thành viên dùng một nhánh riêng theo tên mình, ví dụ `van`, `h
 ## Ranh giới phối hợp
 
 - Hòa sở hữu giao diện trong `src/frontend/`. Minh thống nhất hợp đồng API với Hòa trước khi ghép luồng.
-- Minh quản lý `src/backend/models.py` và `db.py`. Tùng sở hữu auth T15, review T10 và export T18; nối auth vào `configure_auth` của T09, không sửa các file lõi song song với Minh.
+- Minh quản lý `src/backend/models.py` và `db.py`. Văn phụ trách auth T15; Tùng sở hữu review T10 và export T18; nối auth vào `configure_auth` của T09, không sửa các file lõi song song với Minh.
 - Vũ quản lý case/guideline trong `data/`, `docs/` và protocol pilot; chủ trì T24, Văn chốt phạm vi.
-- Tùng điều phối tích hợp/QA. Hòa kiểm lại export của Tùng; Minh kiểm review/restore; Văn kiểm CVAT/pilot theo tab Nghiem thu.
+- Văn tổ chức tích hợp/QA trong đợt hiện tại. Hòa kiểm lại export của Tùng; Minh kiểm review/restore; Văn kiểm CVAT/pilot theo tab Nghiem thu.
 - Mỗi task có reviewer khác owner, ghi cụ thể trong [CONG_VIEC.md](CONG_VIEC.md). Chỉ giao việc tiếp theo khi đầu vào cần thiết đã đủ.
 
 Bản đồ file code hiện theo **đề xuất** FastAPI/Python + SQLite và HTML/CSS/JavaScript thuần. T05 phải chốt với nhóm trước khi triển khai; nếu đổi stack, cập nhật lại bản đồ file ở bảng chung và repo.
