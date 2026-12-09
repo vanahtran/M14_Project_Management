@@ -2,6 +2,8 @@
 
 08/12/2026 · Owner: Minh · Reviewer theo task: Tùng · Nhánh `minh` → PR vào `product`.
 
+Cập nhật 09/12: `minh` đã đồng bộ product `3f06d4e`, có auth Văn khi cấu hình APP_ORIGIN. Rà soát sau tích hợp và test publish bằng cookie thật ở [T17_POST_INTEGRATION_REVIEW.md](T17_POST_INTEGRATION_REVIEW.md); các mô tả trạng thái auth/PR ở dưới ghi thời điểm bàn giao ban đầu.
+
 ## Cơ sở và phạm vi
 
 [PR #7 (T09)](https://github.com/vanahtran/M14_Project_Management/pull/7) đã được Văn (`vanahtran`) merge vào `product` lúc 19:34 ngày 08/12/2026 (GMT+7), commit `090fb87`. GitHub không ghi nhận review/approval riêng tại lần kiểm tra này. Minh yêu cầu tiếp tục T17 từ T09 đã merge; đây không phải xác nhận nghiệm thu T09/T17 thay reviewer.

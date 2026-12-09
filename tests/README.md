@@ -2,6 +2,8 @@
 
 ## T17 — guideline release trên SQLite thật
 
+Sau tích hợp product: chạy thêm `tests/test_t17_integration.py` cho publish v1/v1.1 bằng cookie/CSRF/Origin thật của auth Văn và snapshot gửi vào renderer Markdown/PDF của Tùng. Trên Windows đặt `$env:PYTHONUTF8 = '1'` trước suite chung để subprocess công cụ backup cũng in/đọc tiếng Việt bằng UTF-8; `-X utf8` chỉ trên Python cha không truyền chế độ đó cho tiến trình con. Kết quả/phạm vi ở [biên bản rà T17](../docs/T17_POST_INTEGRATION_REVIEW.md).
+
 Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_releases.py` từ gốc repo (44 test), hoặc `pytest -q` cho cả T09/T17 và các unittest cũ. Xem [bàn giao T17](../docs/T17_HANDOFF.md).
 
 T17 kiểm v1 → r2 → v1.1, snapshot/export cũ bất biến sau khi đổi dữ liệu live, restart, role/CSRF, patch/publish CAS, hai người publish đồng thời, ảnh thiếu/hash sai và audit lỗi rollback, xác nhận case bị bỏ, tìm/lọc/phân trang snapshot qua nhiều project, trigger DB, upgrade T09 có dữ liệu và health từ chối schema cũ. Fixture approve chỉ tạo model bàn giao T09; không thay bằng chứng route review/auth/UI thật. Export kiểm renderer Markdown của Tùng; không có route hoặc PDF T18 mới trong T17.
