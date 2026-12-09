@@ -6,6 +6,7 @@ from sqlalchemy import (
     JSON,
     Boolean,
     CheckConstraint,
+    Float,
     ForeignKey,
     ForeignKeyConstraint,
     Index,
@@ -14,6 +15,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    true,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -302,3 +304,85 @@ class ReleaseItem(Base):
     revision_id: Mapped[int] = mapped_column(Integer)
     snapshot_json: Mapped[dict] = mapped_column(JSON)
     search_text: Mapped[str] = mapped_column(Text)
+
+
+class AnswerAttempt(Base):
+    __tablename__ = "answer_attempts"
+    __table_args__ = (
+        UniqueConstraint(
+            "protocol_version",
+            "phase",
+            "participant_code",
+            "question_key",
+            "attempt_no",
+        ),
+        Index(
+            "ix_answer_attempts_project_phase_kind",
+            "project_id",
+            "phase",
+            "data_kind",
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    project_id: Mapped[int] = mapped_column(
+        ForeignKey("projects.id", ondelete="RESTRICT")
+    )
+    recorded_by: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="RESTRICT")
+    )
+    participant_code: Mapped[str] = mapped_column(String(40))
+    question_key: Mapped[str] = mapped_column(String(120))
+    scene_key: Mapped[str] = mapped_column(String(120))
+    phase: Mapped[str] = mapped_column(String(20))
+    method: Mapped[str] = mapped_column(String(30))
+    protocol_version: Mapped[str] = mapped_column(String(40))
+    attempt_no: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    started_at: Mapped[str] = mapped_column(String(24))
+    ended_at: Mapped[str | None] = mapped_column(String(24))
+    elapsed_seconds: Mapped[float | None] = mapped_column(Float)
+    timing_source: Mapped[str] = mapped_column(String(30))
+    pause_seconds: Mapped[float] = mapped_column(
+        Float, default=0.0, server_default="0"
+    )
+    outcome: Mapped[str] = mapped_column(String(20))
+    is_correct: Mapped[bool | None] = mapped_column(Boolean)
+    is_valid: Mapped[bool] = mapped_column(
+        Boolean, default=True, server_default=true()
+    )
+    exclusion_reason: Mapped[str | None] = mapped_column(Text)
+    answer_text: Mapped[str | None] = mapped_column(Text)
+    note: Mapped[str | None] = mapped_column(Text)
+    data_kind: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[str] = mapped_column(String(24), default=utc_now)
+
+
+class ReuseEvent(Base):
+    __tablename__ = "reuse_events"
+    __table_args__ = (
+        UniqueConstraint("user_id", "target_task_key", "revision_id"),
+        ForeignKeyConstraint(
+            ["release_item_id", "revision_id"],
+            ["release_items.id", "release_items.revision_id"],
+            ondelete="RESTRICT",
+        ),
+        Index("ix_reuse_events_revision_created", "revision_id", "created_at"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="RESTRICT")
+    )
+    release_item_id: Mapped[int] = mapped_column(
+        ForeignKey("release_items.id", ondelete="RESTRICT")
+    )
+    revision_id: Mapped[int] = mapped_column(
+        ForeignKey("decision_revisions.id", ondelete="RESTRICT")
+    )
+    attempt_id: Mapped[int | None] = mapped_column(
+        ForeignKey("answer_attempts.id", ondelete="RESTRICT")
+    )
+    target_task_key: Mapped[str] = mapped_column(String(200))
+    target_cvat_url: Mapped[str | None] = mapped_column(String(2048))
+    scene_key: Mapped[str] = mapped_column(String(120))
+    application_note: Mapped[str] = mapped_column(Text)
+    data_kind: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[str] = mapped_column(String(24), default=utc_now)

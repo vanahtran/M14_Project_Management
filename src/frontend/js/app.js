@@ -54,6 +54,12 @@
       return;
     }
 
+    if (hash === "#/dashboard" && global.M14Dashboard) {
+      updateActiveNav("dashboard");
+      await global.M14Dashboard.renderDashboard(app);
+      return;
+    }
+
     const detailMatch = hash.match(/^#\/cases\/([^/]+)$/);
     if (detailMatch) {
       updateActiveNav("list");

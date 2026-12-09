@@ -21,6 +21,7 @@ from .dependencies import configure_auth
 from .errors import ApiError, validation_error
 from .routes.cases import router
 from .routes.releases import router as release_router
+from .routes.reuse import router as reuse_router
 
 log = logging.getLogger(__name__)
 
@@ -86,8 +87,8 @@ def create_app(
         "reviews": False,
         "releases": True,
         "exports": False,
-        "reuse": False,
-        "metrics": False,
+        "reuse": True,
+        "metrics": True,
     }
     if resolve_user_id is not None and require_csrf is not None:
         configure_auth(app, resolve_user_id=resolve_user_id, require_csrf=require_csrf)
@@ -188,6 +189,7 @@ def create_app(
 
     app.include_router(router)
     app.include_router(release_router)
+    app.include_router(reuse_router)
 
     # The landing page is an entry point; the original index and case UI stay intact.
     frontend = Path(__file__).resolve().parents[1] / "frontend"
