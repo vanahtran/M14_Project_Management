@@ -1,7 +1,8 @@
 """T17 after product integration: real cookie/CSRF auth and Tùng's renderers.
 
-Revision setup uses the T09/T10 model fixture, not an integrated review route.
-No production auth/review/export/reuse implementation is replaced by this test.
+Revision setup uses the T09/T10 model fixture here; the review route has its
+own T10/T18 integration test. No production auth/review/export/reuse
+implementation is replaced by this test.
 """
 
 from dataclasses import replace
@@ -171,8 +172,8 @@ def test_t17_real_auth_publish_versions_and_tung_renderer_compatibility(settings
             assert capabilities == {
                 "auth": True,
                 "releases": True,
-                "reviews": False,
-                "exports": False,
+                "reviews": True,
+                "exports": True,
                 "reuse": False,
                 "metrics": False,
             }

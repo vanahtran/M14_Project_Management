@@ -1,35 +1,49 @@
 # Auth, T10 và T18: interface ghép T09/T17
 
-Đây là phần code chạy với adapter mẫu trong test, **không phải backend T09 đã
-tích hợp**. Không bật router cho người dùng trước khi nối repository, session
-và CSRF thật.
+**Cập nhật 09/12/2026:** review T10 và export T18 đã có repository SQLite thật
+và được đăng ký trong app qua `backend/integration.py`, dùng auth/session/CSRF
+chung của Văn (`m14_session`, `X-CSRF-Token`, Origin). Capability `reviews` và
+`exports` bật khi app khởi động. Phần dưới giữ làm hợp đồng cho người tích hợp;
+bằng chứng DB/auth thật nằm ở `tests/test_t10_t18_integration.py`.
 
-## Điểm đăng ký thống nhất
+Phần còn lại của tài liệu mô tả interface và các giới hạn cần giữ khi sửa
+repository/route; không thay hợp đồng API.md.
 
-Tùng đề xuất Minh/Tùng cùng giữ các interface Python dưới đây làm điểm ghép
-T09/T17; nếu model thật khác, viết adapter chuyển đổi thay vì sửa dữ liệu client.
-Tên cột/migration vẫn do Minh chốt. Đây là hợp đồng đề xuất, **chưa phải xác
-nhận đồng thuận của Minh**.
+## Điểm đăng ký đã dùng
+
+App T09/T17 đã có auth của Văn (`install_auth`) và release của Minh. Tùng không
+đăng ký `create_tung_router` nguyên khối trong app product vì router đó gồm cả
+auth và sẽ trùng route. Thay vào đó `install_review_export` gắn riêng router
+review/export vào cùng dependency `get_current_user`/`require_csrf`:
 
 ```python
-from backend.routes.tung import create_tung_router
-from backend.services.auth_workflow import Argon2PasswordVerifier
+from backend.integration import install_review_export
 
-app.include_router(create_tung_router(
-    auth_repository=get_auth_repository,        # FastAPI dependency
-    review_repository=get_review_repository,    # FastAPI dependency
-    export_repository=get_export_repository,    # FastAPI dependency
-    password_verifier=Argon2PasswordVerifier(),
-    dummy_hash=settings.ARGON2_DUMMY_HASH,
-    app_origin=settings.APP_ORIGIN,
-    cookie_secure=settings.COOKIE_SECURE,
-))
+install_review_export(app)  # sau install_auth và release router
 ```
 
-Router tự gắn prefix `/api`; không đăng ký lại các router thành phần cùng đường
-dẫn. Dùng cùng một auth repository và origin cho login và các dependency bảo vệ.
-Ứng dụng cần handler thống nhất `HTTPException` và lỗi validation với error
-envelope tại API.md; factory chưa cấu hình handler toàn cục.
+`create_tung_router` vẫn giữ cho test factory độc lập; không dùng nó trong app
+product. Router con tự gắn prefix `/api`; không đăng ký lại các router thành
+phần cùng đường dẫn. Dùng cùng một auth repository và origin cho login và các
+dependency bảo vệ.
+
+## Trạng thái tích hợp hiện tại
+
+- `src/backend/services/review_repository.py` — `SQLiteReviewRepository`: nạp
+  case/ảnh/trạng thái CVAT, CAS `row_version`, ghi event/revision/snapshot/audit
+  trong một transaction, resubmit và history. History chỉ trả DTO công khai,
+  không có `reference_notes`/gold.
+- `src/backend/services/sqlite_export_repository.py` — `SQLiteExportRepository`:
+  chỉ trả `ReleaseDetail` published từ snapshot; gọi
+  `verify_snapshot_sources` và đọc bytes/hash thật trước khi renderer chạy.
+- `src/backend/integration.py` — `install_review_export(app)`: đăng ký route
+  review/history/resubmit và export dưới `/api`, dùng `get_current_user` và
+  `require_csrf` chung; **không** đăng ký lại auth. Bật capability
+  `reviews`/`exports` trong `/api/health`.
+- `tests/test_t10_t18_integration.py`: DB đã migrate, tài khoản Argon2, cookie/
+  CSRF/Origin thật; kiểm approve/request_info/reject/history/resubmit, hai
+  reviewer đồng thời chỉ một revision, export Markdown/PDF, draft 409, ảnh
+  thiếu/hash sai 409 và snapshot không đọc dữ liệu live.
 
 ## Auth
 
@@ -58,7 +72,8 @@ insert event/revision/audit và snapshot từ dữ liệu phiên bản đã khó
 
 Đảm bảo mọi thay đổi ảnh/case tăng row_version, ràng buộc unique revision,
 và map tranh chấp DB sang 409. Response event/revision do adapter trả phải đúng
-DTO API.md; history/resubmit đã có router nhưng adapter và test đồng thời với DB thật vẫn cần ghép.
+DTO API.md; router, adapter SQLite và test đồng thời với DB thật đã ghép trong
+`integration.py`/`review_repository.py`.
 History chỉ trả DTO công khai, sắp theo thời gian/id giảm dần, không có
 reference_notes; adapter phải lọc trước khi trả. Resubmit kiểm owner, version,
 trạng thái needs_info, ảnh/câu hỏi; CAS và audit cùng transaction.
@@ -83,8 +98,8 @@ Chữ ký cụ thể của adapter được khai báo bằng `Protocol` tại:
 `insert_event`/`insert_revision` trả mapping DTO theo API.md, không trả ORM
 object hoặc dữ liệu mật. `insert_revision` phải gắn đúng event vừa insert và
 snapshot tại thời điểm review; các bước nằm trong một transaction, nếu audit
-thất bại thì rollback mọi bước. Factory không tự bảo đảm điều này: adapter
-thật và test DB của nhóm phải thực thi và chứng minh.
+thất bại thì rollback mọi bước. Adapter SQLite và test DB thật đã thực thi và
+chứng minh các điều kiện này trên nhánh `tung`.
 
 Dependency: `pip install -r src/backend/requirements-tung.txt`. Đây là danh sách
 tạm để Minh hợp nhất với backend T09, không thay requirements của Minh.
@@ -95,4 +110,4 @@ TC07 hoặc xác nhận link CVAT thực.
 
 Văn hoàn thiện auth dựa trên code Tùng (AUTH_HANDOFF.md, PR #12), tổ chức tích hợp/QA tổng. Tùng giữ review/export/CVAT. Hòa giữ UI, Minh giữ dữ liệu/phiên bản, Vũ giữ reuse/metrics/dashboard theo bảng TEAM.md. Chưa chia thêm việc sau đợt này; T32 giữ Tùng như trước.
 
-Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn xung đột Pillow. Code review/export đã merge vào product nhưng chưa nối repository/bật capability app. Không thay code hoặc ghi nhận Done trong lần sửa phân công.
+Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn xung đột Pillow. Code review/export đã merge vào product; đợt này nối repository SQLite và bật capability `reviews`/`exports` trên nhánh `tung`. Không thay code hoặc ghi nhận Done trong lần sửa phân công; evidence TC04/TC05/TC07 và xác nhận reviewer vẫn còn chờ.

@@ -1,10 +1,17 @@
 # T18 — Hợp đồng export Markdown/PDF
 
 - **Task:** T18 — Xây export Markdown/PDF. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
-- **Trạng thái:** **Pre-work, chưa phải T18 Done.** Có renderer Markdown/PDF từ snapshot mẫu; chưa có route, dữ liệu T17 hay evidence TC07.
-- **Đã làm trước:** `src/backend/services/export_service.py`, `src/backend/services/pdf_export_service.py` và test.
-- **Chưa làm:** `src/backend/routes/exports.py`, ghép storage T09/T17, mẫu export thực và Hòa review.
+- **Trạng thái:** **Backend đã tích hợp trên nhánh `tung`, chưa phải T18 Done.** Route Markdown/PDF dùng auth chung đã đăng ký; repository trả ReleaseDetail từ snapshot published và kiểm bytes/hash ảnh thật. Mẫu export, evidence TC07 và xác nhận của Hòa còn chờ.
+- **Đã làm:** renderer Markdown/PDF, `SQLiteExportRepository`, `routes/exports.py`, đăng ký route/capability trong `integration.py` và test tích hợp DB/auth thật.
+- **Chưa làm:** mẫu export v1/v1.1 lưu ngoài repo, evidence TC07 trên máy nhóm/UI và Hòa review.
 - **Phụ thuộc:** T17 (ReleaseDetail + snapshot) và API.md mục 6.
+
+**Trạng thái tích hợp:** `install_review_export(app)` đăng ký
+`GET /api/guideline-releases/{id}/export` dưới auth/cookie chung; app bật
+capability `exports`. `SQLiteExportRepository.get_release` chỉ trả snapshot
+published và gọi `verify_snapshot_sources` trước khi renderer chạy;
+`load_attachment` đối chiếu attachment id, SHA-256 và bytes thật. Test DB/auth
+thật ở `tests/test_t10_t18_integration.py`.
 
 ## 1. Nguyên tắc
 
@@ -105,7 +112,7 @@ Kết quả `RenderedExport`:
 
 Route còn phải trả 404 khi release không tồn tại, 401 khi chưa đăng nhập, 422 khi `format` sai — theo API.md.
 
-## 5. Route T18 khi T17 lên
+## 5. Route T18 (đã ghép)
 
 1. `get_current_user`; release phải `published`.
 2. Nạp ReleaseDetail + items snapshot.
@@ -128,8 +135,7 @@ với snapshot T17 thực.
 ## 7. Test
 
 ```bash
-python -m unittest discover -s tests -p "test_exports.py" -v
-python -m unittest discover -s tests -p "test_pdf_export.py" -v
+python -m pytest -q tests/test_exports.py tests/test_pdf_export.py tests/test_t10_t18_integration.py
 ```
 
 17 test:
@@ -144,12 +150,12 @@ python -m unittest discover -s tests -p "test_pdf_export.py" -v
 ## 8. Checklist T18
 
 - [x] Markdown renderer từ snapshot + escaping + kiểm cấu trúc.
-- [x] 17 test.
+- [x] 17 test renderer.
 - [x] Hợp đồng input/output/lỗi.
-- [ ] `routes/exports.py` + ghép T17.
-- [ ] Kiểm ảnh/hash thật trước khi trả file.
-- [ ] Kiểm nội dung và font PDF tiếng Việt với snapshot thật.
+- [x] `routes/exports.py` + ghép T17, đăng ký trong app.
+- [x] Kiểm ảnh/hash thật trước khi trả file.
+- [x] Kiểm nội dung và font PDF tiếng Việt với snapshot thật trên DB test.
 - [ ] Mẫu export v1/v1.1 lưu ngoài repo + evidence TC07.
 - [ ] Hòa review T18.
 
-Chỉ đánh dấu T18 Done sau khi có route thật, PDF, mẫu xuất và Hòa xác nhận.
+Chỉ đánh dấu T18 Done sau khi có mẫu xuất thực, evidence TC07 và Hòa xác nhận.

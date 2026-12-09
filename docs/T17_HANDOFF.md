@@ -14,7 +14,7 @@ T17 thêm migration `0002_t17`, bảng `guideline_releases`/`release_items`, con
 
 | Thao tác | API / lưu ý |
 |---|---|
-| Xem tính năng | `GET /api/health`: `schema_revision=0002_t17`, `releases=true`; reviews/exports/reuse/metrics vẫn false trên app hiện tại |
+| Xem tính năng | `GET /api/health`: `schema_revision=0002_t17`, `releases=true`; reviews/exports/reuse/metrics vẫn false trên app T17 gốc (nhánh `tung` đã bật reviews/exports; xem cập nhật cuối trang) |
 | Chọn revision | `GET /api/cases/{id}` có `latest_decision.id`; latest chưa publish không thay `effective_decision` |
 | Tạo draft | Reviewer: `POST /api/guideline-releases`, payload theo [API §6](API.md#61-draft-và-publish) |
 | Sửa draft | `PATCH /api/guideline-releases/{id}`, gửi `expected_version`; `revision_ids` thay toàn bộ danh sách, không phải delta |
@@ -36,6 +36,8 @@ Xung đột cần xử lý: `VERSION_CONFLICT` (tải lại draft), `REVISION_NO
 - `verify_snapshot_sources(db, release_items(db, release_id), settings)` kiểm ảnh thật, ID/case/hash/size; không commit. Route export vẫn phải xác minh quyền và published, rồi kiểm bytes mỗi lần export.
 - Release detail lưu tên người tạo/publish; snapshot lưu tên project/người tạo/người duyệt. Không nối tên hiện tại khi render bản cũ. Items sắp case_id tăng dần để render ổn định.
 - [PR #6](https://github.com/vanahtran/M14_Project_Management/pull/6) có adapter review/export riêng, còn mở tại lúc kiểm tra. Protocol `ExportRepository` ở nhánh Tùng vẫn cần concrete adapter SQLite gọi các helper trên. T17 không tự merge hay bật router đó. Phần auth trong PR #6 cần nhóm đối chiếu với Văn trước khi tích hợp.
+
+**Cập nhật 09/12/2026:** PR #6 đã merge. Nhánh `tung` bổ sung `SQLiteReviewRepository`, `SQLiteExportRepository` và `integration.py`, đăng ký route review/export với auth chung và bật `reviews`/`exports`. Chi tiết ở [T17_POST_INTEGRATION_REVIEW](T17_POST_INTEGRATION_REVIEW.md#cập-nhật-09122026--nhánh-tung).
 
 ## Văn / Vũ — ranh giới tích hợp
 

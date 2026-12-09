@@ -57,6 +57,11 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 - Chờ Hòa UI thật T08/T14/T19; Tùng review/export nối DB/route T10/T18 và ba link CVAT T07; Vũ reuse/metrics/dashboard T20/T21. Minh T09/T17 đã có; cần phối hợp seed và review chéo theo phân công dự kiến.
 - Văn không triển khai thay các module còn chờ; chưa ghi T15/T22/T25 hoặc TC01–TC12 Done và chưa chia lại việc giai đoạn sau.
 
+## Cập nhật 09/12/2026 — nối T10/T18
+
+- Tùng đã thêm repository SQLite và route review/history/resubmit, export Markdown/PDF trên nhánh `tung`; dùng auth/cookie/CSRF chung, `/api/health` báo `reviews`/`exports` true. Suite **227 passed, 71 subtests**; PR chờ review.
+- Chưa ghi T10/T18 Done: còn evidence TC04/TC05/TC07 trên UI/máy nhóm, mẫu export, xác nhận reviewer và ba link CVAT T07.
+
 ## Tuần 3 · 14–20/12/2026 — Reuse, pilot và bàn giao
 
 - **Trần Anh Văn:** [T31](CONG_VIEC.md#t31), [T33](CONG_VIEC.md#t33).

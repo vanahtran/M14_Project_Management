@@ -21,8 +21,8 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from typing import Iterable, Mapping
 from urllib.parse import quote
 
 from backend.services.cvat_url import parse_cvat_url
@@ -32,6 +32,7 @@ SCHEMA_VERSION = 1
 ERR_NOT_PUBLISHED = "RELEASE_NOT_PUBLISHED"
 ERR_SNAPSHOT_INVALID = "SNAPSHOT_INVALID"
 ERR_SNAPSHOT_SOURCE_MISSING = "SNAPSHOT_SOURCE_MISSING"
+ERR_EXPORT_UNAVAILABLE = "EXPORT_UNAVAILABLE"
 
 HTTP_CONFLICT = 409
 HTTP_UNPROCESSABLE = 422
@@ -487,15 +488,17 @@ def render_release_markdown(
         f"- **Release ID:** {release_id}",
         f"- **Dự án:** {_escape_inline(project_name)}",
         f"- **Phiên bản:** {_escape_inline(version_label)}",
-        f"- **Trạng thái:** published",
+        "- **Trạng thái:** published",
         f"- **Phát hành lúc:** {_escape_inline(published_at)}",
         f"- **Người phát hành:** {_escape_inline(publisher_label)}",
         f"- **Thay thế release:** {supersedes_text}",
         f"- **Số case:** {len(items)}",
         "",
-        "> Tài liệu sinh từ snapshot bất biến của release, không lấy nội dung case "
-        "hiện tại. Ảnh dẫn qua API cần đăng nhập; file Markdown không dùng được "
-        "offline nếu không có quyền xem ảnh.",
+        (
+            "> Tài liệu sinh từ snapshot bất biến của release, không lấy nội dung "
+            "case hiện tại. Ảnh dẫn qua API cần đăng nhập; file Markdown không dùng "
+            "được offline nếu không có quyền xem ảnh."
+        ),
         "",
         "## Mục lục",
         "",
@@ -585,11 +588,12 @@ def verify_attachment_bytes(
 
 
 __all__ = [
-    "AttachmentRef",
     "CONTENT_TYPE_MARKDOWN",
+    "ERR_EXPORT_UNAVAILABLE",
     "ERR_NOT_PUBLISHED",
     "ERR_SNAPSHOT_INVALID",
     "ERR_SNAPSHOT_SOURCE_MISSING",
+    "AttachmentRef",
     "ExportError",
     "RenderedExport",
     "render_release_markdown",

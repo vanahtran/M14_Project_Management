@@ -1,4 +1,4 @@
-"""T09/T17 application factory; auth, review, exports, reuse and metrics integrate separately."""
+"""T09/T17 application factory; T10 review and T18 export are wired by Tùng."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from .config import Settings
 from .db import make_engine, session_factory
 from .dependencies import configure_auth
 from .errors import ApiError, validation_error
+from .integration import install_review_export
 from .routes.cases import router
 from .routes.releases import router as release_router
 
@@ -188,6 +189,7 @@ def create_app(
 
     app.include_router(router)
     app.include_router(release_router)
+    install_review_export(app)
 
     # The landing page is an entry point; the original index and case UI stay intact.
     frontend = Path(__file__).resolve().parents[1] / "frontend"

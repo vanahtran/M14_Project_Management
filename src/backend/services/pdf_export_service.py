@@ -5,11 +5,14 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from .export_service import (
-    ERR_SNAPSHOT_SOURCE_MISSING, ExportError, render_release_markdown,
+    ERR_EXPORT_UNAVAILABLE,
+    ERR_SNAPSHOT_INVALID,
+    ERR_SNAPSHOT_SOURCE_MISSING,
+    ExportError,
+    render_release_markdown,
     verify_attachment_bytes,
 )
 from .guideline_pdf import render_guideline
-
 
 DEFAULT_FONT = Path(__file__).resolve().parents[1] / "assets/fonts/Lato-Regular.ttf"
 
@@ -21,6 +24,8 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
     None. Missing/wrong hash aborts before generating the output. Uses the same
     snapshot validation as Markdown, never reads live case fields.
     """
+    import hashlib
+
     from reportlab.lib import colors
     from reportlab.lib.enums import TA_LEFT
     from reportlab.lib.pagesizes import A4
@@ -30,11 +35,13 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer
 
-    import hashlib
-
     font_path = Path(font_path)
     if not font_path.is_file():
-        raise FileNotFoundError("Vietnamese TTF font is required for PDF export")
+        raise ExportError(
+            ERR_EXPORT_UNAVAILABLE,
+            "Thiếu font PDF tiếng Việt trên máy chủ.",
+            503,
+        )
     font_bytes = font_path.read_bytes()
     font_name = "M14_" + hashlib.sha256(font_bytes).hexdigest()[:20]
     if font_name not in pdfmetrics.getRegisteredFontNames():
@@ -46,7 +53,11 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
         ):
             path = font_path.parent / filename if font_path == DEFAULT_FONT else font_path
             if not path.is_file():
-                raise FileNotFoundError(f"PDF font variant missing: {filename}")
+                raise ExportError(
+                    ERR_EXPORT_UNAVAILABLE,
+                    f"Thiếu font PDF tiếng Việt: {filename}.",
+                    503,
+                )
             name = font_name + "_" + suffix
             pdfmetrics.registerFont(TTFont(name, str(path)))
             variants[suffix] = name
@@ -81,8 +92,21 @@ def render_release_pdf(release, *, load_attachment, font_path=DEFAULT_FONT, allo
         story.append(Paragraph(text(f"Người phát hành: {publisher}"), style))
     if release.get("guideline_markdown"):
         story.append(Paragraph("Hướng dẫn của release", heading))
-        story.extend(render_guideline(release["guideline_markdown"], body_style=style,
-                                      heading_style=heading, width=A4[0] - 80))
+        try:
+            story.extend(
+                render_guideline(
+                    release["guideline_markdown"],
+                    body_style=style,
+                    heading_style=heading,
+                    width=A4[0] - 80,
+                )
+            )
+        except ValueError as exc:
+            raise ExportError(
+                ERR_SNAPSHOT_INVALID,
+                "Guideline Markdown có cấu trúc chưa hỗ trợ.",
+                422,
+            ) from exc
     max_width = A4[0] - 80
     max_height = A4[1] - 160
     for item in release["items"]:

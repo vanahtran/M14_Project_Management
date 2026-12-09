@@ -46,15 +46,15 @@ def test_health_requires_migration(settings):
     app.state.engine.dispose()
 
 
-def test_health_does_not_claim_other_modules(client):
+def test_health_reports_integrated_modules(client):
     result = client.get("/api/health")
     assert result.status_code == 200
     assert result.json()["schema_revision"] == "0002_t17"
     assert result.json()["capabilities"] == {
         "auth": True,
-        "reviews": False,
+        "reviews": True,
         "releases": True,
-        "exports": False,
+        "exports": True,
         "reuse": False,
         "metrics": False,
     }

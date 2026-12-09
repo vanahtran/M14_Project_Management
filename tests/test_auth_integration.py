@@ -81,8 +81,8 @@ def test_cookie_persists_after_restart_and_authenticates_case_api(real_auth):
         capabilities = client.get("/api/health").json()["capabilities"]
         assert (
             capabilities["auth"]
-            and not capabilities["reviews"]
-            and not capabilities["exports"]
+            and capabilities["reviews"]
+            and capabilities["exports"]
         )
         # New app instance reads the same persisted cookie/session/case.
         restarted = create_app(settings)

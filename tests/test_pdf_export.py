@@ -1,16 +1,17 @@
 """PDF tests use a locally installed font; they are not release acceptance."""
 import copy
 import hashlib
-from io import BytesIO
-from pathlib import Path
 import sys
 import unittest
+from io import BytesIO
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from backend.services.export_service import ExportError
-from backend.services.pdf_export_service import DEFAULT_FONT, render_release_pdf
-from backend.services.guideline_pdf import render_guideline
 from test_exports import make_release
+
+from backend.services.export_service import ExportError
+from backend.services.guideline_pdf import render_guideline
+from backend.services.pdf_export_service import DEFAULT_FONT, render_release_pdf
 
 FONT = DEFAULT_FONT
 try:
@@ -42,7 +43,8 @@ class PdfExportTests(unittest.TestCase):
     def test_missing_or_changed_image_stops_export(self):
         for data in (None, b"bad"):
             with self.subTest(data=data), self.assertRaises(ExportError):
-                render_release_pdf(self.release, load_attachment=lambda ref: data,
+                render_release_pdf(self.release,
+                                   load_attachment=lambda ref, data=data: data,
                                    font_path=FONT)
 
     def test_draft_does_not_export(self):
@@ -51,6 +53,16 @@ class PdfExportTests(unittest.TestCase):
         with self.assertRaises(ExportError):
             render_release_pdf(release, load_attachment=lambda ref: self.data,
                                font_path=FONT)
+
+    def test_missing_font_is_a_stable_export_error(self):
+        with self.assertRaises(ExportError) as error:
+            render_release_pdf(
+                self.release,
+                load_attachment=lambda ref: self.data,
+                font_path=FONT.parent / "missing-font.ttf",
+            )
+        self.assertEqual(("EXPORT_UNAVAILABLE", 503),
+                         (error.exception.code, error.exception.http_status))
 
     def test_guideline_markdown_and_table_render(self):
         from reportlab.lib.styles import getSampleStyleSheet
