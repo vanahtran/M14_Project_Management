@@ -1,5 +1,9 @@
 # Kiểm thử
 
+## Import seed vào SQLite
+
+`tests/test_seed_import.py` kiểm importer với bộ 30 case thật và DB/ảnh tạm: chống trùng, preview không ghi, conflict không overwrite, bảo toàn case đã sửa/duyệt, hai importer đồng thời, rollback khi copy/commit lỗi, CVAT pending, reference_notes theo quyền, CLI JSON/exit code và lỗi source/user/schema/project. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_seed_import.py tests/test_seed_data.py`; hướng dẫn ở [SEED_IMPORT.md](../docs/SEED_IMPORT.md).
+
 ## Hồi quy review/export từ PR #14
 
 `tests/test_review_export_regressions.py` có 10 test DB/auth/ảnh thật: approve lần đầu và cập nhật revision bị chặn khi ảnh mất hoặc sai hash; kiểm cả ảnh thứ hai và hash sai dù size giữ nguyên; resubmit rollback nhưng vẫn cho reject; Markdown/PDF dùng custom CVAT allowlist từ Settings khi env khác. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_review_export_regressions.py`. Trên Windows đặt `$env:PYTHONUTF8 = '1'` khi chạy suite chung có subprocess backup.

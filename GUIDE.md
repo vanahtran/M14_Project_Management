@@ -98,6 +98,8 @@ Tài liệu T05 ở trên là bản thiết kế lịch sử; trạng thái modu
 
 ## Tài liệu liên quan
 
+Nhập bộ 30 case demo bằng [công cụ import seed](docs/SEED_IMPORT.md): mặc định preview, chọn DB/UPLOAD_DIR/user đã có và thêm `--apply` để ghi. Công cụ giữ CVAT pending, không tự duyệt và không nhập lại case trùng.
+
 - [Công việc và phân công](CONG_VIEC.md)
 - [Sổ tay làm việc](docs/So_tay_dieu_hanh_M14.html)
 - [Quy trình GitHub](docs/GITHUB.md)

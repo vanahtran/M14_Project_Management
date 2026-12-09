@@ -6,6 +6,8 @@
 - **Chưa làm:** import transaction thật, `tests/test_smoke.py`, `docs/DEMO_FLOW.md`, log/video TC01–TC05.
 - **Phụ thuộc:** T07 (link thật), T08 (UI), T09 (API/model), T10 (review).
 
+**Cập nhật phần Minh:** đã có importer ghi DB thật tại `scripts/import_seed.py`, giữ nguyên dry-run này. Xem [hướng dẫn import seed](SEED_IMPORT.md) cho preview/apply, chống trùng và rollback; các mô tả chưa có importer ở bản pre-work bên dưới là trạng thái lịch sử. Chưa có xác nhận nghiệm thu T12/UI/máy nhóm.
+
 ## 1. Kết quả dry-run hiện tại
 
 ```bash
@@ -70,7 +72,7 @@ python scripts/seed_data.py --allowed-host cvat.example.org
    - Nếu đã có **cùng** `case_code` + hash ảnh + payload nguồn: no-op, không reset timestamp/tạo ảnh trùng.
    - Nếu đã có nhưng payload/hash khác: dừng, rollback và báo conflict; không overwrite case đã sửa/duyệt.
 4. Commit một lần. File ảnh copy trước vào thư mục tạm; rollback thì dọn file mới.
-5. In report `inserted / unchanged / conflicts`; exit 1 nếu có conflict.
+5. In report `inserted / unchanged`; lỗi trả `error.code/case_codes` (dừng ở conflict đầu tiên), exit 1 khi lỗi.
 
 Không dùng `create_all` thay migration. Không import reference notes vào endpoint case.
 
@@ -103,7 +105,7 @@ python -m unittest discover -s tests -p "test_seed_data.py" -v
 - [x] Script dry-run + validation + hash + CVAT mapping.
 - [x] 21 test.
 - [x] Hợp đồng map seed → DB.
-- [ ] Import transaction thật sau T09.
+- [x] Import transaction thật sau T09 — Minh, `scripts/import_seed.py`; không tự tạo quyết định duyệt.
 - [ ] `tests/test_smoke.py` chạy tạo → duyệt → tìm → mở CVAT bằng API thật.
 - [ ] `docs/DEMO_FLOW.md` + cập nhật `GUIDE.md`.
 - [ ] Log/video TC01–TC05 trên máy thành viên khác.
