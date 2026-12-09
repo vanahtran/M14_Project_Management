@@ -7,6 +7,7 @@ write of a review, so two concurrent reviewers cannot both create a revision.
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Mapping
 from contextlib import contextmanager
 from datetime import UTC, datetime
@@ -16,6 +17,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..db import advance_case_version, transaction
+from ..errors import ApiError
 from ..models import (
     ActivityLog,
     Attachment,
@@ -27,8 +29,15 @@ from ..models import (
 )
 from .case_service import build_case_snapshot, case_dto
 from .cvat_url import parse_cvat_url
+from .image_service import attachment_path
 from .release_service import publication_status
-from .review_service import Actor, CaseState, DecisionRevisionRef, ReviewPlan
+from .review_service import (
+    Actor,
+    CaseState,
+    DecisionRevisionRef,
+    ReviewError,
+    ReviewPlan,
+)
 
 _AUDIT_ACTIONS = {
     "approve": "review_approved",
@@ -38,8 +47,8 @@ _AUDIT_ACTIONS = {
 
 
 def _timestamp(value: datetime) -> str:
-    return value.astimezone(UTC).isoformat(timespec="milliseconds").replace(
-        "+00:00", "Z"
+    return (
+        value.astimezone(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     )
 
 
@@ -100,13 +109,42 @@ class SQLiteReviewRepository:
         values: dict[str, Any] = {"status": plan.to_status}
         if plan.sets_first_decided_at:
             values["first_decided_at"] = _timestamp(at)
-        return advance_case_version(
-            self.db, case_id, expected_version, **values
-        )
+        advanced = advance_case_version(self.db, case_id, expected_version, **values)
+        if advanced and plan.creates_revision:
+            self._require_source_images(case_id)
+        return advanced
 
-    def insert_event(
-        self, plan: ReviewPlan, at: datetime
-    ) -> Mapping[str, Any]:
+    def _require_source_images(self, case_id: int) -> None:
+        """Check sources after the CAS obtains the writer lock, before commit.
+
+        Failure rolls back the case version/status/timestamp as well. Inspect
+        every attachment, since the approved snapshot will contain all of them.
+        """
+        images = self.db.scalars(
+            select(Attachment).where(Attachment.case_id == case_id)
+        ).all()
+        try:
+            if not images:
+                raise ValueError("No source images")
+            for image in images:
+                path = attachment_path(self.settings.upload_dir, image.storage_key)
+                with path.open("rb") as source:
+                    # Metadata limits size to 5 MiB. Do not read an arbitrarily
+                    # large corrupted/replaced file fully into memory.
+                    data = source.read(image.size_bytes + 1)
+                if (
+                    len(data) != image.size_bytes
+                    or hashlib.sha256(data).hexdigest() != image.sha256
+                ):
+                    raise ValueError("Source image differs from stored metadata")
+        except (OSError, ValueError, ApiError):
+            raise ReviewError(
+                "NOT_READY",
+                "Ảnh case bị thiếu hoặc sai hash; cần khôi phục nguồn ảnh trước khi gửi lại hoặc duyệt.",
+                422,
+            ) from None
+
+    def insert_event(self, plan: ReviewPlan, at: datetime) -> Mapping[str, Any]:
         draft = plan.review_event
         event = ReviewEvent(
             case_id=draft.case_id,
@@ -211,13 +249,14 @@ class SQLiteReviewRepository:
     def compare_and_resubmit(
         self, case_id: int, expected_version: int, at: datetime
     ) -> bool:
-        return advance_case_version(
+        advanced = advance_case_version(
             self.db, case_id, expected_version, status="open"
         )
+        if advanced:
+            self._require_source_images(case_id)
+        return advanced
 
-    def insert_resubmit_audit(
-        self, case_id: int, actor_id: int, at: datetime
-    ) -> None:
+    def insert_resubmit_audit(self, case_id: int, actor_id: int, at: datetime) -> None:
         self.db.add(
             ActivityLog(
                 actor_id=actor_id,
@@ -256,9 +295,7 @@ class SQLiteReviewRepository:
             .limit(page_size)
         ).all()
         case = self.db.get(EdgeCase, case_id)
-        project = (
-            self.db.get(Project, case.project_id) if case is not None else None
-        )
+        project = self.db.get(Project, case.project_id) if case is not None else None
         current_release_id = project.current_release_id if project else None
         items = []
         for event in events:

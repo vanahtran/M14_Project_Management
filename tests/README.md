@@ -1,5 +1,9 @@
 # Kiểm thử
 
+## Hồi quy review/export từ PR #14
+
+`tests/test_review_export_regressions.py` có 10 test DB/auth/ảnh thật: approve lần đầu và cập nhật revision bị chặn khi ảnh mất hoặc sai hash; kiểm cả ảnh thứ hai và hash sai dù size giữ nguyên; resubmit rollback nhưng vẫn cho reject; Markdown/PDF dùng custom CVAT allowlist từ Settings khi env khác. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_review_export_regressions.py`. Trên Windows đặt `$env:PYTHONUTF8 = '1'` khi chạy suite chung có subprocess backup.
+
 ## T17 — guideline release trên SQLite thật
 
 Sau tích hợp product: chạy thêm `tests/test_t17_integration.py` cho publish v1/v1.1 bằng cookie/CSRF/Origin thật của auth Văn và snapshot gửi vào renderer Markdown/PDF của Tùng. Trên Windows đặt `$env:PYTHONUTF8 = '1'` trước suite chung để subprocess công cụ backup cũng in/đọc tiếng Việt bằng UTF-8; `-X utf8` chỉ trên Python cha không truyền chế độ đó cho tiến trình con. Kết quả/phạm vi ở [biên bản rà T17](../docs/T17_POST_INTEGRATION_REVIEW.md).

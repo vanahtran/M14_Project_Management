@@ -14,11 +14,15 @@ from backend.services.export_service import (
 from backend.services.pdf_export_service import render_release_pdf
 
 
-def create_export_router(repository_dependency, authenticated_user):
+def create_export_router(
+    repository_dependency, authenticated_user, *, allowed_cvat_hosts=None
+):
     """Repository must implement get_release(id) and load_attachment(ref).
 
     get_release returns the immutable ReleaseDetail DTO or None; attachment
     loader returns bytes or None. Authentication is mandatory for both formats.
+    Pass the application's CVAT allowlist when integrating; standalone callers
+    retain the environment fallback for backwards compatibility.
     """
     router = APIRouter()
     UserDep = Annotated[object, Depends(authenticated_user)]
@@ -32,9 +36,7 @@ def create_export_router(repository_dependency, authenticated_user):
                     "code": code,
                     "message": message,
                     "fields": [],
-                    "request_id": getattr(
-                        request.state, "request_id", "unknown"
-                    ),
+                    "request_id": getattr(request.state, "request_id", "unknown"),
                 }
             },
         )
@@ -59,14 +61,14 @@ def create_export_router(repository_dependency, authenticated_user):
         except ExportError as exc:
             return error(request, exc.http_status, exc.code, exc.message)
         if release is None:
-            return error(
-                request, 404, "NOT_FOUND", "Không tìm thấy release."
-            )
+            return error(request, 404, "NOT_FOUND", "Không tìm thấy release.")
         try:
-            hosts = allowed_hosts_from_env()
-            rendered = render_release_markdown(
-                release, allowed_cvat_hosts=hosts
+            hosts = (
+                allowed_cvat_hosts
+                if allowed_cvat_hosts is not None
+                else allowed_hosts_from_env()
             )
+            rendered = render_release_markdown(release, allowed_cvat_hosts=hosts)
             if format == "pdf":
                 content = render_release_pdf(
                     release,
@@ -76,9 +78,7 @@ def create_export_router(repository_dependency, authenticated_user):
                 filename = rendered.filename[:-3] + ".pdf"
                 media_type = "application/pdf"
             else:
-                verify_attachment_bytes(
-                    rendered.attachments, repo.load_attachment
-                )
+                verify_attachment_bytes(rendered.attachments, repo.load_attachment)
                 content = rendered.markdown.encode("utf-8")
                 filename = rendered.filename
                 media_type = "text/markdown"
