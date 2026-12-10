@@ -4,7 +4,7 @@ Phần việc của **Nguyễn Huy Thiên Hòa** (HTML/CSS/JavaScript thuần): 
 
 ## Cập nhật giao diện 10/12/2026
 
-Minh cải tiến theo yêu cầu người dùng trên nhánh `minh`/PR #18: header responsive, bộ lọc có nhãn, typography/spacing/card thống nhất, focus bàn phím và modal ảnh Enter/Space/Tab/Escape. `css/workspace.css` chỉ được index.html tải; không sửa trang chủ, trang đăng nhập hoặc auth/review/export backend. Dashboard T21 của Vũ tiếp tục dùng API thật; phần so sánh pilot cuộn trong bảng khi màn hình hẹp.
+Minh cải tiến theo yêu cầu người dùng trên nhánh `minh`, PR giao diện riêng vào `product` sau PR #18: header responsive, bộ lọc có nhãn, typography/spacing/card thống nhất, focus bàn phím và modal ảnh Enter/Space/Tab/Escape. `css/workspace.css` chỉ được index.html tải; không sửa trang chủ, trang đăng nhập hoặc auth/review/export backend. Dashboard T21 của Vũ tiếp tục dùng API thật; phần so sánh pilot cuộn trong bảng khi màn hình hẹp.
 
 Hướng dẫn thiết kế và bằng chứng kiểm cục bộ ở [UI_POLISH_REVIEW.md](../../docs/UI_POLISH_REVIEW.md). Đây là cải tiến UI trên mock, chưa phải nghiệm thu luồng tạo → duyệt → phát hành → reuse trên database thật.
 

@@ -1,6 +1,6 @@
 # Cải tiến giao diện M14 · 10/12/2026
 
-Minh/Codex thực hiện theo yêu cầu người dùng, trên `minh`, cập nhật PR #18. Chưa merge; Hòa/Văn cần review phần UI mới. Kết quả tự kiểm không thay approval của thành viên hoặc nghiệm thu T30/T32.
+Minh/Codex thực hiện theo yêu cầu người dùng, trên `minh`, mở PR giao diện riêng vào `product`. PR #18 được phía repo merge khi đợt UI đang thực hiện, nên các thay đổi UI này không thuộc PR #18 đã merge; Codex không thực hiện merge. Hòa/Văn cần review phần UI mới. Kết quả tự kiểm không thay approval của thành viên hoặc nghiệm thu T30/T32.
 
 ## Phát hiện và thay đổi
 
