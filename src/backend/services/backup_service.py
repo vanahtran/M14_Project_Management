@@ -505,6 +505,11 @@ def restore_backup(
 
     backup_dir = Path(backup_dir).resolve()
     target_dir = Path(target_dir).resolve()
+    if target_dir.is_relative_to(backup_dir) or backup_dir.is_relative_to(target_dir):
+        raise BackupError(
+            ERR_MANIFEST_INVALID,
+            "Đích restore phải nằm ngoài backup và không được chứa thư mục backup.",
+        )
     report = verify_backup(backup_dir)
 
     db_name = _safe_relative_posix(db_name)

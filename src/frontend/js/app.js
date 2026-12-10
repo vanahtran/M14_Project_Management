@@ -51,6 +51,7 @@
   }
 
   async function renderRoute() {
+    closeImageModal();
     const { app } = getElements();
     const hash = global.location.hash || "#/cases";
 

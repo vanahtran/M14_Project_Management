@@ -40,4 +40,6 @@ Các cặp chữ chính: #526278/#f3f5f9 đạt 5,70:1; #475569/#ffffff đạt 7
 
 ## Phần còn phải ghép
 
+Tự review PR #19: sửa modal ảnh còn mở sau khi hash route đổi (ví dụ browser Back). Router đóng modal và bỏ khóa focus trước khi render màn mới. Test Node chạy app.js thật trong DOM fixture kiểm mở ảnh → đổi route → modal đóng/ảnh được xóa. Lần review này không mở lại được trình duyệt vì công cụ báo local browser access unavailable; không ghi nhận visual retest mới, các kết quả Chrome phía trên thuộc đợt kiểm UI ban đầu.
+
 Hòa đối chiếu UI adapter với API thật: multipart/DTO, trạng thái, auth/CSRF và quyền, release ID, history và export từ snapshot backend. Vũ/Hòa ghép hành động áp dụng reuse lên UI; backend reuse và dashboard không tự chứng minh nút reuse đã có. Văn/Tùng tổ chức kiểm luồng thật và evidence nhóm theo phân công. Không đánh dấu toàn app hoặc T20/T21 Done chỉ từ bản preview này.
