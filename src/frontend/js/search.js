@@ -1,7 +1,5 @@
 /**
- * M14 Search & Filter Module (T14)
- * Hỗ trợ lọc kết hợp: từ khóa (q), project, tag, status, version,
- * mặc định không lẫn quyết định hết hiệu lực (superseded), và nút Xóa lọc.
+ * M14 Search & Filter Module (T14 — khớp CaseFilters của Backend T09)
  */
 (function (global) {
   function escapeHtml(str) {
@@ -13,32 +11,21 @@
       .replace(/'/g, "&#39;");
   }
 
-  function hasActiveFilters(filters) {
-    return Boolean(
-      (filters.q || "").trim() ||
-        (filters.project && filters.project !== "all") ||
-        (filters.tag && filters.tag !== "all") ||
-        (filters.status && filters.status !== "all") ||
-        (filters.version && filters.version !== "all") ||
-        filters.include_superseded
-    );
-  }
-
   function createDefaultFilters() {
     return {
       q: "",
-      project: "all",
+      project_id: "all",
       tag: "all",
       status: "all",
-      version: "all",
-      include_superseded: false,
+      scope: "all",
+      release_id: "all",
     };
   }
 
   function renderFilterBar(filters, options) {
     const projects = options.projects || [];
     const tags = options.tags || [];
-    const versions = options.versions || [];
+    const releases = options.releases || [];
 
     return `
       <form id="filter-form" class="filter-bar filter-bar-t14">
@@ -46,7 +33,7 @@
         <input
           type="text"
           id="filter-q"
-          placeholder="Tìm theo ID, tiêu đề, câu hỏi, quyết định, tag..."
+          placeholder="Tìm theo mã case, tiêu đề, câu hỏi..."
           value="${escapeHtml(filters.q)}"
           aria-label="Từ khóa tìm kiếm"
         />
@@ -57,7 +44,7 @@
           ${projects
             .map(
               (p) =>
-                `<option value="${escapeHtml(p)}" ${filters.project === p ? "selected" : ""}>${escapeHtml(p)}</option>`
+                `<option value="${escapeHtml(p.id)}" ${String(filters.project_id) === String(p.id) ? "selected" : ""}>${escapeHtml(p.name)}</option>`
             )
             .join("")}
         </select>
@@ -75,20 +62,20 @@
         </label>
         <label class="filter-field filter-field-status" for="filter-status"><span>Trạng thái</span>
         <select id="filter-status" aria-label="Lọc theo trạng thái">
-          <option value="all">Còn hiệu lực</option>
-          <option value="approved" ${filters.status === "approved" ? "selected" : ""}>Đã duyệt</option>
-          <option value="pending" ${filters.status === "pending" ? "selected" : ""}>Chờ duyệt</option>
-          <option value="rejected" ${filters.status === "rejected" ? "selected" : ""}>Từ chối / Sửa</option>
-          <option value="superseded" ${filters.status === "superseded" ? "selected" : ""}>Hết hiệu lực (superseded)</option>
+          <option value="all">Tất cả trạng thái</option>
+          <option value="open" ${filters.status === "open" ? "selected" : ""}>Mở (Chờ duyệt)</option>
+          <option value="needs_info" ${filters.status === "needs_info" ? "selected" : ""}>Cần bổ sung</option>
+          <option value="resolved" ${filters.status === "resolved" ? "selected" : ""}>Đã chốt</option>
+          <option value="rejected" ${filters.status === "rejected" ? "selected" : ""}>Từ chối</option>
         </select>
         </label>
-        <label class="filter-field" for="filter-version"><span>Phiên bản</span>
-        <select id="filter-version" aria-label="Lọc theo phiên bản guideline">
-          <option value="all">Tất cả version</option>
-          ${versions
+        <label class="filter-field" for="filter-release"><span>Phiên bản</span>
+        <select id="filter-release" aria-label="Lọc theo phiên bản guideline">
+          <option value="all">Tất cả release</option>
+          ${releases
             .map(
-              (v) =>
-                `<option value="${escapeHtml(v)}" ${filters.version === v ? "selected" : ""}>${escapeHtml(v)}</option>`
+              (r) =>
+                `<option value="${escapeHtml(r.id)}" ${String(filters.release_id) === String(r.id) ? "selected" : ""}>${escapeHtml(r.version_label)}</option>`
             )
             .join("")}
         </select>
@@ -103,7 +90,7 @@
     const projectSelect = container.querySelector("#filter-project");
     const tagSelect = container.querySelector("#filter-tag");
     const statusSelect = container.querySelector("#filter-status");
-    const versionSelect = container.querySelector("#filter-version");
+    const releaseSelect = container.querySelector("#filter-release");
     const clearBtn = container.querySelector("#btn-clear-filters");
 
     qInput?.addEventListener("input", () => {
@@ -111,7 +98,7 @@
       onFilterChange();
     });
     projectSelect?.addEventListener("change", () => {
-      state.filters.project = projectSelect.value;
+      state.filters.project_id = projectSelect.value;
       onFilterChange();
     });
     tagSelect?.addEventListener("change", () => {
@@ -122,8 +109,8 @@
       state.filters.status = statusSelect.value;
       onFilterChange();
     });
-    versionSelect?.addEventListener("change", () => {
-      state.filters.version = versionSelect.value;
+    releaseSelect?.addEventListener("change", () => {
+      state.filters.release_id = releaseSelect.value;
       onFilterChange();
     });
     clearBtn?.addEventListener("click", () => {
@@ -132,14 +119,13 @@
       projectSelect.value = "all";
       tagSelect.value = "all";
       statusSelect.value = "all";
-      versionSelect.value = "all";
+      releaseSelect.value = "all";
       onFilterChange();
     });
   }
 
   global.M14Search = {
     createDefaultFilters,
-    hasActiveFilters,
     renderFilterBar,
     bindFilterEvents,
   };

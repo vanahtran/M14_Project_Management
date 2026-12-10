@@ -22,26 +22,30 @@
         <a href="#/history" class="nav-link" data-route="history">Lịch sử</a>
         <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
       </nav>
-      <div class="topbar-meta">
-        <span id="mode-badge" class="mode-badge" title="Các màn nghiệp vụ hiện dùng dữ liệu mẫu; Dashboard đọc API thật khi có backend.">
-          Dữ liệu mẫu
-        </span>
+      <div class="topbar-meta" id="auth-nav">
+        <a href="login.html" class="btn btn-primary btn-sm">Đăng nhập</a>
       </div>
     </div>
   </header>
 
-  <div class="mock-banner" id="mock-banner">
-    <div class="container mock-banner-inner">
-      <span>
-        <strong>Chế độ trải nghiệm.</strong> Các màn case và guideline đang dùng dữ liệu mẫu, chưa nối database của nhóm. Dashboard cần API thật.
-      </span>
-      <button type="button" id="btn-reset-mock" class="btn btn-ghost btn-sm">Khôi phục dữ liệu mẫu</button>
-    </div>
-  </div>
-
   <main class="container main-content" id="app" tabindex="-1" aria-live="polite">
     <div class="loading-box">Đang khởi tạo ứng dụng...</div>
   </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-backdrop" id="confirm-backdrop"></div>
+    <div class="modal-content confirm-modal-box">
+      <h3 id="confirm-title">Xác nhận thao tác</h3>
+      <p id="confirm-message"></p>
+      <div class="confirm-modal-actions">
+        <button type="button" id="confirm-cancel" class="btn btn-secondary">Hủy</button>
+        <button type="button" id="confirm-ok" class="btn btn-primary">Đồng ý</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Image Zoom Modal -->
   <div id="image-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
@@ -53,6 +57,7 @@
     </div>
   </div>
 
+  <script src="js/auth.js"></script>
   <script src="js/api.js"></script>
   <script src="js/cvat-link.js"></script>
   <script src="js/search.js"></script>

@@ -43,3 +43,17 @@ Các cặp chữ chính: #526278/#f3f5f9 đạt 5,70:1; #475569/#ffffff đạt 7
 Tự review PR #19: sửa modal ảnh còn mở sau khi hash route đổi (ví dụ browser Back). Router đóng modal và bỏ khóa focus trước khi render màn mới. Test Node chạy app.js thật trong DOM fixture kiểm mở ảnh → đổi route → modal đóng/ảnh được xóa. Lần review này không mở lại được trình duyệt vì công cụ báo local browser access unavailable; không ghi nhận visual retest mới, các kết quả Chrome phía trên thuộc đợt kiểm UI ban đầu.
 
 Hòa đối chiếu UI adapter với API thật: multipart/DTO, trạng thái, auth/CSRF và quyền, release ID, history và export từ snapshot backend. Vũ/Hòa ghép hành động áp dụng reuse lên UI; backend reuse và dashboard không tự chứng minh nút reuse đã có. Văn/Tùng tổ chức kiểm luồng thật và evidence nhóm theo phân công. Không đánh dấu toàn app hoặc T20/T21 Done chỉ từ bản preview này.
+
+## Ghép PR #19 với UI API thật của Hòa — 10/12/2026
+
+Theo yêu cầu Văn, Codex ghép `product` tại `d0ecf61` vào nhánh `minh` của PR #19. Phần mô tả mock và yêu cầu Hòa nối API phía trên ghi trạng thái lịch sử, không phản ánh code sau lần ghép này.
+
+- Giữ adapter API thật/multipart/cookie/CSRF, auth nav, form review/cập nhật revision và bộ lọc status/release ID của Hòa.
+- Giữ workspace.css/layout/label/focus, ảnh lazy-load và Enter/Space, modal Tab/Escape/đổi route của Minh; khôi phục route Dashboard gọi module Vũ.
+- Sửa ba lỗi: link CVAT phải qua helper T07; lịch sử đọc nested review/decision_revision; guideline đọc snapshot.case/snapshot.decision thay vì trường phẳng.
+- Không thay backend auth/review/export/release/reuse, schema hoặc DB thật. Giữ toàn bộ sửa backup/restore và test của Minh.
+- Test mới dùng DB tạm đã migrate, cookie/CSRF thật để tạo case → approve → v1 → revision mới → v1.1, rồi chạy JS hiện tại với response API. Kiểm lịch sử/người/revision và snapshot v1 không hiển thị quyết định v1.1. Kiểm thêm request_info không có revision, bộ lọc có nhãn và thao tác bàn phím ảnh cùng form cập nhật review. Test route kiểm Dashboard và đóng modal sau điều hướng.
+
+Đây là bằng chứng tự kiểm kỹ thuật; chưa ghi approval của thành viên hoặc nghiệm thu browser trên máy khác. Kết quả cuối xem phần kiểm chứng cập nhật trong PR #19.
+
+Kết quả sau ghép và sửa lỗi trên macOS: **330 passed, 71 subtests passed**, một cảnh báo dependency Starlette TestClient/httpx; không có test skip. Bốn test mới ở `test_pr19_ui_integration.py` FAIL trên product `d0ecf61` trước sửa và PASS trên bản đã ghép. Test CVAT có sẵn cũng PASS sau sửa. Ruff hai file test sửa/thêm, Node syntax cho api/app/cases/search/history/guidelines/dashboard và `git diff --check` đạt. Không chạy visual browser retest trong đợt này.

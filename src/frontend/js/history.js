@@ -1,6 +1,5 @@
 /**
- * M14 Revision History View (T19 — TC06)
- * Hiển thị lịch sử các revision cũ, người duyệt, ngày giờ, trạng thái và liên kết bản thay thế.
+ * M14 Revision & Review History View (T19 — nối /api/cases/{case_id}/history)
  */
 (function (global) {
   function escapeHtml(str) {
@@ -25,61 +24,65 @@
     });
   }
 
-  async function renderHistory(container, filterCaseId = "") {
-    container.innerHTML = `<div class="loading-box">Đang tải lịch sử revision...</div>`;
+  async function renderHistory(container, caseId = "") {
+    container.innerHTML = `<div class="loading-box">Đang tải lịch sử case...</div>`;
 
     try {
-      const { items } = await global.M14Api.getRevisionHistory(filterCaseId);
+      const casesRes = await global.M14Api.listCases({ page: 1, page_size: 50 });
+      const cases = casesRes.items || [];
+
+      if (cases.length === 0) {
+        container.innerHTML = `<div class="empty-box"><p>Chưa có case nào để xem lịch sử.</p><a href="#/cases" class="btn btn-secondary">← Quay lại Kho Case</a></div>`;
+        return;
+      }
+
+      const targetId = caseId || String(cases[0].id);
+      const historyRes = await global.M14Api.getCaseHistory(targetId);
+      const items = (historyRes.items || []).map(({ review, decision_revision }) => ({
+        ...review,
+        decision: decision_revision,
+      }));
 
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Lịch sử Revision &amp; Thay thế quyết định</h1>
-            <p class="page-subtitle">Truy vết ai đã sửa/duyệt, vào ngày nào và bản nào thay thế bản nào.</p>
+            <h1 class="page-title">Lịch sử Revision &amp; Review</h1>
+            <p class="page-subtitle">Truy vết người thực hiện, thời gian, hành động và bản thay thế theo từng case.</p>
           </div>
           <a href="#/guidelines" class="btn btn-secondary">← Quay lại Guideline</a>
         </div>
 
         <div class="card" style="margin-bottom:16px;">
-          <form id="history-filter-form" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="history-case-input" placeholder="Lọc theo Case ID (vd: CASE-001)" value="${escapeHtml(filterCaseId)}" style="max-width:280px;" />
-            <button type="submit" class="btn btn-primary">Lọc</button>
-            <button type="button" id="history-clear-btn" class="btn btn-secondary">Xem tất cả</button>
-          </form>
+          <label for="history-case-select">Chọn case để xem lịch sử</label>
+          <select id="history-case-select">
+            ${cases
+              .map(
+                (c) =>
+                  `<option value="${escapeHtml(c.id)}" ${String(c.id) === String(targetId) ? "selected" : ""}>
+                    ${escapeHtml(c.display_id)} — ${escapeHtml(c.title)}
+                  </option>`
+              )
+              .join("")}
+          </select>
         </div>
 
         ${
           items.length === 0
-            ? `<div class="empty-box">Không có lịch sử revision nào cho bộ lọc này.</div>`
+            ? `<div class="empty-box">Case này chưa có lịch sử review/revision nào.</div>`
             : `<div class="history-timeline">
                 ${items
                   .map(
                     (h) => `
-                  <div class="card history-item ${h.status === "superseded" ? "history-superseded" : ""}">
+                  <div class="card history-item">
                     <div class="case-card-top">
-                      <div>
-                        <strong>${escapeHtml(h.revision_id)}</strong> ·
-                        <a href="#/cases/${encodeURIComponent(h.case_id)}">${escapeHtml(h.case_id)}</a>
-                        <span class="tag-chip">${escapeHtml(h.release_version)}</span>
-                      </div>
-                      <span class="badge ${h.status === "active" ? "badge-approved" : "badge-superseded"}">
-                        ${h.status === "active" ? "Đang hiệu lực" : "Đã bị thay thế"}
-                      </span>
+                      <strong>${escapeHtml(h.action || "Revision")}</strong>
+                      <span class="tag-chip">${formatDate(h.created_at)}</span>
                     </div>
-                    <p style="margin:8px 0;">${escapeHtml(h.summary)}</p>
+                    ${h.decision?.decision_text ? `<p style="margin:8px 0;"><strong>Quyết định:</strong> ${escapeHtml(h.decision?.decision_text)}</p>` : ""}
+                    ${h.reason || h.decision?.rationale ? `<p style="margin:6px 0; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(h.reason || h.decision?.rationale)}</p>` : ""}
+                    ${h.decision ? `<p class="helper-text">Revision #${escapeHtml(h.decision.revision_no)} · ${escapeHtml(h.decision.publication_status)}${h.decision.supersedes_revision_id ? ` · Thay thế revision ID ${escapeHtml(h.decision.supersedes_revision_id)}` : ""}</p>` : ""}
                     <div class="case-meta">
-                      <span>Người thực hiện: <strong>${escapeHtml(h.author)}</strong></span>
-                      <span>Thời gian: ${formatDate(h.created_at)}</span>
-                      ${
-                        h.replaces_revision_id
-                          ? `<span class="tag-chip">Thay thế cho: ${escapeHtml(h.replaces_revision_id)}</span>`
-                          : ""
-                      }
-                      ${
-                        h.superseded_by
-                          ? `<span class="tag-chip">Bị thay thế bởi: ${escapeHtml(h.superseded_by)}</span>`
-                          : ""
-                      }
+                      <span>Người thực hiện: <strong>${escapeHtml(h.actor?.display_name || "—")}</strong></span>
                     </div>
                   </div>
                 `
@@ -89,16 +92,14 @@
         }
       `;
 
-      container.querySelector("#history-filter-form")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const val = container.querySelector("#history-case-input").value.trim().toUpperCase();
-        renderHistory(container, val);
-      });
-
-      container.querySelector("#history-clear-btn")?.addEventListener("click", () => {
-        renderHistory(container, "");
+      container.querySelector("#history-case-select")?.addEventListener("change", (e) => {
+        renderHistory(container, e.target.value);
       });
     } catch (err) {
+      if (err.needsLogin) {
+        container.innerHTML = `<div class="empty-box"><p>Vui lòng đăng nhập để xem lịch sử.</p><a href="login.html" class="btn btn-primary">Đăng nhập</a></div>`;
+        return;
+      }
       container.innerHTML = `<div class="alert-error">${escapeHtml(err.message)}</div>`;
     }
   }

@@ -31,7 +31,8 @@
     loginButton.disabled = true;
     status.textContent = "Đang đăng nhập…";
     try {
-      showSession(await window.M14Auth.login(document.getElementById("username").value, password.value));
+      await window.M14Auth.login(document.getElementById("username").value, password.value);
+      window.location.assign("/index.html#/cases");
     } catch (problem) {
       status.textContent = "";
       showError(problem);

@@ -48,6 +48,7 @@ def test_route_change_dismisses_image_modal():
     script = r"""
 const fs=require('fs'), vm=require('vm');
 const handlers={}, windowHandlers={};
+let dashboardRendered=false;
 function element(id,hidden=false) {
  const classes=new Set(hidden?['hidden']:[]);
  return {id,src:'',textContent:'',style:{}, addEventListener(){},
@@ -60,14 +61,16 @@ const image=element('detail-case-img');
 const document={activeElement:null,getElementById:id=>nodes[id],querySelectorAll:()=>[],addEventListener:(type,fn)=>handlers[type]=fn};
 const window={location:{hash:'#/cases'},M14Api:{isMockMode:()=>true},
  M14Cases:{renderCaseList:async()=>{},renderCaseDetail:async(app,id,open)=>{image.focus();open('test.png','fixture');}},
+ M14Dashboard:{renderDashboard:async()=>{dashboardRendered=true;}},
  M14Guidelines:{renderGuidelines:async()=>{}},addEventListener:(type,fn)=>windowHandlers[type]=fn};
 vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window,document});
 (async()=>{
- handlers.DOMContentLoaded();
+ await handlers.DOMContentLoaded();
  window.location.hash='#/cases/1'; await windowHandlers.hashchange();
  const opened=!nodes['image-modal'].classList.contains('hidden');
  window.location.hash='#/guidelines'; await windowHandlers.hashchange();
- process.stdout.write(JSON.stringify({opened,closed:nodes['image-modal'].classList.contains('hidden'),src:nodes['modal-img'].src}));
+ window.location.hash='#/dashboard'; await windowHandlers.hashchange();
+ process.stdout.write(JSON.stringify({opened,closed:nodes['image-modal'].classList.contains('hidden'),src:nodes['modal-img'].src,dashboardRendered}));
 })().catch(e=>{console.error(e);process.exit(1);});
 """
     result = subprocess.run(
@@ -80,3 +83,4 @@ vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window,document});
     observed = json.loads(result.stdout)
     assert observed["opened"]
     assert observed["closed"] and observed["src"] == ""
+    assert observed["dashboardRendered"]

@@ -1,27 +1,62 @@
 /**
- * M14 App Bootstrap & Hash Router (T08)
+ * M14 App Bootstrap, Auth Greeting & Hash Router
  */
 (function (global) {
   const state = {
+    user: null,
     filters: global.M14Search
       ? global.M14Search.createDefaultFilters()
-      : { q: "", project: "all", tag: "all", status: "all", version: "all" },
+      : { q: "", project_id: "all", tag: "all", status: "all", scope: "all", release_id: "all" },
   };
   let imageReturnFocus = null;
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   function getElements() {
     return {
       app: document.getElementById("app"),
-      navLinks: document.querySelectorAll(".nav-link"),
+      authNav: document.getElementById("auth-nav"),
       modal: document.getElementById("image-modal"),
       modalImg: document.getElementById("modal-img"),
       modalCaption: document.getElementById("modal-caption"),
       modalClose: document.getElementById("modal-close"),
       modalBackdrop: document.getElementById("modal-backdrop"),
-      modeBadge: document.getElementById("mode-badge"),
       mockBanner: document.getElementById("mock-banner"),
-      resetMockBtn: document.getElementById("btn-reset-mock"),
     };
+  }
+
+  function renderAuthNav(user) {
+    const { authNav } = getElements();
+    if (!authNav) return;
+
+    if (!user) {
+      authNav.innerHTML = `<a href="login.html" class="btn btn-primary btn-sm">Đăng nhập</a>`;
+      return;
+    }
+
+    const name = escapeHtml(user.username || user.display_name);
+    const roleLabel = user.role === "reviewer" ? "Reviewer" : "Annotator";
+    authNav.innerHTML = `
+      <span style="font-size:13px; color:#e2e8f0;">Chào, <strong>${name}</strong></span>
+      <span class="mode-badge">${roleLabel}</span>
+      <button type="button" id="btn-logout" class="btn btn-secondary btn-sm">Đăng xuất</button>
+    `;
+
+    authNav.querySelector("#btn-logout")?.addEventListener("click", async () => {
+      try {
+        await global.M14Auth.logout();
+      } catch {
+        // Ignore errors if session already expired
+      }
+      global.location.assign("login.html");
+    });
   }
 
   function updateActiveNav(routeKey) {
@@ -57,7 +92,7 @@
 
     if (hash === "#/cases/new") {
       updateActiveNav("create");
-      global.M14Cases.renderCreateCase(app);
+      await global.M14Cases.renderCreateCase(app);
       return;
     }
 
@@ -67,23 +102,33 @@
       return;
     }
 
+    if (hash === "#/dashboard") {
+      updateActiveNav("dashboard");
+      await global.M14Dashboard.renderDashboard(app);
+      return;
+    }
+
     if (hash === "#/history") {
       updateActiveNav("history");
       await global.M14History.renderHistory(app);
       return;
     }
 
-    if (hash === "#/dashboard" && global.M14Dashboard) {
-      updateActiveNav("dashboard");
-      await global.M14Dashboard.renderDashboard(app);
+    const historyMatch = hash.match(/^#\/history\/([^/]+)$/);
+    if (historyMatch) {
+      updateActiveNav("history");
+      await global.M14History.renderHistory(app, decodeURIComponent(historyMatch[1]));
       return;
     }
 
     const detailMatch = hash.match(/^#\/cases\/([^/]+)$/);
     if (detailMatch) {
       updateActiveNav("list");
-      const caseId = decodeURIComponent(detailMatch[1]);
-      await global.M14Cases.renderCaseDetail(app, caseId, openImageModal);
+      await global.M14Cases.renderCaseDetail(
+        app,
+        decodeURIComponent(detailMatch[1]),
+        openImageModal
+      );
       return;
     }
 
@@ -91,18 +136,12 @@
     await global.M14Cases.renderCaseList(app, state);
   }
 
-  function init() {
-    const { modalClose, modalBackdrop, modeBadge, mockBanner, resetMockBtn } = getElements();
+  async function init() {
+    const { modalClose, modalBackdrop, mockBanner } = getElements();
 
-    if (!global.M14Api.isMockMode()) {
-      modeBadge.textContent = "API trực tiếp";
+    if (mockBanner && !global.M14Api.isMockMode()) {
       mockBanner.style.display = "none";
     }
-
-    resetMockBtn?.addEventListener("click", () => {
-      global.M14Api.resetMockData();
-      renderRoute();
-    });
 
     modalClose?.addEventListener("click", closeImageModal);
     modalBackdrop?.addEventListener("click", closeImageModal);
@@ -118,9 +157,68 @@
       }
     });
 
+    try {
+      const session = await global.M14Auth.me();
+      state.user = session?.user || null;
+    } catch {
+      state.user = null;
+    }
+    renderAuthNav(state.user);
+
     global.addEventListener("hashchange", renderRoute);
-    renderRoute();
+    await renderRoute();
   }
+
+  global.M14Toast = {
+    show(message, type = "info", durationMs = 3500) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      el.className = `toast toast-${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, durationMs);
+    },
+  };
+
+  global.M14Confirm = {
+    ask(title, message, okLabel = "Đồng ý") {
+      return new Promise((resolve) => {
+        const modal = document.getElementById("confirm-modal");
+        const titleEl = document.getElementById("confirm-title");
+        const msgEl = document.getElementById("confirm-message");
+        const okBtn = document.getElementById("confirm-ok");
+        const cancelBtn = document.getElementById("confirm-cancel");
+        const backdrop = document.getElementById("confirm-backdrop");
+        if (!modal) return resolve(true);
+
+        titleEl.textContent = title || "Xác nhận";
+        msgEl.textContent = message || "";
+        okBtn.textContent = okLabel;
+        modal.classList.remove("hidden");
+
+        function cleanup(result) {
+          modal.classList.add("hidden");
+          okBtn.removeEventListener("click", onOk);
+          cancelBtn.removeEventListener("click", onCancel);
+          backdrop.removeEventListener("click", onCancel);
+          resolve(result);
+        }
+        function onOk() {
+          cleanup(true);
+        }
+        function onCancel() {
+          cleanup(false);
+        }
+
+        okBtn.addEventListener("click", onOk);
+        cancelBtn.addEventListener("click", onCancel);
+        backdrop.addEventListener("click", onCancel);
+      });
+    },
+  };
 
   document.addEventListener("DOMContentLoaded", init);
 })(window);

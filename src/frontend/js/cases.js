@@ -1,12 +1,12 @@
 /**
- * M14 Case Views (T08 + T14): Danh sách & Tìm kiếm, Tạo case, Chi tiết case.
+ * M14 Case Views (T08 + T10 + T14 — nối API thật FastAPI)
  */
 (function (global) {
   const STATUS_LABELS = {
-    approved: { text: "Đã duyệt", cls: "badge-approved" },
-    pending: { text: "Chờ duyệt", cls: "badge-pending" },
-    rejected: { text: "Từ chối / Sửa", cls: "badge-rejected" },
-    superseded: { text: "Hết hiệu lực", cls: "badge-superseded" },
+    open: { text: "Mở (Chờ duyệt)", cls: "badge-pending" },
+    needs_info: { text: "Cần bổ sung", cls: "badge-pending" },
+    resolved: { text: "Đã chốt", cls: "badge-approved" },
+    rejected: { text: "Từ chối", cls: "badge-rejected" },
   };
 
   function escapeHtml(str) {
@@ -31,25 +31,36 @@
     });
   }
 
-  function isValidCvatUrl(url) {
-    return Boolean(global.M14CvatLink && global.M14CvatLink.isValidCvatUrl(url));
-  }
-
   function renderStatusBadge(item) {
     const info = STATUS_LABELS[item.status] || { text: item.status, cls: "badge-pending" };
-    const ver = item.guideline_version ? ` (${escapeHtml(item.guideline_version)})` : "";
-    return `<span class="badge ${info.cls}">${info.text}${ver}</span>`;
+    return `<span class="badge ${info.cls}">${info.text}</span>`;
   }
 
-  // 1. Màn hình Danh sách & Tìm kiếm case (T08 + T14)
+  function renderLoginPrompt(container) {
+    container.innerHTML = `
+      <div class="empty-box">
+        <h2>Bạn chưa đăng nhập</h2>
+        <p>Vui lòng đăng nhập để xem danh sách case, tạo câu hỏi và tra cứu guideline.</p>
+        <a href="login.html" class="btn btn-primary">Đăng nhập ngay</a>
+      </div>
+    `;
+  }
+
+  // 1. Màn hình Danh sách & Tìm kiếm case
   async function renderCaseList(container, state) {
-    const filterOptions = await global.M14Api.getFilterOptions();
+    let filterOptions;
+    try {
+      filterOptions = await global.M14Api.getFilterOptions();
+    } catch (err) {
+      if (err.needsLogin) return renderLoginPrompt(container);
+      filterOptions = { projects: [], tags: [], releases: [] };
+    }
 
     container.innerHTML = `
       <div class="page-header">
         <div>
           <h1 class="page-title">Danh sách &amp; Tìm kiếm Case</h1>
-          <p class="page-subtitle">Tra cứu quyết định gán nhãn còn hiệu lực trước khi tạo câu hỏi mới.</p>
+          <p class="page-subtitle">Tra cứu quyết định gán nhãn từ Backend API thật.</p>
         </div>
         <a href="#/cases/new" class="btn btn-primary">+ Tạo case mới</a>
       </div>
@@ -70,9 +81,7 @@
       try {
         const res = await global.M14Api.listCases(state.filters);
         const items = res.items || [];
-        summaryEl.textContent = `Hiển thị ${items.length} case${
-          state.filters.status === "all" ? " (đã tự động ẩn các quyết định hết hiệu lực)" : ""
-        }.`;
+        summaryEl.textContent = `Tìm thấy ${res.total ?? items.length} case.`;
 
         if (items.length === 0) {
           listBody.innerHTML = `
@@ -94,16 +103,19 @@
             .map(
               (c) => `
             <a class="case-card" href="#/cases/${encodeURIComponent(c.id)}">
-              <img class="case-thumb" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" loading="lazy" width="152" height="108" />
+              ${
+                c.image_url
+                  ? `<img class="case-thumb" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" loading="lazy" width="152" height="108" />`
+                  : `<div class="case-thumb" style="display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">Không có ảnh</div>`
+              }
               <div>
                 <div class="case-card-top">
-                  <h2 class="case-card-title">${escapeHtml(c.id)} · ${escapeHtml(c.title)}</h2>
+                  <h2 class="case-card-title">${escapeHtml(c.display_id)} · ${escapeHtml(c.title)}</h2>
                   ${renderStatusBadge(c)}
                 </div>
                 <p class="case-card-question">${escapeHtml(c.question)}</p>
                 <div class="case-meta">
-                  <span>Dự án: <strong>${escapeHtml(c.project)}</strong></span>
-                  <span>Người tạo: ${escapeHtml(c.created_by)}</span>
+                  <span>Dự án: <strong>${escapeHtml(c.project_name)}</strong></span>
                   <span>${formatDate(c.created_at)}</span>
                   ${(c.tags || []).map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}
                 </div>
@@ -114,6 +126,7 @@
             .join("")}
         </div>`;
       } catch (err) {
+        if (err.needsLogin) return renderLoginPrompt(container);
         listBody.innerHTML = `
           <div class="alert-error">
             <strong>Không thể tải danh sách case:</strong> ${escapeHtml(err.message)}
@@ -126,15 +139,21 @@
     await loadAndDraw();
   }
 
-  // 2. Màn hình Tạo case mới
-  function renderCreateCase(container) {
-    let uploadedDataUrl = "";
+  // 2. Màn hình Tạo case mới (gửi multipart/form-data tới POST /api/cases)
+  async function renderCreateCase(container) {
+    let projects = [];
+    try {
+      const projRes = await global.M14Api.listProjects();
+      projects = projRes.items || [];
+    } catch (err) {
+      if (err.needsLogin) return renderLoginPrompt(container);
+    }
 
     container.innerHTML = `
       <div class="page-header">
         <div>
           <h1 class="page-title">Tạo Case mới</h1>
-          <p class="page-subtitle">Ghi nhận tình huống khó trên CVAT kèm ảnh minh họa và liên kết frame.</p>
+          <p class="page-subtitle">Gửi câu hỏi và ảnh minh họa trực tiếp lên Backend API.</p>
         </div>
         <a href="#/cases" class="btn btn-secondary">← Quay lại danh sách</a>
       </div>
@@ -145,7 +164,7 @@
         <div class="card">
           <div class="form-group">
             <label for="case-title">Tiêu đề case <span class="required">*</span></label>
-            <input type="text" id="case-title" maxlength="150" placeholder="Vd: Người đi bộ bị che khuất sau xe buýt" />
+            <input type="text" id="case-title" maxlength="200" placeholder="Vd: Người đi bộ bị che khuất sau xe buýt" />
             <div class="error-text" data-err="title"></div>
           </div>
 
@@ -154,44 +173,45 @@
               <label for="case-project">Dự án <span class="required">*</span></label>
               <select id="case-project">
                 <option value="">-- Chọn dự án --</option>
-                <option value="ADAS-Street-2026">ADAS-Street-2026</option>
-                <option value="ADAS-Urban-Night">ADAS-Urban-Night</option>
+                ${projects
+                  .map(
+                    (p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`
+                  )
+                  .join("")}
               </select>
-              <div class="error-text" data-err="project"></div>
+              <div class="error-text" data-err="project_id"></div>
             </div>
             <div class="form-group">
-              <label for="case-category">Đối tượng bounding box <span class="required">*</span></label>
+              <label for="case-category">Đối tượng bounding box</label>
               <select id="case-category">
                 <option value="">-- Chọn đối tượng --</option>
-                <option value="person">Người (person / pedestrian)</option>
-                <option value="vehicle">Phương tiện (vehicle)</option>
-                <option value="other">Khác</option>
+                <option value="person">person (Người)</option>
+                <option value="vehicle">vehicle (Phương tiện)</option>
+                <option value="other">other (Khác)</option>
               </select>
-              <div class="error-text" data-err="category"></div>
             </div>
           </div>
 
           <div class="form-group">
             <label for="case-question">Câu hỏi / Điểm phân vân <span class="required">*</span></label>
-            <textarea id="case-question" rows="4" placeholder="Mô tả rõ tình huống, phần nhìn thấy và câu hỏi cần Reviewer chốt (tối thiểu 15 ký tự)..."></textarea>
+            <textarea id="case-question" rows="4" placeholder="Mô tả rõ tình huống và câu hỏi cần Reviewer chốt..."></textarea>
             <div class="error-text" data-err="question"></div>
           </div>
 
           <div class="form-group">
-            <label for="case-cvat">Link CVAT (Job / Frame) <span class="required">*</span></label>
+            <label for="case-description">Mô tả bổ sung / Đề xuất (tùy chọn)</label>
+            <textarea id="case-description" rows="2" placeholder="Gợi ý hướng xử lý hoặc bối cảnh thêm..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="case-cvat">Link CVAT (tùy chọn, host hợp lệ: app.cvat.ai)</label>
             <input type="url" id="case-cvat" placeholder="https://app.cvat.ai/tasks/12/jobs/45?frame=185" />
-            <div class="helper-text">Cần trỏ đúng tới job và có tham số <code>?frame=...</code></div>
             <div class="error-text" data-err="cvat_url"></div>
           </div>
 
           <div class="form-group">
-            <label for="case-tags">Tags (phân cách bằng dấu phẩy)</label>
+            <label for="case-tags">Tags (phân cách bằng dấu phẩy, tối đa 10)</label>
             <input type="text" id="case-tags" placeholder="pedestrian, occluded, night" />
-          </div>
-
-          <div class="form-group">
-            <label for="case-proposed">Đề xuất hướng xử lý (tùy chọn)</label>
-            <textarea id="case-proposed" rows="2" placeholder="Gợi ý cách gán nhãn của bạn nếu có..."></textarea>
           </div>
 
           <div class="form-actions">
@@ -201,78 +221,55 @@
         </div>
 
         <div class="card">
-          <label for="case-image-file">Ảnh minh họa <span class="required">*</span></label>
+          <label for="case-image-file">Ảnh minh họa (1–5 file JPEG/PNG, ≤ 5MB) <span class="required">*</span></label>
           <div class="image-preview-box" id="image-preview-box">
-            <span class="helper-text">Chưa chọn ảnh minh họa (JPG, PNG, WEBP ≤ 5MB)</span>
+            <span class="helper-text">Chưa chọn ảnh minh họa (JPEG hoặc PNG)</span>
           </div>
           <div class="form-group">
-            <input type="file" id="case-image-file" accept="image/png,image/jpeg,image/webp" />
+            <input type="file" id="case-image-file" accept="image/png,image/jpeg" multiple />
+            <div class="error-text" data-err="images"></div>
           </div>
           <div class="form-group">
-            <label for="case-image-url">Hoặc dán đường dẫn ảnh (URL)</label>
-            <input type="url" id="case-image-url" placeholder="https://..." />
+            <label for="case-source-ref">Nguồn ảnh (image_source_ref) <span class="required">*</span></label>
+            <input type="text" id="case-source-ref" value="CVAT local capture" maxlength="500" />
+            <div class="error-text" data-err="image_source_ref"></div>
           </div>
-          <div class="error-text" data-err="image_url"></div>
+          <div class="form-group">
+            <label for="case-source-note">Ghi chú quyền dùng ảnh (image_source_note) <span class="required">*</span></label>
+            <input type="text" id="case-source-note" value="Ảnh mẫu nội bộ được phép chia sẻ cho M14" maxlength="2000" />
+            <div class="error-text" data-err="image_source_note"></div>
+          </div>
         </div>
       </form>
     `;
 
     const form = container.querySelector("#create-case-form");
     const fileInput = container.querySelector("#case-image-file");
-    const urlInput = container.querySelector("#case-image-url");
     const previewBox = container.querySelector("#image-preview-box");
     const bannerErr = container.querySelector("#form-banner-error");
     const submitBtn = container.querySelector("#btn-submit-case");
 
-    function showPreview(src) {
-      if (!src) {
-        previewBox.innerHTML = `<span class="helper-text">Chưa chọn ảnh minh họa (JPG, PNG, WEBP ≤ 5MB)</span>`;
-        return;
-      }
-      previewBox.innerHTML = `<img src="${escapeHtml(src)}" alt="Preview ảnh minh họa" />`;
-    }
-
     fileInput.addEventListener("change", () => {
       const file = fileInput.files?.[0];
-      if (!file) return;
-      if (file.size > 5 * 1024 * 1024) {
-        container.querySelector('[data-err="image_url"]').textContent =
-          "Ảnh vượt quá dung lượng tối đa 5MB.";
-        fileInput.value = "";
+      if (!file) {
+        previewBox.innerHTML = `<span class="helper-text">Chưa chọn ảnh minh họa (JPEG hoặc PNG)</span>`;
         return;
       }
       const reader = new FileReader();
       reader.onload = () => {
-        uploadedDataUrl = String(reader.result || "");
-        urlInput.value = "";
-        container.querySelector('[data-err="image_url"]').textContent = "";
-        showPreview(uploadedDataUrl);
+        previewBox.innerHTML = `<img src="${escapeHtml(String(reader.result || ""))}" alt="Preview ảnh minh họa" />`;
       };
       reader.readAsDataURL(file);
-    });
-
-    urlInput.addEventListener("input", () => {
-      if (urlInput.value.trim()) {
-        uploadedDataUrl = "";
-        fileInput.value = "";
-        showPreview(urlInput.value.trim());
-      } else if (!uploadedDataUrl) {
-        showPreview("");
-      }
     });
 
     function clearErrors() {
       bannerErr.style.display = "none";
       container.querySelectorAll("[data-err]").forEach((el) => (el.textContent = ""));
-      container.querySelectorAll(".input-error").forEach((el) => el.classList.remove("input-error"));
     }
 
-    function setFieldError(field, msg, inputSelector) {
+    function setFieldError(field, msg) {
       const errEl = container.querySelector(`[data-err="${field}"]`);
       if (errEl) errEl.textContent = msg;
-      if (inputSelector) {
-        container.querySelector(inputSelector)?.classList.add("input-error");
-      }
     }
 
     form.addEventListener("submit", async (e) => {
@@ -280,123 +277,118 @@
       clearErrors();
 
       const title = container.querySelector("#case-title").value.trim();
-      const project = container.querySelector("#case-project").value;
-      const category = container.querySelector("#case-category").value;
+      const project_id = Number(container.querySelector("#case-project").value);
+      const category = container.querySelector("#case-category").value || null;
       const question = container.querySelector("#case-question").value.trim();
-      const cvat_url = container.querySelector("#case-cvat").value.trim();
-      const image_url = uploadedDataUrl || urlInput.value.trim();
+      const description = container.querySelector("#case-description").value.trim();
+      const cvat_url = container.querySelector("#case-cvat").value.trim() || null;
+      const image_source_ref = container.querySelector("#case-source-ref").value.trim();
+      const image_source_note = container.querySelector("#case-source-note").value.trim();
       const tags = container
         .querySelector("#case-tags")
         .value.split(",")
         .map((t) => t.trim())
-        .filter(Boolean)
-        .slice(0, 8);
-      const proposed_decision = container.querySelector("#case-proposed").value.trim();
+        .filter(Boolean);
+      const files = Array.from(fileInput.files || []);
 
       let valid = true;
       if (!title) {
-        setFieldError("title", "Vui lòng nhập tiêu đề ngắn gọn cho case.", "#case-title");
+        setFieldError("title", "Vui lòng nhập tiêu đề case.");
         valid = false;
       }
-      if (!project) {
-        setFieldError("project", "Vui lòng chọn dự án.", "#case-project");
+      if (!project_id) {
+        setFieldError("project_id", "Vui lòng chọn dự án.");
         valid = false;
       }
-      if (!category) {
-        setFieldError("category", "Vui lòng chọn đối tượng bounding box.", "#case-category");
+      if (!question) {
+        setFieldError("question", "Vui lòng nhập câu hỏi.");
         valid = false;
       }
-      if (question.length < 15) {
-        setFieldError(
-          "question",
-          "Vui lòng mô tả rõ câu hỏi (tối thiểu 15 ký tự).",
-          "#case-question"
-        );
+      if (files.length === 0) {
+        setFieldError("images", "Vui lòng chọn ít nhất 1 file ảnh JPEG hoặc PNG.");
         valid = false;
       }
-      if (!cvat_url || !isValidCvatUrl(cvat_url)) {
-        setFieldError(
-          "cvat_url",
-          "Link CVAT không hợp lệ. Cần có dạng .../jobs/<id>?frame=<số>.",
-          "#case-cvat"
-        );
+      if (!image_source_ref) {
+        setFieldError("image_source_ref", "Vui lòng nhập nguồn ảnh.");
         valid = false;
       }
-      if (!image_url) {
-        setFieldError("image_url", "Vui lòng tải lên ảnh minh họa hoặc nhập URL ảnh.");
+      if (!image_source_note) {
+        setFieldError("image_source_note", "Vui lòng nhập ghi chú quyền dùng ảnh.");
         valid = false;
       }
 
       if (!valid) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Đang lưu...";
+      submitBtn.textContent = "Đang gửi...";
 
       try {
-        const created = await global.M14Api.createCase({
-          title,
-          project,
-          category,
-          question,
-          cvat_url,
-          image_url,
-          tags,
-          proposed_decision,
-        });
+        const created = await global.M14Api.createCase(
+          {
+            project_id,
+            title,
+            question,
+            description,
+            category,
+            tags,
+            cvat_url,
+            image_source_ref,
+            image_source_note,
+          },
+          files
+        );
+        global.M14Toast?.show(`Đã tạo case ${created.display_id} thành công!`, "success");
         global.location.hash = `#/cases/${encodeURIComponent(created.id)}`;
       } catch (err) {
         bannerErr.textContent = err.message || "Không thể tạo case. Vui lòng thử lại.";
         bannerErr.style.display = "block";
+        global.M14Toast?.show(bannerErr.textContent, "error");
         submitBtn.disabled = false;
         submitBtn.textContent = "Gửi case";
       }
     });
   }
 
-  // 3. Màn hình Chi tiết case
+  // 3. Màn hình Chi tiết case + Form Review (khi có quyền can_review)
   async function renderCaseDetail(container, caseId, openImageModal) {
-    container.innerHTML = `<div class="loading-box">Đang tải chi tiết case ${escapeHtml(caseId)}...</div>`;
+    container.innerHTML = `<div class="loading-box">Đang tải chi tiết case...</div>`;
 
     try {
       const c = await global.M14Api.getCase(caseId);
-      const validCvat = isValidCvatUrl(c.cvat_url);
+      const validCvatUrl = Boolean(
+        global.M14CvatLink && global.M14CvatLink.isValidCvatUrl(c.cvat_url)
+      );
 
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <p class="page-subtitle">${escapeHtml(c.id)} · Dự án: <strong>${escapeHtml(c.project)}</strong> · Tạo bởi ${escapeHtml(c.created_by)} (${formatDate(c.created_at)})</p>
+            <p class="page-subtitle">${escapeHtml(c.display_id)} · Dự án: <strong>${escapeHtml(c.project_name)}</strong> · Tạo bởi ${escapeHtml(c.created_by_name)} (${formatDate(c.created_at)})</p>
             <h1 class="page-title">${escapeHtml(c.title)}</h1>
           </div>
-          <div style="display:flex; gap:10px; align-items:center;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
             ${renderStatusBadge(c)}
+            <a href="#/history/${encodeURIComponent(c.id)}" class="btn btn-secondary">Lịch sử case</a>
             <a href="#/cases" class="btn btn-secondary">← Danh sách</a>
           </div>
         </div>
 
-        ${
-          c.status === "superseded" && c.superseded_by
-            ? `<div class="alert-error" style="background:#fef9c3;border-color:#fde047;color:#854d0e;">
-                <strong>Quyết định này đã hết hiệu lực.</strong> Xem bản mới thay thế tại
-                <a href="#/cases/${encodeURIComponent(c.superseded_by)}"><strong>${escapeHtml(c.superseded_by)}</strong></a>.
-              </div>`
-            : ""
-        }
-
         <div class="detail-grid">
           <div class="card">
             <h2 class="section-title">Ảnh minh họa &amp; Liên kết CVAT</h2>
-            <img id="detail-case-img" class="detail-image" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" />
+            ${
+              c.image_url
+                ? `<img id="detail-case-img" class="detail-image" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" />`
+                : `<div class="empty-box">Case này chưa có ảnh đính kèm.</div>`
+            }
             <p class="helper-text">Click vào ảnh để phóng to.</p>
             <div style="margin-top:12px;">
               <strong>Link CVAT:</strong><br/>
-              <span class="helper-text" style="word-break:break-all;">${escapeHtml(c.cvat_url)}</span>
-              <div style="margin-top:10px;">
-                ${
-                  validCvat
-                    ? `<a href="${escapeHtml(c.cvat_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở trên CVAT ↗</a>`
-                    : `<div class="alert-error" style="margin:0;">Link CVAT không đúng định dạng job/frame.</div>`
-                }
-              </div>
+              <span class="helper-text" style="word-break:break-all;">${escapeHtml(c.cvat_url || "Chưa gắn link CVAT")}</span>
+              ${
+                validCvatUrl
+                  ? `<div style="margin-top:10px;"><a href="${escapeHtml(c.cvat_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở trên CVAT ↗</a></div>`
+                  : ""
+              }
             </div>
           </div>
 
@@ -404,13 +396,10 @@
             <div class="card">
               <h2 class="section-title">Câu hỏi &amp; Bối cảnh</h2>
               <p style="margin-top:0;">${escapeHtml(c.question)}</p>
-              ${
-                c.proposed_decision
-                  ? `<p class="helper-text"><strong>Đề xuất của người tạo:</strong> ${escapeHtml(c.proposed_decision)}</p>`
-                  : ""
-              }
+              ${c.description ? `<p class="helper-text"><strong>Mô tả thêm:</strong> ${escapeHtml(c.description)}</p>` : ""}
               <div class="case-meta" style="margin-top:10px;">
-                <span>Đối tượng: <strong>${escapeHtml(c.category)}</strong></span>
+                <span>Đối tượng: <strong>${escapeHtml(c.category || "—")}</strong></span>
+                <span>Version dòng: <strong>v${escapeHtml(c.row_version)}</strong></span>
                 ${(c.tags || []).map((t) => `<span class="tag-chip">#${escapeHtml(t)}</span>`).join("")}
               </div>
             </div>
@@ -418,18 +407,69 @@
             <div class="card">
               <h2 class="section-title">Quyết định chính thức</h2>
               ${
-                c.status === "approved" || c.status === "superseded"
+                c.decision_text
                   ? `<div class="decision-box">
-                      <p style="margin:0 0 8px;"><strong>Kết luận:</strong> ${escapeHtml(c.decision)}</p>
-                      <p style="margin:0 0 8px;"><strong>Lý do:</strong> ${escapeHtml(c.rationale)}</p>
-                      <p class="helper-text" style="margin:0;">Reviewer: ${escapeHtml(c.reviewed_by)} · ${formatDate(c.reviewed_at)} · Guideline ${escapeHtml(c.guideline_version || "v1.0")}</p>
+                      <p style="margin:0 0 8px;"><strong>Kết luận:</strong> ${escapeHtml(c.decision_text)}</p>
+                      <p style="margin:0 0 8px;"><strong>Lý do:</strong> ${escapeHtml(c.decision_rationale)}</p>
+                      <p class="helper-text" style="margin:0;">Reviewer: ${escapeHtml(c.reviewed_by_name)} · ${formatDate(c.reviewed_at)}</p>
                     </div>`
                   : `<div class="pending-box">
-                      <p style="margin:0;"><strong>Trạng thái:</strong> ${c.status === "rejected" ? "Cần chỉnh sửa / Từ chối" : "Đang chờ Reviewer duyệt"}.</p>
-                      ${c.rationale ? `<p style="margin:8px 0 0;"><strong>Ghi chú Reviewer:</strong> ${escapeHtml(c.rationale)}</p>` : ""}
+                      <p style="margin:0;">Chưa có quyết định duyệt chính thức (Trạng thái: <strong>${escapeHtml(c.status)}</strong>).</p>
                     </div>`
               }
             </div>
+
+            ${
+              c.permissions?.can_review
+                ? `<div class="card">
+                    <div class="case-card-top" style="margin-bottom:10px;">
+                      <h2 class="section-title" style="margin:0;">
+                        ${c.status === "resolved" ? "Cập nhật quyết định (T10)" : "Review quyết định (T10)"}
+                      </h2>
+                      ${
+                        c.status === "resolved"
+                          ? `<button type="button" id="btn-toggle-update-review" class="btn btn-secondary">Thay đổi quyết định</button>`
+                          : ""
+                      }
+                    </div>
+                    <div id="review-form-wrapper" ${c.status === "resolved" ? "hidden" : ""}>
+                      <div id="review-error" class="alert-error" style="display:none;"></div>
+                      <form id="review-form">
+                        <div class="form-group">
+                          <label for="review-action">Hành động</label>
+                          <select id="review-action">
+                            <option value="approve">Duyệt (approve)</option>
+                            <option value="request_info">Yêu cầu bổ sung (request_info)</option>
+                            <option value="reject">Từ chối (reject)</option>
+                          </select>
+                        </div>
+                        <div class="form-group">
+                          <label for="review-decision">Kết luận quyết định (bắt buộc khi Duyệt)</label>
+                          <textarea id="review-decision" rows="2" placeholder="Nhập quy tắc gán nhãn chính thức..."></textarea>
+                        </div>
+                        <div class="form-group">
+                          <label for="review-guideline-ref">Mã tham chiếu Guideline (bắt buộc khi Duyệt)</label>
+                          <input type="text" id="review-guideline-ref" maxlength="500" placeholder="Vd: GL-ADAS-01" />
+                        </div>
+                        <div class="form-group">
+                          <label for="review-reason">Lý do / Ghi chú <span class="required">*</span></label>
+                          <textarea id="review-reason" rows="2" placeholder="Nêu căn cứ hoặc yêu cầu bổ sung..." required></textarea>
+                        </div>
+                        <div style="display:flex; gap:8px; justify-content:flex-end;">
+                          ${
+                            c.status === "resolved"
+                              ? `<button type="button" id="btn-cancel-update-review" class="btn btn-secondary">Đóng</button>`
+                              : ""
+                          }
+                          <button type="submit" id="btn-submit-review" class="btn btn-primary">
+                            ${c.status === "resolved" ? "Xác nhận cập nhật review" : "Xác nhận Review"}
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>`
+                : ""
+            }
           </div>
         </div>
       `;
@@ -438,17 +478,96 @@
       imgEl?.setAttribute("tabindex", "0");
       imgEl?.setAttribute("role", "button");
       imgEl?.setAttribute("aria-label", "Phóng to ảnh minh họa");
-      imgEl?.addEventListener("click", () => openImageModal(c.image_url, `${c.id} · ${c.title}`));
+      imgEl?.addEventListener("click", () => openImageModal(c.image_url, `${c.display_id} · ${c.title}`));
       imgEl?.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openImageModal(c.image_url, `${c.id} · ${c.title}`);
+          openImageModal(c.image_url, `${c.display_id} · ${c.title}`);
         }
       });
       imgEl?.addEventListener("error", () => {
         imgEl.alt = "Không tải được ảnh minh họa";
       });
+
+      const toggleUpdateBtn = container.querySelector("#btn-toggle-update-review");
+      const cancelUpdateBtn = container.querySelector("#btn-cancel-update-review");
+      const reviewWrapper = container.querySelector("#review-form-wrapper");
+
+      toggleUpdateBtn?.addEventListener("click", () => {
+        if (reviewWrapper) reviewWrapper.hidden = false;
+        toggleUpdateBtn.hidden = true;
+      });
+      cancelUpdateBtn?.addEventListener("click", () => {
+        if (reviewWrapper) reviewWrapper.hidden = true;
+        if (toggleUpdateBtn) toggleUpdateBtn.hidden = false;
+      });
+
+      const reviewForm = container.querySelector("#review-form");
+      reviewForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = container.querySelector("#review-error");
+        const btn = container.querySelector("#btn-submit-review");
+        const isUpdate = c.status === "resolved";
+        const defaultBtnText = isUpdate ? "Xác nhận cập nhật review" : "Xác nhận Review";
+        errBox.style.display = "none";
+
+        const action = container.querySelector("#review-action").value;
+        const decision_text = container.querySelector("#review-decision").value.trim() || null;
+        const guideline_ref = container.querySelector("#review-guideline-ref").value.trim() || null;
+        const reason = container.querySelector("#review-reason").value.trim();
+
+        if (!reason) {
+          errBox.textContent = "Vui lòng nhập lý do review.";
+          errBox.style.display = "block";
+          return;
+        }
+        if (action === "approve" && (!decision_text || !guideline_ref)) {
+          errBox.textContent = "Khi Duyệt cần nhập đủ Kết luận quyết định và Mã tham chiếu Guideline.";
+          errBox.style.display = "block";
+          return;
+        }
+
+        const confirmed = await global.M14Confirm.ask(
+          isUpdate ? "Xác nhận cập nhật quyết định" : "Xác nhận duyệt quyết định",
+          isUpdate
+            ? "Bạn có chắc chắn muốn thay đổi quyết định chính thức? Hệ thống sẽ tạo một revision mới thay thế bản hiện tại."
+            : "Bạn có chắc chắn muốn gửi quyết định review này cho case?",
+          isUpdate ? "Cập nhật quyết định" : "Xác nhận gửi"
+        );
+        if (!confirmed) return;
+
+        btn.disabled = true;
+        btn.textContent = "Đang gửi...";
+        try {
+          const reviewPayload = {
+            expected_version: c.row_version,
+            action,
+            reason,
+            decision_text: action === "approve" ? decision_text : null,
+            guideline_ref: action === "approve" ? guideline_ref : null,
+          };
+          if (action === "approve" && isUpdate && c.latest_decision?.id) {
+            reviewPayload.supersedes_revision_id = c.latest_decision.id;
+            reviewPayload.change_reason = reason;
+          }
+          await global.M14Api.submitReview(c.id, reviewPayload);
+          global.M14Toast?.show(
+            isUpdate
+              ? "Đã cập nhật quyết định (revision mới) thành công!"
+              : "Đã lưu quyết định review thành công!",
+            "success"
+          );
+          await renderCaseDetail(container, caseId, openImageModal);
+        } catch (err) {
+          errBox.textContent = err.message || "Không thể gửi review.";
+          errBox.style.display = "block";
+          global.M14Toast?.show(errBox.textContent, "error");
+          btn.disabled = false;
+          btn.textContent = defaultBtnText;
+        }
+      });
     } catch (err) {
+      if (err.needsLogin) return renderLoginPrompt(container);
       container.innerHTML = `
         <div class="empty-box">
           <p><strong>${escapeHtml(err.message || "Không tìm thấy case.")}</strong></p>
