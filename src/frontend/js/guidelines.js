@@ -1,6 +1,5 @@
 /**
- * M14 Guideline Releases View (T19 — TC06/TC07)
- * Cho phép chọn phiên bản release (v1.0, v1.1) để xem đúng snapshot bất biến và xuất Markdown/PDF.
+ * M14 Guideline Releases View (T19 — nối Backend /api/guideline-releases & /export)
  */
 (function (global) {
   function escapeHtml(str) {
@@ -25,41 +24,39 @@
     });
   }
 
-  function triggerDownload(filename, content) {
-    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-  }
-
   async function renderGuidelines(container, selectedReleaseId = "") {
     container.innerHTML = `<div class="loading-box">Đang tải danh sách phiên bản guideline...</div>`;
 
     try {
       const { items: releases } = await global.M14Api.listReleases();
       if (!releases || releases.length === 0) {
-        container.innerHTML = `<div class="empty-box">Chưa có bản phát hành guideline nào.</div>`;
+        container.innerHTML = `
+          <div class="empty-box">
+            <p>Chưa có bản phát hành guideline nào trong hệ thống.</p>
+            <a href="#/cases" class="btn btn-secondary">← Quay lại Kho Case</a>
+          </div>
+        `;
         return;
       }
 
-      const activeId = selectedReleaseId || releases[0].release_id;
+      const activeId = selectedReleaseId || releases[0].id;
       const snapshot = await global.M14Api.getReleaseSnapshot(activeId);
+      const isPublished = snapshot.status === "published";
 
       container.innerHTML = `
         <div class="page-header">
           <div>
             <h1 class="page-title">Guideline theo phiên bản (Release Snapshot)</h1>
-            <p class="page-subtitle">Chọn phiên bản để xem đúng nội dung tại thời điểm phát hành (bản cũ không bị ghi đè).</p>
+            <p class="page-subtitle">Xem đúng snapshot bất biến tại thời điểm phát hành và xuất Markdown/PDF.</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="#/history" class="btn btn-secondary">Xem lịch sử Revision</a>
-            <button type="button" id="btn-export-md" class="btn btn-primary">Xuất Markdown (${escapeHtml(snapshot.version)})</button>
-            <button type="button" id="btn-export-pdf" class="btn btn-secondary">In / Lưu PDF</button>
+            <a href="#/history" class="btn btn-secondary">Xem lịch sử case</a>
+            ${
+              isPublished
+                ? `<a href="${escapeHtml(global.M14Api.getExportUrl(snapshot.id, "markdown"))}" class="btn btn-primary" download>Xuất Markdown (${escapeHtml(snapshot.version_label)})</a>
+                   <a href="${escapeHtml(global.M14Api.getExportUrl(snapshot.id, "pdf"))}" class="btn btn-secondary" download>Xuất PDF (${escapeHtml(snapshot.version_label)})</a>`
+                : `<span class="helper-text">Bản nháp (draft) chưa thể export.</span>`
+            }
           </div>
         </div>
 
@@ -71,48 +68,44 @@
                 ${releases
                   .map(
                     (r) =>
-                      `<option value="${escapeHtml(r.release_id)}" ${r.release_id === snapshot.release_id ? "selected" : ""}>
-                        ${escapeHtml(r.version)} — ${escapeHtml(r.title)} (${r.status === "active" ? "Hiện hành" : "Lưu trữ"})
+                      `<option value="${escapeHtml(r.id)}" ${String(r.id) === String(snapshot.id) ? "selected" : ""}>
+                        ${escapeHtml(r.version_label)} (${escapeHtml(r.status)})
                       </option>`
                   )
                   .join("")}
               </select>
             </div>
             <div class="release-meta">
-              <span class="badge ${snapshot.status === "active" ? "badge-approved" : "badge-superseded"}">
-                ${snapshot.status === "active" ? "Bản hiện hành" : "Snapshot cũ (Archived)"}
+              <span class="badge ${isPublished ? "badge-approved" : "badge-pending"}">
+                ${isPublished ? "Đã phát hành (Published)" : "Bản nháp (Draft)"}
               </span>
-              <span class="helper-text">Phát hành bởi: <strong>${escapeHtml(snapshot.published_by)}</strong> · ${formatDate(snapshot.published_at)}</span>
+              <span class="helper-text">
+                ${
+                  snapshot.published_by
+                    ? `Phát hành bởi: <strong>${escapeHtml(snapshot.published_by.display_name)}</strong> · ${formatDate(snapshot.published_at)}`
+                    : `Tạo bởi: <strong>${escapeHtml(snapshot.created_by?.display_name || "—")}</strong>`
+                }
+              </span>
             </div>
           </div>
-          <p class="helper-text" style="margin:10px 0 0;"><strong>Ghi chú phát hành:</strong> ${escapeHtml(snapshot.notes)}</p>
+          ${snapshot.change_reason ? `<p class="helper-text" style="margin:10px 0 0;"><strong>Lý do thay đổi:</strong> ${escapeHtml(snapshot.change_reason)}</p>` : ""}
         </div>
 
         <div class="case-list">
-          ${snapshot.items
+          ${(snapshot.items || [])
             .map(
               (item) => `
             <div class="card">
               <div class="case-card-top">
                 <h2 class="case-card-title">
                   <a href="#/cases/${encodeURIComponent(item.case_id)}" style="color:inherit;text-decoration:none;">
-                    ${escapeHtml(item.case_id)} · ${escapeHtml(item.title)}
+                    ${escapeHtml(item.case_code || `CASE-${item.case_id}`)} · ${escapeHtml(item.title)}
                   </a>
                 </h2>
-                <span class="tag-chip">${escapeHtml(item.revision_id)}</span>
+                <span class="tag-chip">Rev #${escapeHtml(item.revision_no || item.decision_revision_id)}</span>
               </div>
-              <p style="margin:10px 0 6px;"><strong>Quyết định:</strong> ${escapeHtml(item.decision)}</p>
+              <p style="margin:10px 0 6px;"><strong>Quyết định:</strong> ${escapeHtml(item.decision_text)}</p>
               <p style="margin:0 0 10px; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(item.rationale)}</p>
-              <div class="case-meta">
-                <span>Đối tượng: <strong>${escapeHtml(item.category)}</strong></span>
-                <span>Reviewer: ${escapeHtml(item.reviewed_by)}</span>
-                <span>Ngày duyệt: ${formatDate(item.reviewed_at)}</span>
-                ${
-                  item.replaces_revision_id
-                    ? `<span class="tag-chip">Thay thế: ${escapeHtml(item.replaces_revision_id)}</span>`
-                    : ""
-                }
-              </div>
             </div>
           `
             )
@@ -123,20 +116,11 @@
       container.querySelector("#release-select")?.addEventListener("change", (e) => {
         renderGuidelines(container, e.target.value);
       });
-
-      container.querySelector("#btn-export-md")?.addEventListener("click", async () => {
-        const result = await global.M14Api.exportGuidelineMarkdown(snapshot.release_id);
-        if (typeof result === "string") {
-          global.open(result, "_blank", "noopener");
-        } else {
-          triggerDownload(result.filename, result.content);
-        }
-      });
-
-      container.querySelector("#btn-export-pdf")?.addEventListener("click", () => {
-        global.print();
-      });
     } catch (err) {
+      if (err.needsLogin) {
+        container.innerHTML = `<div class="empty-box"><p>Vui lòng đăng nhập để xem guideline.</p><a href="login.html" class="btn btn-primary">Đăng nhập</a></div>`;
+        return;
+      }
       container.innerHTML = `<div class="alert-error">${escapeHtml(err.message)}</div>`;
     }
   }
