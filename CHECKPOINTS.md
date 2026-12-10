@@ -84,3 +84,13 @@ Thứ tự và điều kiện kiểm tra:
 Chưa ước lượng lại công suất hoặc phân công thêm giai đoạn sau. Giữ giờ task gốc ở CONG_VIEC.md; không dùng tổng giờ tính trong các đợt chia lại đã rút lại làm cam kết của thành viên.
 
 Chỉ tính hoàn thành khi đạt tiêu chí task, reviewer khác owner xác nhận, có evidence/PR và ngày hoàn thành thực tế. Báo cáo và bản nộp mentor lưu riêng ngoài repo main.
+
+## Cập nhật 10/12/2026 — Văn chạy T22 sau PR #19
+
+Code kiểm `792be3b`: Chromium desktop/mobile với hai role thật và app restore riêng. TC04/TC06/TC07/TC11 có evidence tự kiểm kỹ thuật; draft/publish dùng API thật trong browser do chưa có UI. Restore giữ toàn bộ hàng 13 bảng, snapshot/ảnh và MD/PDF; toàn suite 330 passed, 71 subtests passed. Chi tiết [T22_BROWSER_QA.md](docs/T22_BROWSER_QA.md).
+
+Còn lỗi T22-B01 ở T14/TC02: chọn release khi chưa chọn project trả 422, có cách tránh chọn project trước. Chưa sửa lỗi hoặc nghiệm thu trên máy thành viên khác; chờ Minh review T22 và Hòa kiểm export. Không đánh dấu T22/TC Done, không ghi approval thay thành viên. Bảng chung chưa cập nhật trong đợt này.
+
+### Retest T22-B01/T22-N01 — 10/12/2026
+
+Văn/Codex sửa đồng bộ project/release ở UI, xóa số đếm cũ khi tải lỗi và thêm favicon chung. Hai hồi quy mới FAIL trước sửa/PASS sau sửa; toàn suite 332 passed, 71 subtests passed. Browser desktop/mobile: 8 bước filter đều HTTP 200, favicon 200, không lỗi console/tràn ngang. Hai lỗi đã qua retest cục bộ; không thay approval hoặc đóng T22 thay Minh. Evidence trước/sau ở [T22_BROWSER_QA.md](docs/T22_BROWSER_QA.md).

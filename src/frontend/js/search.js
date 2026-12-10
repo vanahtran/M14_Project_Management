@@ -75,7 +75,7 @@
           ${releases
             .map(
               (r) =>
-                `<option value="${escapeHtml(r.id)}" ${String(filters.release_id) === String(r.id) ? "selected" : ""}>${escapeHtml(r.version_label)}</option>`
+                `<option value="${escapeHtml(r.id)}" ${String(filters.release_id) === String(r.id) ? "selected" : ""} data-project-id="${escapeHtml(r.project_id)}">${escapeHtml(r.version_label)}</option>`
             )
             .join("")}
         </select>
@@ -99,6 +99,11 @@
     });
     projectSelect?.addEventListener("change", () => {
       state.filters.project_id = projectSelect.value;
+      const releaseProject = releaseSelect?.selectedOptions[0]?.dataset.projectId;
+      if (state.filters.release_id !== "all" && releaseProject !== projectSelect.value) {
+        state.filters.release_id = "all";
+        releaseSelect.value = "all";
+      }
       onFilterChange();
     });
     tagSelect?.addEventListener("change", () => {
@@ -111,6 +116,17 @@
     });
     releaseSelect?.addEventListener("change", () => {
       state.filters.release_id = releaseSelect.value;
+      if (releaseSelect.value !== "all") {
+        const projectId = releaseSelect.selectedOptions[0]?.dataset.projectId;
+        if (projectId) {
+          state.filters.project_id = projectId;
+          projectSelect.value = projectId;
+          state.filters.scope = "all";
+        } else {
+          state.filters.release_id = "all";
+          releaseSelect.value = "all";
+        }
+      }
       onFilterChange();
     });
     clearBtn?.addEventListener("click", () => {

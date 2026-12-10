@@ -77,6 +77,7 @@
     const summaryEl = container.querySelector("#search-summary");
 
     async function loadAndDraw() {
+      summaryEl.textContent = "";
       listBody.innerHTML = `<div class="loading-box">Đang tải danh sách case...</div>`;
       try {
         const res = await global.M14Api.listCases(state.filters);
