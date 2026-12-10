@@ -128,6 +128,11 @@ def record_reuse_event(
     if release is None or project is None:
         raise ApiError(404, "NOT_FOUND", "Không tìm thấy release hoặc project.")
     if release.status != "published" or project.current_release_id != release.id:
+        # A winner may have committed after our first lookup, then a publisher
+        # moved the pointer. Preserve retry semantics before rejecting old releases.
+        existing = _find_existing(db, user_id, body)
+        if existing is not None:
+            return _deduplicate(existing, body)
         raise ApiError(
             409,
             "RELEASE_NOT_CURRENT",

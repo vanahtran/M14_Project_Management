@@ -17,6 +17,7 @@ from test_review_export_regressions import authenticated_clients
 from test_t10_t18_integration import REVIEW_BODY, new_draft, publish
 
 from backend.models import ActivityLog, AnswerAttempt, EdgeCase, ReuseEvent, User
+from backend.services import reuse_service
 
 
 def ready(author, reviewer, *, data_kind="operational", app=None):
@@ -353,3 +354,57 @@ def test_upgrade_populated_t17_preserves_auth_review_and_exports(settings, monke
         response = author.post("/api/reuse-events", json=body)
         assert response.status_code == 201, response.text
         assert_counts(app, 1)
+
+
+@pytest.mark.parametrize("conflicting", [False, True])
+def test_retry_racing_winner_and_publication_compares_saved_event(
+    settings, monkeypatch, conflicting
+):
+    with authenticated_clients(settings) as (app, _, author, reviewer):
+        _, release, body = ready(author, reviewer)
+        draft = new_draft(
+            reviewer, body["revision_id"], version="v1.1", previous=release["id"]
+        )
+        original_lookup = reuse_service._find_existing
+        raced = False
+        winner = None
+
+        def commit_winner_and_publish_after_empty_lookup(db, user_id, payload):
+            nonlocal raced, winner
+            existing = original_lookup(db, user_id, payload)
+            if not raced and existing is None:
+                raced = True
+                response = author.post("/api/reuse-events", json=body)
+                assert response.status_code == 201, response.text
+                winner = response.json()
+                published = publish(reviewer, draft)
+                assert published.status_code == 200, published.text
+            return existing
+
+        monkeypatch.setattr(
+            reuse_service,
+            "_find_existing",
+            commit_winner_and_publish_after_empty_lookup,
+        )
+        retry_body = dict(body)
+        if conflicting:
+            retry_body["application_note"] = (
+                "Different metadata must not overwrite the winner."
+            )
+        response = author.post("/api/reuse-events", json=retry_body)
+        assert raced and winner is not None
+        if conflicting:
+            assert response.status_code == 409, response.text
+            assert response.json()["error"]["code"] == "DUPLICATE_CONFLICT"
+        else:
+            assert response.status_code == 200, response.text
+            retry = response.json()
+            assert retry["deduplicated"] is True
+            assert retry["id"] == winner["id"]
+            assert retry["created_at"] == winner["created_at"]
+        assert_counts(app, 1)
+        with app.state.session_factory() as db:
+            assert (
+                db.get(ReuseEvent, winner["id"]).application_note
+                == body["application_note"]
+            )

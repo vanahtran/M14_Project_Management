@@ -31,7 +31,14 @@ node --check src/frontend/js/dashboard.js
 
 Test mới ở `tests/test_reuse_regressions.py` dùng auth/CSRF/Origin thật và luồng tạo case → reviewer duyệt → phát hành → reuse → metrics, kiểm cả export Markdown/PDF. Test tranh chấp buộc cả hai request đọc chưa có event trước khi ghi; không chỉ thử hai POST nối tiếp. Test lỗi audit xác nhận rollback không để event mồ côi.
 
-Kết quả cục bộ 10/12/2026: **285 passed, 71 subtests passed** cho toàn suite, gồm **17 ca hồi quy mới**; một cảnh báo deprecation TestClient/httpx từ dependency. Bảy ca kiểm độc lập đã FAIL trên PR #15 gốc đều PASS sau sửa. Ruff các file Python sửa và `node --check` cho app/cases/dashboard đều đạt. Kết quả này không phải nghiệm thu UI trên máy thành viên khác.
+Kết quả cục bộ ban đầu 10/12/2026 tại `4fbfdf8`: **285 passed, 71 subtests passed** cho toàn suite, gồm **17 ca hồi quy mới**; một cảnh báo deprecation TestClient/httpx từ dependency. Bảy ca kiểm độc lập đã FAIL trên PR #15 gốc đều PASS sau sửa. Ruff các file Python sửa và `node --check` cho app/cases/dashboard đều đạt. Kết quả này không phải nghiệm thu UI trên máy thành viên khác.
+
+## Sửa hai lỗi phát hiện khi tự review PR #18
+
+- Retry đọc chưa có event, request khác ghi xong rồi publish: trước khi trả `RELEASE_NOT_CURRENT`, service đọc lại khóa UNIQUE và so metadata với event đã commit. Payload giống trả 200 cùng id/created_at; khác metadata trả `DUPLICATE_CONFLICT`, không ghi đè. Lượt mới thực sự trên release cũ vẫn bị chặn. Không đổi transaction publish hay auth/review/export.
+- Dashboard đánh số lượt tải và chỉ render dữ liệu/lỗi từ lượt mới nhất, tránh phản hồi cũ ghi đè bộ lọc vừa chọn. Không đổi API hoặc cách tính metrics.
+- Thêm 6 ca hồi quy (2 API và 4 JS đảo thứ tự success/error); cả 6 FAIL trên code trước sửa và PASS sau sửa. Nhóm reuse/metrics/dashboard: **27 passed**. Test dùng dữ liệu tạm; không thay DB đang dùng hoặc DB demo riêng.
+- Kiểm toàn suite sau sửa: **291 passed, 71 subtests passed**, một cảnh báo dependency TestClient/httpx. Ruff các file Python sửa, Node syntax dashboard và diff check đạt. Diff không đổi auth/dependencies/integration hoặc repository/route review/export; chưa merge PR.
 
 Migration mới `0003_t20` từ Vũ tạo `answer_attempts`/`reuse_events`; health trả `503 SCHEMA_NOT_READY` nếu thiếu hai bảng, tránh báo sẵn sàng metrics trên DB T17 cũ. Test upgrade DB T17 đã có auth/session/review/release kiểm giữ snapshot/export, audit, foreign key và ghi reuse sau upgrade. Khi triển khai sau review cần backup DB/ảnh rồi chạy Alembic upgrade trên đúng môi trường theo hướng dẫn backend. Lần sửa này chỉ migrate DB tạm của test. Không tự đổi participant mapping trong dữ liệu thật; người điều phối pilot phải xác nhận mapping trước khi đo. API nhập/chấm attempt không nằm trong thay đổi này.
 

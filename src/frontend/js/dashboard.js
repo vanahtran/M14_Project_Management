@@ -182,8 +182,10 @@
 
     const resultEl = document.getElementById("metrics-result");
     const form = document.getElementById("metrics-filter-form");
+    let latestRequest = 0;
 
     async function load() {
+      const requestId = ++latestRequest;
       const projectId = document.getElementById("m-project-id").value || "1";
       const dataKind = document.getElementById("m-data-kind").value;
       const proto = document.getElementById("m-protocol").value.trim();
@@ -203,8 +205,10 @@
       resultEl.innerHTML = '<div class="loading-box">Đang tải số liệu từ /api/metrics...</div>';
       try {
         const data = await fetchJson(`/api/metrics?${params.toString()}`);
+        if (requestId !== latestRequest) return;
         renderMetricsContent(resultEl, data);
       } catch (err) {
+        if (requestId !== latestRequest) return;
         const hint =
           err.status === 401 || err.status === 403
             ? ' Cần đăng nhập bằng tài khoản <strong>reviewer</strong> tại <a href="login.html">login.html</a>.'
