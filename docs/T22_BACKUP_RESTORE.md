@@ -7,6 +7,16 @@
 
 **Điều chỉnh 08/12/2026:** Văn nhận phần thực hiện còn lại; giữ nguyên pre-work của Tùng. Chưa có nghiệm thu cuối, không đánh dấu Done.
 
+**Cập nhật sửa lỗi 10/12/2026 — Minh:** validator kiểm cả cú pháp POSIX và Windows trên mọi OS; từ chối drive absolute/relative (`D:/...`, `D:...`), UNC/device path, drive lồng trong thành phần, dấu `:` (bao gồm NTFS stream), absolute và `..`. Manifest và `db_name`/`images_name` đều qua kiểm trước khi ghi. Path đọc/copy ảnh và DB được resolve rồi kiểm nằm trong root tương ứng; symlink trỏ ra ngoài bị từ chối. Root do người vận hành chỉ định vẫn là đường dẫn cấu hình hợp lệ; luật tên tương đối áp dụng cho path trong manifest và tên con của restore.
+
+Tự review PR #19 bổ sung chặn đích restore trùng backup, nằm trong backup hoặc chứa backup, kể cả `--force`; tránh thay/xóa backup gốc hoặc ghi kết quả vào cây backup. Test hồi quy ở `tests/test_pr19_review_regressions.py` xác nhận lỗi trước sửa và giữ nguyên từng file backup sau khi từ chối.
+
+Toàn suite sau tự review: **325 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx; một ca symlink skip do quyền Windows. Nhóm hồi quy mới/T22 đạt 34 passed, 1 skipped. Bốn ca hồi quy mới (ba restore, một UI đổi route khi modal mở) đều FAIL trước sửa và PASS sau sửa.
+
+Hồi quy ở `tests/test_t22_path_regressions.py`; test tạo symlink có thể skip nếu OS không cấp quyền. `tests/test_t22_restore_integration.py` chạy auth/review/publish thật, restore hai revision/hai release, đối chiếu toàn bộ hàng DB trước login, snapshot/Markdown/ảnh, PDF, FK/integrity và reuse dedupe. Các test chỉ dùng DB/ảnh tạm; không thay bằng chứng nghiệm thu trên DB demo chung.
+
+Kết quả sửa lỗi cục bộ 10/12/2026 trên `minh`: toàn suite **321 passed, 1 skipped, 71 subtests passed**; nhóm auth/backup/restore liên quan **60 passed, 1 skipped**. Ca skip là tạo symlink không được Windows cấp quyền; các ca cú pháp Windows/UNC/traversal/stream đều chạy và qua. Có một cảnh báo dependency TestClient/httpx. SHA256/existence của DB đang dùng, DB demo riêng và WAL/SHM không đổi so với lần review. Chưa merge hoặc xác nhận nghiệm thu nhóm cuối.
+
 ## 1. Vì sao dùng manifest
 
 Không copy trực tiếp file `.db` đang ghi: có thể ra bản backup thiếu WAL hoặc hỏng giữa chừng. Script dùng **SQLite backup API**, sau đó ghi manifest hash cho database và từng ảnh. Restore chỉ ghi vào đích sau khi verify toàn bộ.

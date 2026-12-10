@@ -105,7 +105,7 @@
             <a class="case-card" href="#/cases/${encodeURIComponent(c.id)}">
               ${
                 c.image_url
-                  ? `<img class="case-thumb" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" />`
+                  ? `<img class="case-thumb" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" loading="lazy" width="152" height="108" />`
                   : `<div class="case-thumb" style="display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;">Không có ảnh</div>`
               }
               <div>
@@ -355,6 +355,9 @@
 
     try {
       const c = await global.M14Api.getCase(caseId);
+      const validCvatUrl = Boolean(
+        global.M14CvatLink && global.M14CvatLink.isValidCvatUrl(c.cvat_url)
+      );
 
       container.innerHTML = `
         <div class="page-header">
@@ -382,7 +385,7 @@
               <strong>Link CVAT:</strong><br/>
               <span class="helper-text" style="word-break:break-all;">${escapeHtml(c.cvat_url || "Chưa gắn link CVAT")}</span>
               ${
-                c.cvat_url
+                validCvatUrl
                   ? `<div style="margin-top:10px;"><a href="${escapeHtml(c.cvat_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở trên CVAT ↗</a></div>`
                   : ""
               }
@@ -472,7 +475,19 @@
       `;
 
       const imgEl = container.querySelector("#detail-case-img");
+      imgEl?.setAttribute("tabindex", "0");
+      imgEl?.setAttribute("role", "button");
+      imgEl?.setAttribute("aria-label", "Phóng to ảnh minh họa");
       imgEl?.addEventListener("click", () => openImageModal(c.image_url, `${c.display_id} · ${c.title}`));
+      imgEl?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openImageModal(c.image_url, `${c.display_id} · ${c.title}`);
+        }
+      });
+      imgEl?.addEventListener("error", () => {
+        imgEl.alt = "Không tải được ảnh minh họa";
+      });
 
       const toggleUpdateBtn = container.querySelector("#btn-toggle-update-review");
       const cancelUpdateBtn = container.querySelector("#btn-cancel-update-review");

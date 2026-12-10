@@ -94,20 +94,24 @@
         <div class="case-list">
           ${(snapshot.items || [])
             .map(
-              (item) => `
+              (item) => {
+                const frozenCase = item.snapshot.case;
+                const decision = item.snapshot.decision;
+                return `
             <div class="card">
               <div class="case-card-top">
                 <h2 class="case-card-title">
                   <a href="#/cases/${encodeURIComponent(item.case_id)}" style="color:inherit;text-decoration:none;">
-                    ${escapeHtml(item.case_code || `CASE-${item.case_id}`)} · ${escapeHtml(item.title)}
+                    ${escapeHtml(frozenCase.case_code || `CASE-${item.case_id}`)} · ${escapeHtml(frozenCase.title)}
                   </a>
                 </h2>
-                <span class="tag-chip">Rev #${escapeHtml(item.revision_no || item.decision_revision_id)}</span>
+                <span class="tag-chip">Rev #${escapeHtml(decision.revision_no)}</span>
               </div>
-              <p style="margin:10px 0 6px;"><strong>Quyết định:</strong> ${escapeHtml(item.decision_text)}</p>
-              <p style="margin:0 0 10px; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(item.rationale)}</p>
+              <p style="margin:10px 0 6px;"><strong>Quyết định:</strong> ${escapeHtml(decision.decision_text)}</p>
+              <p style="margin:0 0 10px; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(decision.rationale)}</p>
             </div>
-          `
+          `;
+              }
             )
             .join("")}
         </div>

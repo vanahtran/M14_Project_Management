@@ -2,6 +2,12 @@
 
 Phần việc của **Nguyễn Huy Thiên Hòa** (HTML/CSS/JavaScript thuần): **T08**, **T14**, **T19**.
 
+## Cập nhật giao diện 10/12/2026
+
+Minh cải tiến theo yêu cầu người dùng trên nhánh `minh`, PR giao diện riêng vào `product` sau PR #18: header responsive, bộ lọc có nhãn, typography/spacing/card thống nhất, focus bàn phím và modal ảnh Enter/Space/Tab/Escape. `css/workspace.css` chỉ được index.html tải; không sửa trang chủ, trang đăng nhập hoặc auth/review/export backend. Dashboard T21 của Vũ tiếp tục dùng API thật; phần so sánh pilot cuộn trong bảng khi màn hình hẹp.
+
+Hướng dẫn thiết kế và bằng chứng kiểm cục bộ ở [UI_POLISH_REVIEW.md](../../docs/UI_POLISH_REVIEW.md). Bằng chứng preview trong tài liệu này thuộc bản trước khi Hòa nối API. PR #19 đã ghép với commit Hòa `d0ecf61`: các màn nghiệp vụ dùng API thật và auth cookie/CSRF chung; chưa thay nghiệm thu UI trên máy thành viên khác.
+
 ## Cấu trúc thư mục
 
 ```text
@@ -10,7 +16,7 @@ src/frontend/
 ├── css/
 │   └── styles.css      # Giao diện responsive, in PDF, trạng thái loading/empty/error
 └── js/
-    ├── api.js          # Lớp gọi API + Mock API & Data (localStorage + snapshot + history)
+    ├── api.js          # Lớp gọi API thật qua M14Auth, multipart và cookie/CSRF
     ├── search.js       # Bộ lọc kết hợp (q, project, tag, status, version) & Xóa lọc (T14)
     ├── cases.js        # Màn hình Danh sách, Tạo case, Chi tiết case (T08 + T14)
     ├── guidelines.js   # Xem snapshot từng phiên bản guideline & Xuất Markdown/PDF (T19)
@@ -21,12 +27,18 @@ src/frontend/
 ## Cách chạy cục bộ
 
 ```bash
-python -m http.server 5500 --directory "D:\VinUni\M14_Project_Management\src\frontend"
+# Từ thư mục gốc repo, sau khi cấu hình DB/UPLOAD_DIR/APP_ORIGIN và migration:
+.venv/bin/python -m uvicorn backend.app:app --app-dir src --host 127.0.0.1 --port 8000
 ```
 
-Sau đó mở trình duyệt tại: `http://localhost:5500`
+Sau đó mở `http://127.0.0.1:8000/index.html#/cases` và đăng nhập bằng tài khoản đã tạo theo [AUTH_HANDOFF.md](../../docs/AUTH_HANDOFF.md). Xem [backend README](../backend/README.md) để cấu hình database, ảnh, migration và tài khoản. Static server chỉ phục vụ HTML/CSS/JS, không có API để dùng các màn nghiệp vụ.
 
-## Chế độ Mock vs API thật
+## API thật sau ghép PR #19
 
-- Hiện tại `js/api.js` đang bật `USE_MOCK: true`, mock đầy đủ cả API và dữ liệu mẫu (6 case ADAS gồm cả bản `superseded`, 2 release snapshot `v1.0` & `v1.1`, lịch sử revision và xuất file `.md`).
-- Khi Backend (Minh — **T09/T17**) và Export (Tùng — **T18**) hoàn thành, đổi `USE_MOCK: false` và cập nhật `API_BASE_URL` trong `src/frontend/js/api.js`.
+- `js/api.js` giữ `USE_MOCK: false`; case/ảnh/review/guideline/history/export gọi cùng backend và auth cookie/CSRF.
+- Bộ lọc dùng status `open/needs_info/resolved/rejected` và release ID; giữ label, responsive layout và hỗ trợ bàn phím của Minh.
+- Lịch sử đọc `review`/`decision_revision`; guideline đọc `snapshot.case`/`snapshot.decision`, giữ đúng bản cũ khi có bản mới.
+- Link CVAT chỉ mở khi helper T07 xác nhận URL hợp lệ; thiếu helper không tạo hyperlink.
+- Dashboard dùng API metrics thật. Hành động ghi reuse trên UI chưa thuộc đợt sửa này.
+
+Test hồi quy ghép UI và DTO thật: `tests/test_pr19_ui_integration.py`; CVAT: `tests/test_cvat_frontend_integration.py`; modal/route: `tests/test_pr19_review_regressions.py`. Kết quả tự kiểm không thay approval của Hòa/Minh/Tùng hoặc nghiệm thu nhóm.

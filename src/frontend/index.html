@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>M14 · Guideline Decision Log App</title>
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/workspace.css" />
 </head>
-<body>
+<body class="workspace">
+  <button type="button" id="skip-to-content" class="skip-link">Đến nội dung chính</button>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="home.html" class="brand" aria-label="M14 — về trang chủ">
         <span class="brand-badge">M14</span>
+        <span class="brand-copy">Guideline Hub<small>Không gian quyết định gán nhãn</small></span>
       </a>
       <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="#/cases" class="nav-link" data-route="list">Kho Case</a>
-        <a href="#/cases/new" class="nav-link" data-route="create">+ Tạo case mới</a>
+        <a href="#/cases/new" class="nav-link" data-route="create">Tạo case</a>
         <a href="#/guidelines" class="nav-link" data-route="guidelines">Guideline</a>
         <a href="#/history" class="nav-link" data-route="history">Lịch sử</a>
         <a href="#/dashboard" class="nav-link" data-route="dashboard">Dashboard</a>
@@ -25,17 +28,7 @@
     </div>
   </header>
 
-  <div class="mock-banner" id="mock-banner">
-    <div class="container mock-banner-inner">
-      <span>
-        <strong>Lưu ý (T08):</strong> Giao diện đang chạy với <strong>Mock JSON (localStorage)</strong>.
-        Dữ liệu tạo mới vẫn được giữ khi tải lại trang; sẽ chuyển sang API thật khi Backend T09 hoàn tất.
-      </span>
-      <button type="button" id="btn-reset-mock" class="btn btn-ghost btn-sm">Khôi phục dữ liệu mẫu</button>
-    </div>
-  </div>
-
-  <main class="container main-content" id="app" aria-live="polite">
+  <main class="container main-content" id="app" tabindex="-1" aria-live="polite">
     <div class="loading-box">Đang khởi tạo ứng dụng...</div>
   </main>
 

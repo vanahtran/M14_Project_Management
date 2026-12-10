@@ -8,6 +8,7 @@
       ? global.M14Search.createDefaultFilters()
       : { q: "", project_id: "all", tag: "all", status: "all", scope: "all", release_id: "all" },
   };
+  let imageReturnFocus = null;
 
   function escapeHtml(str) {
     return String(str || "")
@@ -60,24 +61,32 @@
 
   function updateActiveNav(routeKey) {
     document.querySelectorAll(".nav-link").forEach((link) => {
-      link.classList.toggle("active", link.dataset.route === routeKey);
+      const active = link.dataset.route === routeKey;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
   }
 
   function openImageModal(src, caption) {
+    imageReturnFocus = document.activeElement;
     const { modal, modalImg, modalCaption } = getElements();
     modalImg.src = src;
     modalCaption.textContent = caption || "";
     modal.classList.remove("hidden");
+    getElements().modalClose.focus();
   }
 
   function closeImageModal() {
     const { modal, modalImg } = getElements();
+    if (modal.classList.contains("hidden")) return;
     modal.classList.add("hidden");
     modalImg.src = "";
+    imageReturnFocus?.focus();
   }
 
   async function renderRoute() {
+    closeImageModal();
     const { app } = getElements();
     const hash = global.location.hash || "#/cases";
 
@@ -90,6 +99,12 @@
     if (hash === "#/guidelines") {
       updateActiveNav("guidelines");
       await global.M14Guidelines.renderGuidelines(app);
+      return;
+    }
+
+    if (hash === "#/dashboard") {
+      updateActiveNav("dashboard");
+      await global.M14Dashboard.renderDashboard(app);
       return;
     }
 
@@ -130,8 +145,16 @@
 
     modalClose?.addEventListener("click", closeImageModal);
     modalBackdrop?.addEventListener("click", closeImageModal);
+    document.getElementById("skip-to-content")?.addEventListener("click", () => {
+      getElements().app.focus();
+    });
     document.addEventListener("keydown", (e) => {
+      if (getElements().modal.classList.contains("hidden")) return;
       if (e.key === "Escape") closeImageModal();
+      if (e.key === "Tab") {
+        e.preventDefault();
+        getElements().modalClose.focus();
+      }
     });
 
     try {

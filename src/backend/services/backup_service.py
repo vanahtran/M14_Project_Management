@@ -27,7 +27,7 @@ import tempfile
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Iterable, Mapping
 
 MANIFEST_NAME = "manifest.json"
@@ -92,7 +92,13 @@ def _safe_relative_posix(value: str) -> str:
 
     normalized = value.replace("\\", "/")
     pure = PurePosixPath(normalized)
-    if pure.is_absolute() or any(part == ".." for part in pure.parts):
+    windows = PureWindowsPath(normalized)
+    if (
+        pure.is_absolute()
+        or windows.drive
+        or windows.root
+        or any(part == ".." or ":" in part for part in pure.parts)
+    ):
         raise BackupError(
             ERR_MANIFEST_INVALID,
             f"Manifest chứa path không an toàn: {value!r}",
@@ -100,6 +106,16 @@ def _safe_relative_posix(value: str) -> str:
     if not pure.parts:
         raise BackupError(ERR_MANIFEST_INVALID, f"Manifest path rỗng: {value!r}")
     return str(pure)
+
+
+def _contained_path(root: Path, relative: str) -> Path:
+    """Validate both path syntaxes and prevent symlinks escaping the root."""
+    relative = _safe_relative_posix(relative)
+    resolved_root = root.resolve()
+    candidate = (resolved_root / Path(*PurePosixPath(relative).parts)).resolve()
+    if not candidate.is_relative_to(resolved_root):
+        raise BackupError(ERR_MANIFEST_INVALID, "Đường dẫn vượt khỏi thư mục dữ liệu.")
+    return candidate
 
 
 def _migration_version(connection: sqlite3.Connection) -> dict:
@@ -352,7 +368,7 @@ def _check_entry(
             ERR_MANIFEST_INVALID, f"{label}: size_bytes không hợp lệ."
         )
 
-    path = root / Path(*PurePosixPath(relative).parts)
+    path = _contained_path(root, relative)
     if not path.exists() or not path.is_file():
         raise BackupError(ERR_BACKUP_INVALID, f"{label}: thiếu file {relative}.")
     if path.stat().st_size != size_value:
@@ -489,6 +505,11 @@ def restore_backup(
 
     backup_dir = Path(backup_dir).resolve()
     target_dir = Path(target_dir).resolve()
+    if target_dir.is_relative_to(backup_dir) or backup_dir.is_relative_to(target_dir):
+        raise BackupError(
+            ERR_MANIFEST_INVALID,
+            "Đích restore phải nằm ngoài backup và không được chứa thư mục backup.",
+        )
     report = verify_backup(backup_dir)
 
     db_name = _safe_relative_posix(db_name)
@@ -507,17 +528,22 @@ def restore_backup(
     old_dir = target_dir.parent / f".{target_dir.name}.old-{uuid.uuid4().hex}"
 
     try:
-        shutil.copy2(backup_dir / report["database"].path, temp_dir / db_name)
+        shutil.copy2(
+            _contained_path(backup_dir, report["database"].path),
+            _contained_path(temp_dir, db_name),
+        )
 
         restored_images = 0
         for entry in report["images"]:
             relative = PurePosixPath(entry.path)
             if relative.parts and relative.parts[0] == IMAGES_DIR_NAME:
                 relative = PurePosixPath(*relative.parts[1:])
-            destination = temp_dir / images_name / Path(*relative.parts)
+            destination = _contained_path(
+                temp_dir, f"{images_name}/{relative.as_posix()}"
+            )
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(
-                backup_dir / Path(*PurePosixPath(entry.path).parts), destination
+                _contained_path(backup_dir, entry.path), destination
             )
             if _sha256_file(destination) != entry.sha256:
                 raise BackupError(

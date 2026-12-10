@@ -38,7 +38,10 @@
 
       const targetId = caseId || String(cases[0].id);
       const historyRes = await global.M14Api.getCaseHistory(targetId);
-      const items = historyRes.items || [];
+      const items = (historyRes.items || []).map(({ review, decision_revision }) => ({
+        ...review,
+        decision: decision_revision,
+      }));
 
       container.innerHTML = `
         <div class="page-header">
@@ -72,13 +75,14 @@
                     (h) => `
                   <div class="card history-item">
                     <div class="case-card-top">
-                      <strong>${escapeHtml(h.event_type || h.action || "Revision")}</strong>
-                      <span class="tag-chip">${formatDate(h.created_at || h.reviewed_at || h.approved_at)}</span>
+                      <strong>${escapeHtml(h.action || "Revision")}</strong>
+                      <span class="tag-chip">${formatDate(h.created_at)}</span>
                     </div>
-                    ${h.decision_text ? `<p style="margin:8px 0;"><strong>Quyết định:</strong> ${escapeHtml(h.decision_text)}</p>` : ""}
-                    ${h.reason || h.rationale ? `<p style="margin:6px 0; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(h.reason || h.rationale)}</p>` : ""}
+                    ${h.decision?.decision_text ? `<p style="margin:8px 0;"><strong>Quyết định:</strong> ${escapeHtml(h.decision?.decision_text)}</p>` : ""}
+                    ${h.reason || h.decision?.rationale ? `<p style="margin:6px 0; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(h.reason || h.decision?.rationale)}</p>` : ""}
+                    ${h.decision ? `<p class="helper-text">Revision #${escapeHtml(h.decision.revision_no)} · ${escapeHtml(h.decision.publication_status)}${h.decision.supersedes_revision_id ? ` · Thay thế revision ID ${escapeHtml(h.decision.supersedes_revision_id)}` : ""}</p>` : ""}
                     <div class="case-meta">
-                      <span>Người thực hiện: <strong>${escapeHtml(h.actor_name || h.reviewer_name || h.approved_by?.display_name || "—")}</strong></span>
+                      <span>Người thực hiện: <strong>${escapeHtml(h.actor?.display_name || "—")}</strong></span>
                     </div>
                   </div>
                 `
