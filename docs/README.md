@@ -1,5 +1,7 @@
 # Tài liệu kỹ thuật M14
 
+- [Minh — bàn giao phần hiện hành và demo 30 case](MINH_FINAL_HANDOFF.md).
+
 Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách kết nối CVAT tại đây khi triển khai.
 
 - [Bàn giao nhanh T05 cho Hòa và Tùng](T05_HANDOFF.md): đọc trước khi review công nghệ, schema và API.
