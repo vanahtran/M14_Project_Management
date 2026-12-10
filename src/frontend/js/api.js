@@ -131,6 +131,14 @@
       return requestRealApi(`/cases/${encodeURIComponent(caseId)}/history?page=1&page_size=50`);
     },
 
+    async recordReuseEvent(payload) {
+      return requestRealApi("/reuse-events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    },
+
     getExportUrl(releaseId, format = "markdown") {
       return `${CONFIG.API_BASE_URL}/guideline-releases/${encodeURIComponent(
         releaseId
