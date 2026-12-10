@@ -1,5 +1,11 @@
 # Kiểm thử
 
+## Hồi quy reuse/metrics từ PR #15
+
+`tests/test_reuse_regressions.py` có 19 ca chạy bằng SQLite/ảnh tạm, login cookie/CSRF/Origin thật, approve và publish qua API. Kiểm participant mapping (kể cả reviewer ghi hộ), demo/pilot, CVAT allowlist rỗng/custom, hai request đồng thời cùng payload hoặc khác metadata, release đổi giữa validation/insert, retry sau publish, audit lỗi rollback và upgrade DB T17 có dữ liệu. Hai ca bổ sung từ review PR #18 buộc request khác ghi event rồi publish giữa lần đọc duplicate đầu và lần kiểm current release: payload giống trả 200, metadata khác trả đúng 409 DUPLICATE_CONFLICT, chỉ một event/audit.
+
+`tests/test_dashboard_regressions.py` chạy JS dashboard thật bằng Node với phản hồi đảo thứ tự; bốn tổ hợp thành công/lỗi kiểm request cũ không ghi đè kết quả hoặc lỗi của bộ lọc mới. Nếu thiếu Node thì các ca JS được skip. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_reuse_regressions.py tests/test_reuse_metrics.py tests/test_dashboard_regressions.py`; toàn suite cần `$env:PYTHONUTF8 = '1'` trên Windows. Xem [bàn giao tích hợp](../docs/T20_INTEGRATION_HANDOFF.md).
+
 ## Import seed vào SQLite
 
 `tests/test_seed_import.py` kiểm importer với bộ 30 case thật và DB/ảnh tạm: chống trùng, preview không ghi, conflict không overwrite, bảo toàn case đã sửa/duyệt, hai importer đồng thời, rollback khi copy/commit lỗi, CVAT pending, reference_notes theo quyền, CLI JSON/exit code và lỗi source/user/schema/project. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_seed_import.py tests/test_seed_data.py`; hướng dẫn ở [SEED_IMPORT.md](../docs/SEED_IMPORT.md).
