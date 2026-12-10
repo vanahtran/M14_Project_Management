@@ -17,13 +17,29 @@
 
   global.M14HomeLink = Object.freeze({ update });
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    if (!document.body.hasAttribute("data-m14-home-session")) return;
+  async function currentUser() {
     try {
       const session = await global.M14Auth.me();
-      update(session?.user || null);
+      return session?.user || null;
     } catch {
-      update(null);
+      return null;
     }
+  }
+
+  document.addEventListener("click", async (event) => {
+    const link = event.target?.closest?.("a[data-m14-home]");
+    if (!link || event.defaultPrevented || event.button !== 0
+        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        || link.hasAttribute("download")
+        || (link.target && link.target !== "_self")) return;
+    event.preventDefault();
+    const user = await currentUser();
+    update(user);
+    global.location.assign(user ? "/index.html#/cases" : "/home.html");
+  });
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (!document.body.hasAttribute("data-m14-home-session")) return;
+    update(await currentUser());
   });
 })(window);
