@@ -61,7 +61,7 @@ function input(value='all',options=[]) {
  addEventListener(type,fn){this.handlers[type]=fn;}};
 }
 const nodes={
- '#filter-q':input(''), '#filter-project':input(), '#filter-tag':input(),
+ '#filter-q':input(''), '#filter-project':input('all',p.projects.map(x=>({value:String(x.id)}))), '#filter-tag':input(),
  '#filter-status':input(), '#btn-clear-filters':input(),
  '#filter-release':input('all', [{value:'all',dataset:{}},...p.options.map(o=>({
    value:o.value,dataset:{projectId:o['data-project-id']}}))]),
@@ -83,7 +83,7 @@ release.value='all';release.handlers.change();
 nodes['#btn-clear-filters'].handlers.click();
 Promise.all(pending).then(()=>process.stdout.write(JSON.stringify({requests,transitions})));
 """,
-            {"options": parser.options},
+            {"options": parser.options, "projects": projects},
         )
         transitions = observed["transitions"]
         assert transitions[0]["project_id"] == transitions[0]["visibleProject"] == "1"
@@ -128,3 +128,100 @@ vm.runInNewContext(fs.readFileSync('src/frontend/js/cases.js','utf8'),{window});
     assert observed["before"] == "Tìm thấy 1 case."
     assert observed["after"] == ""
     assert "Máy chủ không trả được danh sách" in observed["error"]
+
+
+def test_case_filters_exclude_drafts_without_removing_guideline_drafts(settings):
+    with authenticated_clients(settings) as (_, _, author, reviewer):
+        case_id = create(author).json()["id"]
+        approved = reviewer.post(f"/api/cases/{case_id}/reviews", json=REVIEW_BODY)
+        assert approved.status_code == 201
+        revision_id = approved.json()["decision_revision"]["id"]
+        published = publish(reviewer, new_draft(reviewer, revision_id)).json()
+        draft = new_draft(
+            reviewer, revision_id, version="next-draft", previous=published["id"]
+        )
+        response = reviewer.get("/api/guideline-releases").json()
+        projects = reviewer.get("/api/projects").json()["items"]
+        observed = run_node(
+            r"""
+const fs=require('fs'),vm=require('vm');
+const p=JSON.parse(fs.readFileSync(0,'utf8'));
+const window={M14Auth:{request:async()=>p.response}};
+for(const name of ['api','search'])vm.runInNewContext(
+ fs.readFileSync(`src/frontend/js/${name}.js`,'utf8'),{window});
+(async()=>{
+ const releases=await window.M14Api.listReleases();
+ const html=window.M14Search.renderFilterBar(window.M14Search.createDefaultFilters(),{
+   projects:p.projects,releases:releases.items});
+ process.stdout.write(JSON.stringify({html,releaseIds:releases.items.map(r=>r.id)}));
+})();
+""",
+            {"response": response, "projects": projects},
+        )
+        options = ReleaseOptions()
+        options.feed(observed["html"])
+        assert [o["value"] for o in options.options] == [str(published["id"])]
+        assert draft["id"] in observed["releaseIds"]
+        assert "next-draft" not in observed["html"]
+        assert reviewer.get(f"/api/guideline-releases/{draft['id']}").status_code == 200
+
+
+def test_missing_project_disables_release_and_does_not_hide_active_project():
+    observed = run_node(
+        r"""
+const fs=require('fs'),vm=require('vm');
+const window={};
+vm.runInNewContext(fs.readFileSync('src/frontend/js/search.js','utf8'),{window});
+const release={id:7,project_id:99,status:'published',version_label:'v1'};
+const state={filters:window.M14Search.createDefaultFilters()};
+const html=window.M14Search.renderFilterBar(state.filters,{projects:[],releases:[release]});
+const nodes={};
+for(const id of ['filter-q','filter-project','filter-tag','filter-status','filter-release','btn-clear-filters']){
+ nodes['#'+id]={value:'all',handlers:{},options:[{value:'all'}],
+  addEventListener(type,fn){this.handlers[type]=fn;}};
+}
+nodes['#filter-release'].value='7';
+nodes['#filter-release'].selectedOptions=[{value:'7',dataset:{projectId:'99'},disabled:true}];
+let sent;
+window.M14Search.bindFilterEvents({querySelector:s=>nodes[s]},state,()=>{sent={...state.filters};});
+nodes['#filter-release'].handlers.change();
+process.stdout.write(JSON.stringify({html,sent,visibleProject:nodes['#filter-project'].value,
+ visibleRelease:nodes['#filter-release'].value}));
+""",
+        {},
+    )
+    options = ReleaseOptions()
+    options.feed(observed["html"])
+    assert "disabled" in options.options[0]
+    assert "chưa tải được dự án" in observed["html"]
+    assert observed["sent"]["project_id"] == observed["visibleProject"] == "all"
+    assert observed["sent"]["release_id"] == observed["visibleRelease"] == "all"
+
+
+def test_returning_to_list_with_missing_project_clears_invisible_filters():
+    observed = run_node(
+        r"""
+const fs=require('fs'),vm=require('vm');
+let sent;
+const window={M14Api:{
+ getFilterOptions:async()=>({projects:[],releases:[{id:7,project_id:99,status:'published',version_label:'v1'}]}),
+ listCases:async filters=>{sent={...filters};return {items:[],total:0};}}};
+for(const name of ['search','cases'])vm.runInNewContext(
+ fs.readFileSync(`src/frontend/js/${name}.js`,'utf8'),{window});
+const summary={textContent:''},body={innerHTML:'',querySelector:()=>null};
+const controls={};
+for(const id of ['filter-q','filter-project','filter-tag','filter-status','filter-release','btn-clear-filters']){
+ controls['#'+id]={value:'all',options:[],addEventListener(){}};
+}
+const container={innerHTML:'',querySelector:s=>s==='#search-summary'?summary:s==='#case-list-body'?body:controls[s]};
+const state={filters:{...window.M14Search.createDefaultFilters(),project_id:'99',release_id:'7',q:'người'}};
+window.M14Cases.renderCaseList(container,state).then(()=>{
+ process.stdout.write(JSON.stringify({sent,html:container.innerHTML}));
+}).catch(e=>{console.error(e);process.exit(1);});
+""",
+        {},
+    )
+    assert observed["sent"]["project_id"] == "all"
+    assert observed["sent"]["release_id"] == "all"
+    assert observed["sent"]["q"] == "người"
+    assert 'value="7" selected' not in observed["html"]

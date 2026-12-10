@@ -94,3 +94,7 @@ Còn lỗi T22-B01 ở T14/TC02: chọn release khi chưa chọn project trả 4
 ### Retest T22-B01/T22-N01 — 10/12/2026
 
 Văn/Codex sửa đồng bộ project/release ở UI, xóa số đếm cũ khi tải lỗi và thêm favicon chung. Hai hồi quy mới FAIL trước sửa/PASS sau sửa; toàn suite 332 passed, 71 subtests passed. Browser desktop/mobile: 8 bước filter đều HTTP 200, favicon 200, không lỗi console/tràn ngang. Hai lỗi đã qua retest cục bộ; không thay approval hoặc đóng T22 thay Minh. Evidence trước/sau ở [T22_BROWSER_QA.md](docs/T22_BROWSER_QA.md).
+
+### Review PR #20 trước merge — 10/12/2026
+
+Văn yêu cầu Codex review kỹ và merge nếu đạt. Đã sửa thêm lọc draft và state/dropdown lệch khi projects tải thiếu; giữ nguyên màn Guideline/draft và backend nhóm. Ba hồi quy mới FAIL trước sửa/PASS sau sửa, toàn suite 335 passed, 71 subtests passed; browser kiểm lại published filter/draft view/export/favicon qua. Kết quả tự review không phải approval của Minh/Tùng/Hòa và không tự đóng T22.

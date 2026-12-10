@@ -145,7 +145,7 @@ const window = {};
 vm.runInNewContext(fs.readFileSync('src/frontend/js/search.js', 'utf8'), {window});
 const html = window.M14Search.renderFilterBar(
   {...window.M14Search.createDefaultFilters(), status: 'needs_info', release_id: 7},
-  {projects: [{id: 1, name: 'ADAS'}], tags: ['person'], releases: [{id: 7, version_label: 'v1'}]}
+  {projects: [{id: 1, name: 'ADAS'}], tags: ['person'], releases: [{id: 7, project_id: 1, status: 'published', version_label: 'v1'}]}
 );
 process.stdout.write(JSON.stringify(html));
 """,

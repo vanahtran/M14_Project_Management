@@ -1,5 +1,18 @@
 # T22 — Kiểm trình duyệt, quyền, version, export và restore
 
+## Review PR #20 trước khi merge — 10/12/2026
+
+Codex tự review theo yêu cầu Văn được merge nếu đạt; không ghi approval của Minh/Tùng/Hòa. Đầu PR kiểm ban đầu: `4fda014`, base product `792be3b`.
+
+Phát hiện và sửa thêm hai nhánh lỗi trong bộ lọc: (1) reviewer có thể chọn draft trong Kho Case, API trả 409 RELEASE_NOT_PUBLISHED; (2) khi projects tải thiếu, chọn release hoặc quay lại màn danh sách có thể giữ project ID đang lọc nhưng dropdown hiện trống/Tất cả. Bộ lọc nay chỉ nhận published; release có project chưa tải được bị disabled với thông báo rõ. State cũ được chuẩn hóa trước khi query để tránh bộ lọc ẩn. Màn Guideline vẫn đọc được draft, API draft/publish không đổi.
+
+Ba ca hồi quy mới FAIL trên `4fda014`, PASS sau sửa: draft trong case filter, chọn release thiếu project và quay lại list khi options dự án thiếu. Fixture test UI cũ được bổ sung project_id/status đúng DTO backend, giữ nguyên các assert. Browser với session reviewer thật xác nhận published filter 200, case filter không chứa draft, guideline vẫn có draft và export MD/PDF/favicon đều 200. Kiểm DOM native có mô phỏng projects tải thiếu: project/release nhìn thấy và state gửi đi đều về Tất cả, giữ nguyên từ khóa.
+
+Toàn suite bản cuối: **335 passed, 71 subtests passed**, một cảnh báo dependency TestClient/httpx. Ruff hai file test sửa, Node syntax search/cases và diff check đạt. Đối chiếu Git xác nhận backend/schema/auth/review/export/reuse/metrics, adapter API và các module guideline/history/dashboard/app của nhóm không đổi. Chưa phát hiện lỗi chặn còn lại trong phạm vi PR sau sửa; giữ giới hạn T22/pilot/máy khác đã ghi bên dưới.
+
+Evidence review: `M14_Project_Reports/evidence/2026-12-10/van-pr20-review/`, gồm ảnh/JSON trước-sau và log 3 test FAIL trước sửa/toàn suite sau sửa. Đây là kết quả tự rà kỹ thuật, không tự đổi trạng thái task hay tab nghiệm thu.
+
+
 ## Cập nhật sửa T22-B01/T22-N01 — 10/12/2026
 
 Theo yêu cầu Văn, sửa trên `van`: chọn release tự đồng bộ project của release và scope=all; đổi project hoặc chọn Tất cả sẽ xóa release không tương thích. Xóa số lượng kết quả cũ khi bắt đầu tải để không giữ số cũ lúc lỗi. Thêm favicon.ico M14 và link icon cho home/index/login; giữ nguyên giao diện và backend của nhóm.

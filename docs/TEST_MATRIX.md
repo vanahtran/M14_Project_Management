@@ -6,6 +6,8 @@
 
 Toàn suite đợt QA ban đầu: **330 passed, 71 subtests passed**. Sau sửa T22-B01 (lọc release/project) và T22-N01 (favicon): **332 passed, 71 subtests passed**, một cảnh báo dependency. Browser retest desktop/mobile xác nhận các query lọc 200, favicon 200, không tràn ngang hoặc lỗi console. Chi tiết và bằng chứng trước/sau ở T22_BROWSER_QA.md. Chưa ghi T22 Done hoặc approval của Minh/Hòa/Tùng, chưa cập nhật tab nghiệm thu.
 
+Review PR #20 bổ sung chặn draft trong case filter và chuẩn hóa state khi projects tải thiếu: **335 passed, 71 subtests passed** trên bản cuối; ba ca mới FAIL trước sửa/PASS sau sửa, browser xác nhận draft vẫn xem được ở Guideline và export published hoạt động. Kết quả không thay approval độc lập.
+
 Chi tiết kết quả, lỗi, giới hạn và danh mục evidence ở [T22_BROWSER_QA.md](T22_BROWSER_QA.md). Evidence bàn giao: `M14_Project_Reports/evidence/2026-12-10/van-t22-browser-792be3b/` ngoài repo. Các ghi nhận ngày 08/12 dưới đây là lịch sử, không thay trạng thái hiện tại.
 
 ## Bản chuẩn bị 08/12/2026 (lịch sử)
