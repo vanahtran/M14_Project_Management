@@ -532,3 +532,64 @@ textarea:focus {
     height: 160px;
   }
 }
+
+
+/* T14 & T19 extensions */
+.filter-bar-t14 {
+  grid-template-columns: 2fr 1fr 1fr 1.2fr 1fr auto;
+}
+
+.badge-superseded {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.version-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.version-bar > div:first-child {
+  flex: 1;
+  min-width: 260px;
+}
+
+.release-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.history-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  border-left: 4px solid var(--primary);
+}
+
+.history-superseded {
+  border-left-color: #94a3b8;
+  opacity: 0.9;
+}
+
+@media (max-width: 960px) {
+  .filter-bar-t14 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media print {
+  .topbar,
+  .mock-banner,
+  .btn,
+  .version-bar select {
+    display: none !important;
+  }
+}

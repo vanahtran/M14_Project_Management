@@ -3,11 +3,9 @@
  */
 (function (global) {
   const state = {
-    filters: {
-      q: "",
-      project: "all",
-      status: "all",
-    },
+    filters: global.M14Search
+      ? global.M14Search.createDefaultFilters()
+      : { q: "", project: "all", tag: "all", status: "all", version: "all" },
   };
 
   function getElements() {
@@ -51,6 +49,18 @@
     if (hash === "#/cases/new") {
       updateActiveNav("create");
       global.M14Cases.renderCreateCase(app);
+      return;
+    }
+
+    if (hash === "#/guidelines") {
+      updateActiveNav("guidelines");
+      await global.M14Guidelines.renderGuidelines(app);
+      return;
+    }
+
+    if (hash === "#/history") {
+      updateActiveNav("history");
+      await global.M14History.renderHistory(app);
       return;
     }
 
