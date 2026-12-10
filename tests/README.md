@@ -1,5 +1,9 @@
 # Kiểm thử
 
+## T22 — đường dẫn Windows và restore đủ snapshot
+
+Chạy `python -m pytest -q tests/test_t22_path_regressions.py tests/test_t22_restore_integration.py tests/test_backup_restore.py`. Manifest database/image và tên đích restore có drive/UNC/traversal/NTFS stream bị chặn; tên tương đối lồng hợp lệ vẫn restore được. Một ca symlink có thể skip trên Windows thiếu quyền tạo link. Test tích hợp tạo r1/r2, publish v1/v1.1 qua auth thật rồi backup/restore, so toàn bộ bảng và snapshot/Markdown/ảnh, kiểm PDF và quyền/CSRF/logout. Mặc định evidence JSON nằm trong tmp_path; có thể đặt `M14_T22_EVIDENCE_DIR` tới thư mục evidence đã tạo để giữ kết quả. Không trỏ biến này hoặc DATABASE_URL tới DB đang dùng.
+
 ## Hồi quy reuse/metrics từ PR #15
 
 `tests/test_reuse_regressions.py` có 19 ca chạy bằng SQLite/ảnh tạm, login cookie/CSRF/Origin thật, approve và publish qua API. Kiểm participant mapping (kể cả reviewer ghi hộ), demo/pilot, CVAT allowlist rỗng/custom, hai request đồng thời cùng payload hoặc khác metadata, release đổi giữa validation/insert, retry sau publish, audit lỗi rollback và upgrade DB T17 có dữ liệu. Hai ca bổ sung từ review PR #18 buộc request khác ghi event rồi publish giữa lần đọc duplicate đầu và lần kiểm current release: payload giống trả 200, metadata khác trả đúng 409 DUPLICATE_CONFLICT, chỉ một event/audit.
