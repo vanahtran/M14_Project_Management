@@ -6,6 +6,8 @@
 - **Chưa làm:** evidence TC04/TC05 trên máy nhóm/UI thật và xác nhận của reviewer Minh; không tự chuyển task sang Done.
 - **Ranh giới:** không sửa `models.py`, `db.py`, `auth.py` của Minh. Không thay hợp đồng trong [API.md](API.md) mục 5; tài liệu này chỉ mô tả cách triển khai hợp đồng đó.
 
+**Bản sửa sau review PR #14 — Minh:** trước khi chốt approve (r1 hoặc revision mới) và resubmit, repository kiểm mọi file ảnh bằng size/SHA-256 sau CAS trong cùng transaction. Ảnh thiếu/sai hash trả `422 NOT_READY`; case status/version/first_decided_at và event/revision/audit đều rollback. Request_info/reject không bị chặn chỉ vì nguồn ảnh hỏng. Test hồi quy ở `tests/test_review_export_regressions.py`; chưa thay evidence nghiệm thu UI/máy nhóm.
+
 ## 1. Vì sao làm trước được
 
 T05 đã chốt ba action, trạng thái và điều kiện approve. Phần dễ sai nhất là thứ tự kiểm tra, chuyển trạng thái, revision và mã lỗi — có thể test độc lập với database. Làm trước phần này giúp:

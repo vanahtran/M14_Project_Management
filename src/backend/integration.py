@@ -43,12 +43,14 @@ def install_review_export(app) -> None:
 
     router = APIRouter(prefix="/api")
     router.include_router(
-        create_review_router(
-            review_repository, mutation_actor, get_current_user
-        )
+        create_review_router(review_repository, mutation_actor, get_current_user)
     )
     router.include_router(
-        create_export_router(export_repository, get_current_user)
+        create_export_router(
+            export_repository,
+            get_current_user,
+            allowed_cvat_hosts=settings.cvat_allowed_hosts,
+        )
     )
     app.include_router(router)
     app.state.capabilities["reviews"] = True

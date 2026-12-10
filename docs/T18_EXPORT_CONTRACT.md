@@ -6,6 +6,8 @@
 - **Chưa làm:** mẫu export v1/v1.1 lưu ngoài repo, evidence TC07 trên máy nhóm/UI và Hòa review.
 - **Phụ thuộc:** T17 (ReleaseDetail + snapshot) và API.md mục 6.
 
+**Bản sửa sau review PR #14 — Minh:** `integration.py` truyền `settings.cvat_allowed_hosts` vào `create_export_router(..., allowed_cvat_hosts=...)`, dùng cùng allowlist với tạo case/review. Markdown và PDF không đọc lại cấu hình env khác với Settings của app. Caller dùng factory độc lập và không truyền keyword mới vẫn dùng env như trước. Test hồi quy kiểm custom host trong Settings khi `CVAT_ALLOWED_HOSTS` cố ý khác.
+
 **Trạng thái tích hợp:** `install_review_export(app)` đăng ký
 `GET /api/guideline-releases/{id}/export` dưới auth/cookie chung; app bật
 capability `exports`. `SQLiteExportRepository.get_release` chỉ trả snapshot
