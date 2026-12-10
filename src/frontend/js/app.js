@@ -7,6 +7,7 @@
       ? global.M14Search.createDefaultFilters()
       : { q: "", project: "all", tag: "all", status: "all", version: "all" },
   };
+  let imageReturnFocus = null;
 
   function getElements() {
     return {
@@ -25,21 +26,28 @@
 
   function updateActiveNav(routeKey) {
     document.querySelectorAll(".nav-link").forEach((link) => {
-      link.classList.toggle("active", link.dataset.route === routeKey);
+      const active = link.dataset.route === routeKey;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
   }
 
   function openImageModal(src, caption) {
+    imageReturnFocus = document.activeElement;
     const { modal, modalImg, modalCaption } = getElements();
     modalImg.src = src;
     modalCaption.textContent = caption || "";
     modal.classList.remove("hidden");
+    getElements().modalClose.focus();
   }
 
   function closeImageModal() {
     const { modal, modalImg } = getElements();
+    if (modal.classList.contains("hidden")) return;
     modal.classList.add("hidden");
     modalImg.src = "";
+    imageReturnFocus?.focus();
   }
 
   async function renderRoute() {
@@ -86,7 +94,7 @@
     const { modalClose, modalBackdrop, modeBadge, mockBanner, resetMockBtn } = getElements();
 
     if (!global.M14Api.isMockMode()) {
-      modeBadge.textContent = "API Live";
+      modeBadge.textContent = "API trực tiếp";
       mockBanner.style.display = "none";
     }
 
@@ -97,8 +105,16 @@
 
     modalClose?.addEventListener("click", closeImageModal);
     modalBackdrop?.addEventListener("click", closeImageModal);
+    document.getElementById("skip-to-content")?.addEventListener("click", () => {
+      getElements().app.focus();
+    });
     document.addEventListener("keydown", (e) => {
+      if (getElements().modal.classList.contains("hidden")) return;
       if (e.key === "Escape") closeImageModal();
+      if (e.key === "Tab") {
+        e.preventDefault();
+        getElements().modalClose.focus();
+      }
     });
 
     global.addEventListener("hashchange", renderRoute);

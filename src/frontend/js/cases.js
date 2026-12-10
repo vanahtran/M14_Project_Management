@@ -94,7 +94,7 @@
             .map(
               (c) => `
             <a class="case-card" href="#/cases/${encodeURIComponent(c.id)}">
-              <img class="case-thumb" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" />
+              <img class="case-thumb" src="${escapeHtml(c.image_url)}" alt="${escapeHtml(c.title)}" loading="lazy" width="152" height="108" />
               <div>
                 <div class="case-card-top">
                   <h2 class="case-card-title">${escapeHtml(c.id)} · ${escapeHtml(c.title)}</h2>
@@ -435,7 +435,16 @@
       `;
 
       const imgEl = container.querySelector("#detail-case-img");
+      imgEl?.setAttribute("tabindex", "0");
+      imgEl?.setAttribute("role", "button");
+      imgEl?.setAttribute("aria-label", "Phóng to ảnh minh họa");
       imgEl?.addEventListener("click", () => openImageModal(c.image_url, `${c.id} · ${c.title}`));
+      imgEl?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openImageModal(c.image_url, `${c.id} · ${c.title}`);
+        }
+      });
       imgEl?.addEventListener("error", () => {
         imgEl.alt = "Không tải được ảnh minh họa";
       });

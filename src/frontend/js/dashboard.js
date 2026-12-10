@@ -89,6 +89,7 @@
       bodyHtml = `
         <div class="card" style="padding:16px;margin-top:16px;">
           <h3 style="margin-top:0;">So sánh Baseline vs. Pilot (${escapeHtml(data.protocol_version || "")})</h3>
+          <div class="metrics-table-scroll" tabindex="0" role="region" aria-label="Bảng so sánh baseline và pilot">
           <table style="width:100%;border-collapse:collapse;font-size:14px;">
             <thead>
               <tr style="border-bottom:1px solid #e2e8f0;text-align:left;">
@@ -119,6 +120,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
           <p style="margin-top:12px;font-size:13px;color:#475569;">
             Lượt reuse hợp lệ trong cohort pilot: <strong>${reuse.event_count}</strong>
             (${reuse.distinct_source_case_count} case nguồn · ${reuse.distinct_target_task_count} task đích).

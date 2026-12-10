@@ -42,6 +42,7 @@
 
     return `
       <form id="filter-form" class="filter-bar filter-bar-t14">
+        <label class="filter-field filter-field-query" for="filter-q"><span>Từ khóa</span>
         <input
           type="text"
           id="filter-q"
@@ -49,6 +50,8 @@
           value="${escapeHtml(filters.q)}"
           aria-label="Từ khóa tìm kiếm"
         />
+        </label>
+        <label class="filter-field" for="filter-project"><span>Dự án</span>
         <select id="filter-project" aria-label="Lọc theo dự án">
           <option value="all">Tất cả dự án</option>
           ${projects
@@ -58,6 +61,8 @@
             )
             .join("")}
         </select>
+        </label>
+        <label class="filter-field" for="filter-tag"><span>Tag</span>
         <select id="filter-tag" aria-label="Lọc theo tag">
           <option value="all">Tất cả tag</option>
           ${tags
@@ -67,13 +72,17 @@
             )
             .join("")}
         </select>
+        </label>
+        <label class="filter-field filter-field-status" for="filter-status"><span>Trạng thái</span>
         <select id="filter-status" aria-label="Lọc theo trạng thái">
-          <option value="all">Còn hiệu lực (mặc định)</option>
+          <option value="all">Còn hiệu lực</option>
           <option value="approved" ${filters.status === "approved" ? "selected" : ""}>Đã duyệt</option>
           <option value="pending" ${filters.status === "pending" ? "selected" : ""}>Chờ duyệt</option>
           <option value="rejected" ${filters.status === "rejected" ? "selected" : ""}>Từ chối / Sửa</option>
           <option value="superseded" ${filters.status === "superseded" ? "selected" : ""}>Hết hiệu lực (superseded)</option>
         </select>
+        </label>
+        <label class="filter-field" for="filter-version"><span>Phiên bản</span>
         <select id="filter-version" aria-label="Lọc theo phiên bản guideline">
           <option value="all">Tất cả version</option>
           ${versions
@@ -83,6 +92,7 @@
             )
             .join("")}
         </select>
+        </label>
         <button type="button" id="btn-clear-filters" class="btn btn-secondary">Xóa lọc</button>
       </form>
     `;
