@@ -32,15 +32,7 @@
   }
 
   function isValidCvatUrl(url) {
-    try {
-      const parsed = new URL(url);
-      if (!["http:", "https:"].includes(parsed.protocol)) return false;
-      const hasJob = /jobs?\/\d+/i.test(parsed.pathname);
-      const hasFrame = parsed.searchParams.has("frame") || /frame=\d+/i.test(parsed.hash);
-      return hasJob && hasFrame;
-    } catch {
-      return false;
-    }
+    return Boolean(global.M14CvatLink && global.M14CvatLink.isValidCvatUrl(url));
   }
 
   function renderStatusBadge(item) {

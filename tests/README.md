@@ -1,5 +1,9 @@
 # Kiểm thử
 
+## Hồi quy reuse/metrics từ PR #15
+
+`tests/test_reuse_regressions.py` có 17 ca chạy bằng SQLite/ảnh tạm, login cookie/CSRF/Origin thật, approve và publish qua API. Kiểm participant mapping (kể cả reviewer ghi hộ), demo/pilot, CVAT allowlist rỗng/custom, hai request đồng thời cùng payload hoặc khác metadata, release đổi giữa validation/insert, retry sau publish, audit lỗi rollback và upgrade DB T17 có dữ liệu. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_reuse_regressions.py tests/test_reuse_metrics.py`; toàn suite cần `$env:PYTHONUTF8 = '1'` trên Windows. Xem [bàn giao tích hợp](../docs/T20_INTEGRATION_HANDOFF.md).
+
 ## Import seed vào SQLite
 
 `tests/test_seed_import.py` kiểm importer với bộ 30 case thật và DB/ảnh tạm: chống trùng, preview không ghi, conflict không overwrite, bảo toàn case đã sửa/duyệt, hai importer đồng thời, rollback khi copy/commit lỗi, CVAT pending, reference_notes theo quyền, CLI JSON/exit code và lỗi source/user/schema/project. Chạy `.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_seed_import.py tests/test_seed_data.py`; hướng dẫn ở [SEED_IMPORT.md](../docs/SEED_IMPORT.md).

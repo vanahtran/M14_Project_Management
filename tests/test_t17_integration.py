@@ -174,8 +174,8 @@ def test_t17_real_auth_publish_versions_and_tung_renderer_compatibility(settings
                 "releases": True,
                 "reviews": True,
                 "exports": True,
-                "reuse": False,
-                "metrics": False,
+                "reuse": True,
+                "metrics": True,
             }
             cookie = annotator.cookies.get("m14_session")
             restarted = create_app(settings)

@@ -22,6 +22,7 @@ from .errors import ApiError, validation_error
 from .integration import install_review_export
 from .routes.cases import router
 from .routes.releases import router as release_router
+from .routes.reuse import router as reuse_router
 
 log = logging.getLogger(__name__)
 
@@ -87,8 +88,8 @@ def create_app(
         "reviews": False,
         "releases": True,
         "exports": False,
-        "reuse": False,
-        "metrics": False,
+        "reuse": True,
+        "metrics": True,
     }
     if resolve_user_id is not None and require_csrf is not None:
         configure_auth(app, resolve_user_id=resolve_user_id, require_csrf=require_csrf)
@@ -159,6 +160,8 @@ def create_app(
                 "projects",
                 "guideline_releases",
                 "release_items",
+                "answer_attempts",
+                "reuse_events",
             )
         ) or "current_release_id" not in {
             column["name"] for column in schema.get_columns("projects")
@@ -166,7 +169,7 @@ def create_app(
             raise ApiError(
                 503,
                 "SCHEMA_NOT_READY",
-                "Database chưa được migration đủ T09/T17 bằng Alembic.",
+                "Database chưa được migration đủ T09/T17/T20 bằng Alembic.",
             )
         with app.state.engine.connect() as connection:
             revision = connection.scalar(
@@ -190,6 +193,7 @@ def create_app(
     app.include_router(router)
     app.include_router(release_router)
     install_review_export(app)
+    app.include_router(reuse_router)
 
     # The landing page is an entry point; the original index and case UI stay intact.
     frontend = Path(__file__).resolve().parents[1] / "frontend"

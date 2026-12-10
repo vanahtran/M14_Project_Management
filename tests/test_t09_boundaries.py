@@ -49,14 +49,14 @@ def test_health_requires_migration(settings):
 def test_health_reports_integrated_modules(client):
     result = client.get("/api/health")
     assert result.status_code == 200
-    assert result.json()["schema_revision"] == "0002_t17"
+    assert result.json()["schema_revision"] == "0003_t20"
     assert result.json()["capabilities"] == {
         "auth": True,
         "reviews": True,
         "releases": True,
         "exports": True,
-        "reuse": False,
-        "metrics": False,
+        "reuse": True,
+        "metrics": True,
     }
 
 

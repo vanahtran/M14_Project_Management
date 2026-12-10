@@ -6,6 +6,7 @@ Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách 
 - [Bàn giao T09: API case, ảnh, database và điểm ghép auth/review](T09_HANDOFF.md).
 - [Bàn giao T17: guideline release, snapshot bất biến và tìm bản hiện hành/lịch sử](T17_HANDOFF.md).
 - [T17 rà soát sau tích hợp product](T17_POST_INTEGRATION_REVIEW.md): auth cookie thật, compatibility renderer Markdown/PDF và các phần nhóm còn cần ghép.
+- [T20/T21 tích hợp và sửa PR #15](T20_INTEGRATION_HANDOFF.md): bốn lỗi reuse, xung đột nhánh, test và migration `0003_t20`; [định nghĩa metrics](METRICS.md).
 - [Tùng phản hồi T05](T05_TUNG_REVIEW.md): interface model/auth/review và các điểm cần Minh chốt trước T09/T10.
 - [Hướng dẫn CVAT và kiểm link job/frame](CVAT_SETUP.md): cấu trúc link, allowlist và bằng chứng T07.
 - [Hợp đồng lõi review T10](T10_REVIEW_CONTRACT.md): state machine, mã lỗi và phần Minh/Hòa cần ghép.
