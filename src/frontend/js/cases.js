@@ -1,11 +1,12 @@
 /**
- * M14 Case Views (T08): Danh sách, Tạo case, Chi tiết case.
+ * M14 Case Views (T08 + T14): Danh sách & Tìm kiếm, Tạo case, Chi tiết case.
  */
 (function (global) {
   const STATUS_LABELS = {
     approved: { text: "Đã duyệt", cls: "badge-approved" },
     pending: { text: "Chờ duyệt", cls: "badge-pending" },
     rejected: { text: "Từ chối / Sửa", cls: "badge-rejected" },
+    superseded: { text: "Hết hiệu lực", cls: "badge-superseded" },
   };
 
   function escapeHtml(str) {
@@ -31,7 +32,15 @@
   }
 
   function isValidCvatUrl(url) {
-    return Boolean(global.M14CvatLink && global.M14CvatLink.isValidCvatUrl(url));
+    try {
+      const parsed = new URL(url);
+      if (!["http:", "https:"].includes(parsed.protocol)) return false;
+      const hasJob = /jobs?\/\d+/i.test(parsed.pathname);
+      const hasFrame = parsed.searchParams.has("frame") || /frame=\d+/i.test(parsed.hash);
+      return hasJob && hasFrame;
+    } catch {
+      return false;
+    }
   }
 
   function renderStatusBadge(item) {
@@ -40,49 +49,39 @@
     return `<span class="badge ${info.cls}">${info.text}${ver}</span>`;
   }
 
-  // 1. Màn hình Danh sách case
+  // 1. Màn hình Danh sách & Tìm kiếm case (T08 + T14)
   async function renderCaseList(container, state) {
+    const filterOptions = await global.M14Api.getFilterOptions();
+
     container.innerHTML = `
       <div class="page-header">
         <div>
           <h1 class="page-title">Danh sách &amp; Tìm kiếm Case</h1>
-          <p class="page-subtitle">Tra cứu quyết định gán nhãn trước khi tạo câu hỏi mới.</p>
+          <p class="page-subtitle">Tra cứu quyết định gán nhãn còn hiệu lực trước khi tạo câu hỏi mới.</p>
         </div>
         <a href="#/cases/new" class="btn btn-primary">+ Tạo case mới</a>
       </div>
 
-      <form id="filter-form" class="filter-bar">
-        <input type="text" id="filter-q" placeholder="Tìm theo ID, tiêu đề, câu hỏi, tag..." value="${escapeHtml(state.filters.q)}" />
-        <select id="filter-project">
-          <option value="all">Tất cả dự án</option>
-          <option value="ADAS-Street-2026" ${state.filters.project === "ADAS-Street-2026" ? "selected" : ""}>ADAS-Street-2026</option>
-          <option value="ADAS-Urban-Night" ${state.filters.project === "ADAS-Urban-Night" ? "selected" : ""}>ADAS-Urban-Night</option>
-        </select>
-        <select id="filter-status">
-          <option value="all">Tất cả trạng thái</option>
-          <option value="approved" ${state.filters.status === "approved" ? "selected" : ""}>Đã duyệt</option>
-          <option value="pending" ${state.filters.status === "pending" ? "selected" : ""}>Chờ duyệt</option>
-          <option value="rejected" ${state.filters.status === "rejected" ? "selected" : ""}>Từ chối / Sửa</option>
-        </select>
-        <button type="button" id="btn-clear-filters" class="btn btn-secondary">Xóa lọc</button>
-      </form>
+      ${global.M14Search.renderFilterBar(state.filters, filterOptions)}
 
+      <div id="search-summary" class="helper-text" style="margin-bottom:10px;"></div>
       <div id="case-list-body">
         <div class="loading-box">Đang tải danh sách case...</div>
       </div>
     `;
 
     const listBody = container.querySelector("#case-list-body");
-    const qInput = container.querySelector("#filter-q");
-    const projectSelect = container.querySelector("#filter-project");
-    const statusSelect = container.querySelector("#filter-status");
-    const clearBtn = container.querySelector("#btn-clear-filters");
+    const summaryEl = container.querySelector("#search-summary");
 
     async function loadAndDraw() {
       listBody.innerHTML = `<div class="loading-box">Đang tải danh sách case...</div>`;
       try {
         const res = await global.M14Api.listCases(state.filters);
         const items = res.items || [];
+        summaryEl.textContent = `Hiển thị ${items.length} case${
+          state.filters.status === "all" ? " (đã tự động ẩn các quyết định hết hiệu lực)" : ""
+        }.`;
+
         if (items.length === 0) {
           listBody.innerHTML = `
             <div class="empty-box">
@@ -92,11 +91,8 @@
             </div>
           `;
           listBody.querySelector("#empty-reset-btn")?.addEventListener("click", () => {
-            state.filters = { q: "", project: "all", status: "all" };
-            qInput.value = "";
-            projectSelect.value = "all";
-            statusSelect.value = "all";
-            loadAndDraw();
+            state.filters = global.M14Search.createDefaultFilters();
+            renderCaseList(container, state);
           });
           return;
         }
@@ -134,26 +130,7 @@
       }
     }
 
-    qInput.addEventListener("input", () => {
-      state.filters.q = qInput.value;
-      loadAndDraw();
-    });
-    projectSelect.addEventListener("change", () => {
-      state.filters.project = projectSelect.value;
-      loadAndDraw();
-    });
-    statusSelect.addEventListener("change", () => {
-      state.filters.status = statusSelect.value;
-      loadAndDraw();
-    });
-    clearBtn.addEventListener("click", () => {
-      state.filters = { q: "", project: "all", status: "all" };
-      qInput.value = "";
-      projectSelect.value = "all";
-      statusSelect.value = "all";
-      loadAndDraw();
-    });
-
+    global.M14Search.bindFilterEvents(container, state, loadAndDraw);
     await loadAndDraw();
   }
 
@@ -404,6 +381,15 @@
           </div>
         </div>
 
+        ${
+          c.status === "superseded" && c.superseded_by
+            ? `<div class="alert-error" style="background:#fef9c3;border-color:#fde047;color:#854d0e;">
+                <strong>Quyết định này đã hết hiệu lực.</strong> Xem bản mới thay thế tại
+                <a href="#/cases/${encodeURIComponent(c.superseded_by)}"><strong>${escapeHtml(c.superseded_by)}</strong></a>.
+              </div>`
+            : ""
+        }
+
         <div class="detail-grid">
           <div class="card">
             <h2 class="section-title">Ảnh minh họa &amp; Liên kết CVAT</h2>
@@ -440,7 +426,7 @@
             <div class="card">
               <h2 class="section-title">Quyết định chính thức</h2>
               ${
-                c.status === "approved"
+                c.status === "approved" || c.status === "superseded"
                   ? `<div class="decision-box">
                       <p style="margin:0 0 8px;"><strong>Kết luận:</strong> ${escapeHtml(c.decision)}</p>
                       <p style="margin:0 0 8px;"><strong>Lý do:</strong> ${escapeHtml(c.rationale)}</p>
@@ -449,7 +435,6 @@
                   : `<div class="pending-box">
                       <p style="margin:0;"><strong>Trạng thái:</strong> ${c.status === "rejected" ? "Cần chỉnh sửa / Từ chối" : "Đang chờ Reviewer duyệt"}.</p>
                       ${c.rationale ? `<p style="margin:8px 0 0;"><strong>Ghi chú Reviewer:</strong> ${escapeHtml(c.rationale)}</p>` : ""}
-                      <p class="helper-text" style="margin:8px 0 0;">Luồng duyệt trực tiếp sẽ được ghép ở T10 (Module Review).</p>
                     </div>`
               }
             </div>
