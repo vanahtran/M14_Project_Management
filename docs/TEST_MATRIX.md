@@ -1,4 +1,17 @@
-# Kiểm tra beta của Văn trước trưa thứ Năm
+# Ma trận kiểm thử beta của Văn
+
+## Cập nhật 10/12/2026 — kiểm trình duyệt sau PR #19
+
+Đã kiểm code `792be3b` trên nhánh `van`, dùng DB/ảnh/tài khoản QA riêng. Bốn nhóm TC04/TC06/TC07/TC11 đã có bằng chứng tự kiểm: quyền và CSRF bằng request thật trong browser; review/cập nhật revision qua form; v1/v1.1, export từ nút UI; backup/restore và đăng nhập/tải lại file trên app restore. Bước tạo/publish release dùng API thật trong phiên reviewer vì chưa có UI tương ứng. Không ghi nghiệm thu hoàn toàn qua UI.
+
+Toàn suite đợt QA ban đầu: **330 passed, 71 subtests passed**. Sau sửa T22-B01 (lọc release/project) và T22-N01 (favicon): **332 passed, 71 subtests passed**, một cảnh báo dependency. Browser retest desktop/mobile xác nhận các query lọc 200, favicon 200, không tràn ngang hoặc lỗi console. Chi tiết và bằng chứng trước/sau ở T22_BROWSER_QA.md. Chưa ghi T22 Done hoặc approval của Minh/Hòa/Tùng, chưa cập nhật tab nghiệm thu.
+
+Review PR #20 bổ sung chặn draft trong case filter và chuẩn hóa state khi projects tải thiếu: **335 passed, 71 subtests passed** trên bản cuối; ba ca mới FAIL trước sửa/PASS sau sửa, browser xác nhận draft vẫn xem được ở Guideline và export published hoạt động. Kết quả không thay approval độc lập.
+
+Chi tiết kết quả, lỗi, giới hạn và danh mục evidence ở [T22_BROWSER_QA.md](T22_BROWSER_QA.md). Evidence bàn giao: `M14_Project_Reports/evidence/2026-12-10/van-t22-browser-792be3b/` ngoài repo. Các ghi nhận ngày 08/12 dưới đây là lịch sử, không thay trạng thái hiện tại.
+
+## Bản chuẩn bị 08/12/2026 (lịch sử)
+
 
 Cập nhật chuẩn bị ngày 08/12/2026 cho mốc 10/12. Code đã kiểm: `92aa87cf3e794b187f046eceb387e68d909597ea` trên `van`; `product` đang ở `90eeb08`. PR #12 đã sẵn sàng review, chưa merge hoặc được reviewer xác nhận.
 

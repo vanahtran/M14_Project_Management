@@ -25,7 +25,7 @@
   function renderFilterBar(filters, options) {
     const projects = options.projects || [];
     const tags = options.tags || [];
-    const releases = options.releases || [];
+    const releases = (options.releases || []).filter((r) => r.status === "published");
 
     return `
       <form id="filter-form" class="filter-bar filter-bar-t14">
@@ -74,8 +74,10 @@
           <option value="all">Tất cả release</option>
           ${releases
             .map(
-              (r) =>
-                `<option value="${escapeHtml(r.id)}" ${String(filters.release_id) === String(r.id) ? "selected" : ""}>${escapeHtml(r.version_label)}</option>`
+              (r) => {
+                const projectLoaded = projects.some((p) => String(p.id) === String(r.project_id));
+                return `<option value="${escapeHtml(r.id)}" ${String(filters.release_id) === String(r.id) ? "selected" : ""} data-project-id="${escapeHtml(r.project_id)}" ${projectLoaded ? "" : "disabled"}>${escapeHtml(r.version_label)}${projectLoaded ? "" : " — chưa tải được dự án"}</option>`;
+              }
             )
             .join("")}
         </select>
@@ -99,6 +101,11 @@
     });
     projectSelect?.addEventListener("change", () => {
       state.filters.project_id = projectSelect.value;
+      const releaseProject = releaseSelect?.selectedOptions[0]?.dataset.projectId;
+      if (state.filters.release_id !== "all" && releaseProject !== projectSelect.value) {
+        state.filters.release_id = "all";
+        releaseSelect.value = "all";
+      }
       onFilterChange();
     });
     tagSelect?.addEventListener("change", () => {
@@ -111,6 +118,19 @@
     });
     releaseSelect?.addEventListener("change", () => {
       state.filters.release_id = releaseSelect.value;
+      if (releaseSelect.value !== "all") {
+        const selectedRelease = releaseSelect.selectedOptions[0];
+        const projectId = selectedRelease?.dataset.projectId;
+        const projectLoaded = Array.from(projectSelect.options).some((p) => p.value === projectId);
+        if (projectId && projectLoaded && !selectedRelease.disabled) {
+          state.filters.project_id = projectId;
+          projectSelect.value = projectId;
+          state.filters.scope = "all";
+        } else {
+          state.filters.release_id = "all";
+          releaseSelect.value = "all";
+        }
+      }
       onFilterChange();
     });
     clearBtn?.addEventListener("click", () => {

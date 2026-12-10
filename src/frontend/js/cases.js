@@ -56,6 +56,25 @@
       filterOptions = { projects: [], tags: [], releases: [] };
     }
 
+    const projects = filterOptions.projects || [];
+    if (state.filters.release_id && state.filters.release_id !== "all") {
+      const release = (filterOptions.releases || []).find(
+        (r) => String(r.id) === String(state.filters.release_id) && r.status === "published"
+      );
+      if (release && projects.some((p) => String(p.id) === String(release.project_id))) {
+        state.filters.project_id = String(release.project_id);
+        state.filters.scope = "all";
+      } else {
+        state.filters.release_id = "all";
+      }
+    }
+    if (
+      state.filters.project_id && state.filters.project_id !== "all"
+      && !projects.some((p) => String(p.id) === String(state.filters.project_id))
+    ) {
+      state.filters.project_id = "all";
+    }
+
     container.innerHTML = `
       <div class="page-header">
         <div>
@@ -77,6 +96,7 @@
     const summaryEl = container.querySelector("#search-summary");
 
     async function loadAndDraw() {
+      summaryEl.textContent = "";
       listBody.innerHTML = `<div class="loading-box">Đang tải danh sách case...</div>`;
       try {
         const res = await global.M14Api.listCases(state.filters);
