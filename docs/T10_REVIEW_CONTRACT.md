@@ -1,9 +1,9 @@
 # T10 — Hợp đồng lõi review (chuẩn bị trước T09)
 
 - **Task:** T10 — Xây reviewer flow ban đầu. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Đinh Hữu Minh.
-- **Trạng thái:** **Pre-work, chưa phải T10 Done.** T09 chưa có `models.py`, `db.py`, `auth.py` và app FastAPI trong `product`, nên route/transaction/audit chưa thể ghép.
-- **Đã làm trước:** state machine thuần trong `src/backend/services/review_service.py`, 24 test trong `tests/test_reviews.py`, hợp đồng này.
-- **Chưa làm:** adapter DB/session/auth thật, audit thực tế, API ghép T09 và evidence TC04/TC05. Router factory review/history/resubmit và bộ điều phối transaction thử với adapter mẫu đã có; xem [bàn giao adapter](TUNG_ADAPTER_HANDOFF.md).
+- **Trạng thái:** **Backend đã tích hợp trên nhánh `tung`, chưa phải T10 Done.** Repository SQLite, audit, route review/history/resubmit và auth/CSRF thật đã chạy trong app; evidence TC04/TC05, UI thật và xác nhận reviewer còn chờ.
+- **Đã làm:** state machine thuần trong `src/backend/services/review_service.py`, 24 test trong `tests/test_reviews.py`, `SQLiteReviewRepository`, module đăng ký route và test tích hợp DB/auth thật.
+- **Chưa làm:** evidence TC04/TC05 trên máy nhóm/UI thật và xác nhận của reviewer Minh; không tự chuyển task sang Done.
 - **Ranh giới:** không sửa `models.py`, `db.py`, `auth.py` của Minh. Không thay hợp đồng trong [API.md](API.md) mục 5; tài liệu này chỉ mô tả cách triển khai hợp đồng đó.
 
 ## 1. Vì sao làm trước được
@@ -19,9 +19,13 @@ T05 đã chốt ba action, trạng thái và điều kiện approve. Phần dễ
 | File | Vai trò |
 |---|---|
 | `src/backend/services/review_service.py` | State machine thuần; không import FastAPI/SQLAlchemy, không đọc DB/network |
+| `src/backend/services/review_workflow.py` | Protocol repository và điều phối transaction/CAS/audit |
+| `src/backend/services/review_repository.py` | Adapter SQLite thật: case/ảnh/CVAT, revision, snapshot, history, resubmit |
+| `src/backend/routes/reviews.py` | Router factory review/history/resubmit, dùng auth/CSRF do app truyền vào |
+| `src/backend/integration.py` | Đăng ký route vào app T09/T17, bật capability `reviews` |
 | `tests/test_reviews.py` | 24 test cho quyền, version, trạng thái, revision, validation |
+| `tests/test_t10_t18_integration.py` | Test DB/auth/cookie/CSRF thật cho review và export |
 | `src/backend/__init__.py`, `src/backend/services/__init__.py` | Đánh dấu package Python |
-| `src/backend/routes/reviews.py` | Router factory — chờ T09 cung cấp app/dependency/transaction |
 
 Service không tự ghi DB. Nó trả `ReviewPlan`; route T10 chịu trách nhiệm ghi event/revision/case/audit trong một transaction.
 
@@ -82,9 +86,9 @@ Các chuyển trạng thái khác trả `INVALID_STATE` (409). Approve lần đ�
 
 Route có thể trả thêm `details` nếu muốn, nhưng phải giữ `code` ổn định. Không đổi lỗi thành 200.
 
-## 6. Transaction route T10 (khi T09 lên)
+## 6. Transaction route T10 (đã ghép)
 
-1. Lấy actor từ `get_current_user`; chặn sớm bằng `require_reviewer` nếu có. Không dùng `X-Role`.
+1. Lấy actor từ `get_current_user`; mutation đi qua `require_csrf` chung. Role reviewer được kiểm trong `plan_review`, không dùng `X-Role`.
 2. Nạp case, đếm attachment, lấy revision mới nhất; tính `has_real_cvat_link`.
 3. Gọi `plan_review(...)`; lỗi `ReviewError` map thẳng HTTP/status.
 4. Trong một transaction:
@@ -97,15 +101,15 @@ Route có thể trả thêm `details` nếu muốn, nhưng phải giữ `code` �
 
 `first_decided_at` chỉ set ở approve lần đầu; `first_usable_at` để T17 publish. `revision_no` unique theo case; nếu insert đụng unique do tranh chấp, rollback và trả 409.
 
-## 7. Minh cần cung cấp ở T09
+## 7. Phần T09/T17 đã cung cấp
 
-- [ ] `get_current_user`, `require_reviewer`; identity/role lấy từ session.
-- [ ] Model `edge_cases`, `attachments`, `review_events`, `decision_revisions`, `audit` đủ trường theo [DATA_MODEL](DATA_MODEL.md).
-- [ ] Helper transaction/conditional update theo `row_version`.
-- [ ] Query revision mới nhất và đếm attachment.
-- [ ] Validator CVAT phía server dùng `CVAT_ALLOWED_HOSTS` (T07).
-- [ ] Chỗ đăng ký router review và fixture DB cho test API.
-- [ ] Xác nhận `case_snapshot` do T10 build từ model hiện tại trước khi insert revision.
+- [x] `get_current_user`, `require_csrf`; identity/role lấy từ session.
+- [x] Model `edge_cases`, `attachments`, `review_events`, `decision_revisions`, `audit` đủ trường theo [DATA_MODEL](DATA_MODEL.md).
+- [x] Helper transaction/conditional update theo `row_version`.
+- [x] Query revision mới nhất và đếm attachment.
+- [x] Validator CVAT phía server dùng `CVAT_ALLOWED_HOSTS` (T07).
+- [x] Chỗ đăng ký router review và fixture DB cho test API.
+- [x] `case_snapshot` do T10 build từ model hiện tại trước khi insert revision.
 
 ## 8. Hòa cần ghép ở UI
 
@@ -121,10 +125,14 @@ Route có thể trả thêm `details` nếu muốn, nhưng phải giữ `code` �
 ## 9. Test
 
 ```bash
-python -m unittest discover -s tests -p "test_reviews.py" -v
+python -m pytest -q tests/test_reviews.py tests/test_t10_t18_integration.py
 ```
 
-24 test hiện có:
+Test tích hợp dùng DB đã migrate, tài khoản Argon2, cookie/CSRF/Origin thật;
+kiểm history/resubmit, hai reviewer đồng thời chỉ một revision và snapshot
+không chứa reference_notes.
+
+24 test state machine hiện có:
 
 - Approve lần đầu tạo r1, trạng thái `resolved`, version tăng, `first_decision`.
 - Approve thiếu ảnh/CVAT thật, sai role, creator tự duyệt, version cũ.
@@ -142,10 +150,11 @@ Test không cần FastAPI, DB, session hay network.
 - [x] State machine thuần + mã lỗi ổn định.
 - [x] Test quyền/trạng thái/revision/validation.
 - [x] Hợp đồng input/output cho Minh và Hòa.
-- [ ] `routes/reviews.py` + transaction/audit thật.
-- [ ] Ghép `get_current_user`/`require_reviewer` của T09.
-- [ ] Build `case_snapshot` và insert `decision_revisions`.
-- [ ] Test API thật + evidence TC04/TC05.
+- [x] `routes/reviews.py` + transaction/audit thật.
+- [x] Ghép `get_current_user`/`require_csrf` của T09 và đăng ký trong app.
+- [x] Build `case_snapshot` và insert `decision_revisions`.
+- [x] Test API thật với DB/auth/cookie/CSRF trên nhánh `tung`.
+- [ ] Evidence TC04/TC05 trên UI/máy nhóm.
 - [ ] Minh review T10.
 
 Chỉ đánh dấu T10 Done sau khi các mục trên có evidence thật, không dùng pre-work thay nghiệm thu.

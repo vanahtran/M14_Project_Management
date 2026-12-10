@@ -32,7 +32,7 @@ Chưa phát hiện lỗi chặn T17 trong phạm vi và các tình huống đã 
 4. Revision r2 chưa publish không thay thư viện effective; publish v1.1 liên kết revision trước.
 5. Đổi tên user/project không đổi snapshot/attribution/Markdown v1; restart app vẫn đọc đúng release và effective decision bằng session đã lưu.
 
-Revision setup dùng fixture model T09/T10 (`approve_fixture`) vì concrete repository/route review chưa được đăng ký trong app này. Không gọi fixture đó là luồng review thật, không tự nối lại router auth tổng của Tùng. Health với APP_ORIGIN hợp lệ báo auth/releases=true, reviews/exports/reuse/metrics=false đúng trạng thái tích hợp.
+Revision setup dùng fixture model T09/T10 (`approve_fixture`) vì concrete repository/route review chưa được đăng ký trong app tại commit rà soát. Không gọi fixture đó là luồng review thật, không tự nối lại router auth tổng của Tùng. Health với APP_ORIGIN hợp lệ báo auth/releases=true, reviews/exports/reuse/metrics=false đúng trạng thái tích hợp tại commit `d5fe0da`. Nhánh `tung` sau đó đã bật review/export; xem cập nhật cuối tài liệu.
 
 ## Cách chạy trên Windows
 
@@ -50,7 +50,21 @@ Kết quả cuối trên Windows: **224 test passed, 71 subtests passed**; gồm
 
 ## Phần còn chờ tích hợp nhóm
 
-- Review T10: concrete SQLite repository/transaction/CAS và route review/history/resubmit do Tùng nối.
-- Export T18: concrete snapshot/bytes repository và route Markdown/PDF được đăng ký với auth chung; test ở đây chỉ chứng minh tương thích renderer.
+- Review T10: concrete SQLite repository/transaction/CAS và route review/history/resubmit do Tùng nối — **đã có trên nhánh `tung`** với DB/auth/cookie/CSRF thật và test đồng thời hai reviewer.
+- Export T18: concrete snapshot/bytes repository và route Markdown/PDF được đăng ký với auth chung — **đã có trên nhánh `tung`**; test ở đây chỉ chứng minh tương thích renderer.
 - Hòa ghép UI nghiệp vụ với API thật; Vũ ghép reuse/metrics. T17 không tự bật các capability này.
 - TC06 qua UI/máy thành viên khác và nghiệm thu đầy đủ còn cần bằng chứng nhóm. Kết quả backend không tự chuyển trạng thái các task của thành viên sang Done.
+
+## Cập nhật 09/12/2026 — nhánh `tung`
+
+Sau mốc rà soát, nhánh `tung` nối thêm:
+
+- `services/review_repository.py` + `services/sqlite_export_repository.py` dùng model T09/T17, không sửa `models.py`/`auth.py`.
+- `integration.py` đăng ký review/history/resubmit và export trong `create_app`, dùng `get_current_user`/`require_csrf` chung; không đăng ký lại auth.
+- `/api/health` với `APP_ORIGIN` hợp lệ báo `reviews=true`, `exports=true`; reuse/metrics vẫn false.
+- `tests/test_t10_t18_integration.py` kiểm DB migrated, tài khoản Argon2, cookie/CSRF/Origin thật, approve/request_info/reject/history/resubmit, hai reviewer đồng thời, export Markdown/PDF, draft 409, ảnh thiếu/hash sai 409 và snapshot không đọc dữ liệu live.
+
+Lần chạy trên Windows ngày 09/12/2026: **227 passed, 71 subtests passed**; Ruff
+trên các file thay đổi và `git diff --check` đạt. Đây là bằng chứng backend cục
+bộ, **không** thay evidence TC04/TC05/TC07 trên UI/máy nhóm hoặc xác nhận của
+reviewer.
