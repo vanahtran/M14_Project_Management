@@ -164,6 +164,7 @@
       state.user = null;
     }
     renderAuthNav(state.user);
+    global.M14HomeLink?.update(state.user);
 
     global.addEventListener("hashchange", renderRoute);
     await renderRoute();

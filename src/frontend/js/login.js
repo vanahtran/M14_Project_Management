@@ -13,6 +13,7 @@
     panel.hidden = !data;
     document.getElementById("auth-title").textContent = data ? "Đã đăng nhập" : "Đăng nhập";
     status.textContent = "";
+    window.M14HomeLink?.update(data?.user || null);
     if (data) {
       document.getElementById("session-user").textContent = `${data.user.display_name} (${data.user.username})`;
       document.getElementById("session-role").textContent = data.user.role === "reviewer" ? "Reviewer" : "Annotator";
