@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="600" fill="#f8fafc"/>
+  <!-- Top Nav -->
+  <rect x="0" y="0" width="960" height="56" fill="#0f172a"/>
+  <text x="24" y="34" fill="#ffffff" font-size="16" font-weight="bold">M14 · Guideline Decision Log</text>
+  <rect x="260" y="14" width="110" height="28" rx="6" fill="#2563eb"/>
+  <text x="282" y="33" fill="#ffffff" font-size="13" font-weight="bold">Kho Case</text>
+  <text x="392" y="33" fill="#94a3b8" font-size="13">Guideline</text>
+  <text x="480" y="33" fill="#94a3b8" font-size="13">Dashboard</text>
+  <rect x="760" y="14" width="176" height="28" rx="6" fill="#1e293b" stroke="#334155"/>
+  <text x="774" y="33" fill="#e2e8f0" font-size="12">Role: Annotator (Hòa)</text>
+
+  <!-- Header & CTA -->
+  <text x="32" y="96" fill="#0f172a" font-size="22" font-weight="bold">Danh sách &amp; Tìm kiếm Case</text>
+  <rect x="768" y="72" width="160" height="36" rx="6" fill="#2563eb"/>
+  <text x="794" y="95" fill="#ffffff" font-size="14" font-weight="bold">+ Tạo case mới</text>
+
+  <!-- Filter Bar -->
+  <rect x="32" y="122" width="896" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="48" y="138" width="260" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="60" y="159" fill="#64748b" font-size="13">Tìm từ khóa, ID, câu hỏi...</text>
+  <rect x="320" y="138" width="130" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="332" y="159" fill="#334155" font-size="13">Dự án: Tất cả ▾</text>
+  <rect x="462" y="138" width="130" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="474" y="159" fill="#334155" font-size="13">Tag: Tất cả ▾</text>
+  <rect x="604" y="138" width="130" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="616" y="159" fill="#334155" font-size="13">Trạng thái ▾</text>
+  <rect x="746" y="138" width="90" height="32" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="760" y="159" fill="#334155" font-size="13">Version ▾</text>
+  <rect x="846" y="138" width="68" height="32" rx="6" fill="#f1f5f9"/>
+  <text x="856" y="159" fill="#475569" font-size="12">Xóa lọc</text>
+
+  <!-- Case Card 1 -->
+  <rect x="32" y="204" width="896" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="48" y="218" width="112" height="76" rx="4" fill="#e2e8f0"/>
+  <text x="74" y="260" fill="#64748b" font-size="12">[Ảnh ADAS]</text>
+  <text x="178" y="236" fill="#0f172a" font-size="15" font-weight="bold">CASE-001 · Người đi bộ bị che khuất 60% sau cột điện</text>
+  <rect x="796" y="218" width="112" height="24" rx="12" fill="#dcfce7"/>
+  <text x="818" y="234" fill="#166534" font-size="12" font-weight="bold">Đã duyệt (v1.0)</text>
+  <text x="178" y="260" fill="#475569" font-size="13">Câu hỏi: Có vẽ bounding box cho phần thân bị che khuất không hay chỉ vẽ phần nhìn thấy?</text>
+  <text x="178" y="286" fill="#64748b" font-size="12">Tag: #pedestrian  #occluded   ·   CVAT Job #42 · Frame 185   ·   Người tạo: Vũ</text>
+
+  <!-- Case Card 2 -->
+  <rect x="32" y="322" width="896" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="48" y="336" width="112" height="76" rx="4" fill="#e2e8f0"/>
+  <text x="74" y="378" fill="#64748b" font-size="12">[Ảnh ADAS]</text>
+  <text x="178" y="354" fill="#0f172a" font-size="15" font-weight="bold">CASE-002 · Xe máy chở hàng cồng kềnh ban đêm</text>
+  <rect x="796" y="336" width="112" height="24" rx="12" fill="#fef9c3"/>
+  <text x="822" y="352" fill="#854d0e" font-size="12" font-weight="bold">Chờ duyệt</text>
+  <text x="178" y="378" fill="#475569" font-size="13">Câu hỏi: Phần hàng hóa nhô ra phía sau có tính vào bounding box của phương tiện không?</text>
+  <text x="178" y="404" fill="#64748b" font-size="12">Tag: #vehicle  #night  #cargo   ·   CVAT Job #45 · Frame 92   ·   Người tạo: Hòa</text>
+
+  <!-- Case Card 3 -->
+  <rect x="32" y="440" width="896" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="48" y="454" width="112" height="76" rx="4" fill="#e2e8f0"/>
+  <text x="74" y="496" fill="#64748b" font-size="12">[Ảnh ADAS]</text>
+  <text x="178" y="472" fill="#0f172a" font-size="15" font-weight="bold">CASE-003 · Hình phản chiếu người trên kính cửa hàng</text>
+  <rect x="796" y="454" width="112" height="24" rx="12" fill="#fee2e2"/>
+  <text x="814" y="470" fill="#991b1b" font-size="12" font-weight="bold">Từ chối / Sửa</text>
+  <text x="178" y="496" fill="#475569" font-size="13">Câu hỏi: Có gán nhãn bounding box cho bóng phản chiếu trên kính ven đường không?</text>
+  <text x="178" y="522" fill="#64748b" font-size="12">Tag: #pedestrian  #reflection   ·   CVAT Job #41 · Frame 304   ·   Người tạo: Vũ</text>
+
+  <!-- State note -->
+  <text x="32" y="576" fill="#64748b" font-size="12">Trạng thái: Loading (Skeleton) | Rỗng (Không có case + nút Xóa lọc) | Lỗi API (Banner + Thử lại)</text>
+</svg>

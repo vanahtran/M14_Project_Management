@@ -2,6 +2,24 @@
 
 Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách kết nối CVAT tại đây khi triển khai.
 
+- [Bàn giao nhanh T05 cho Hòa và Tùng](T05_HANDOFF.md): đọc trước khi review công nghệ, schema và API.
+- [Bàn giao T09: API case, ảnh, database và điểm ghép auth/review](T09_HANDOFF.md).
+- [Bàn giao T17: guideline release, snapshot bất biến và tìm bản hiện hành/lịch sử](T17_HANDOFF.md).
+- [T17 rà soát sau tích hợp product](T17_POST_INTEGRATION_REVIEW.md): auth cookie thật, compatibility renderer Markdown/PDF và các phần nhóm còn cần ghép.
+- [Tùng phản hồi T05](T05_TUNG_REVIEW.md): interface model/auth/review và các điểm cần Minh chốt trước T09/T10.
+- [Hướng dẫn CVAT và kiểm link job/frame](CVAT_SETUP.md): cấu trúc link, allowlist và bằng chứng T07.
+- [Hợp đồng lõi review T10](T10_REVIEW_CONTRACT.md): state machine, mã lỗi và phần Minh/Hòa cần ghép.
+- [Seed dry-run và kế hoạch import T12](T12_SEED_IMPORT.md): map seed → DB, xử lý placeholder CVAT, transaction khi T09 lên.
+- [Import seed vào SQLite](SEED_IMPORT.md): preview/apply 30 case, chống trùng, rollback và hướng dẫn chạy bằng user có sẵn.
+- [Hợp đồng export T18](T18_EXPORT_CONTRACT.md): renderer Markdown từ release snapshot, mã lỗi và phần PDF còn chờ.
+- [Backup/restore SQLite và ảnh T22](T22_BACKUP_RESTORE.md): manifest hash, lệnh chạy và tiêu chí TC11.
+- [Ma trận nghiệm thu TC01–TC12 T30](T30_TEST_MATRIX.md): khung evidence, phân công review chéo, chưa chạy nghiệm thu.
+- [Checklist clone sạch và video T32](T32_CLEAN_CLONE_CHECKLIST.md): bước kiểm trên máy khác, evidence và điều kiện chưa đạt.
+
 - [Sổ tay làm việc](So_tay_dieu_hanh_M14.html)
 - [Quy trình GitHub](GITHUB.md)
 - [Hướng dẫn chung](../GUIDE.md)
+
+- [Bàn giao phần việc của Văn đến trưa 06/12](WEEK1_HANDOFF.md)
+
+- [Mẫu nhận bài, review và phép kiểm CVAT](templates/REVIEW_RECORD.md)

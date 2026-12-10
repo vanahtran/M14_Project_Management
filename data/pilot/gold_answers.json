@@ -1,0 +1,55 @@
+{
+  "_security_note": "KHÔNG chia sẻ file này qua màn hình người tham gia pilot. Không sửa đáp án khóa theo kết quả làm bài.",
+  "answers": {
+    "Q_BASE_01": {
+      "correct_option": "A",
+      "guideline_ref": "R01, R04",
+      "explanation": "Không gán nhãn hình người trên biển báo giao thông."
+    },
+    "Q_BASE_02": {
+      "correct_option": "C",
+      "guideline_ref": "R02, V04",
+      "explanation": "1 box motorcycle cho xe và tách riêng từng box rider nếu nhìn rõ từng người."
+    },
+    "Q_BASE_03": {
+      "correct_option": "B",
+      "guideline_ref": "V03, Occlusion",
+      "explanation": "Vật cản hẹp cắt ngang thân xe vẫn giữ 1 box bus thống nhất."
+    },
+    "Q_BASE_04": {
+      "correct_option": "B",
+      "guideline_ref": "R01, Truncation",
+      "explanation": "Đối tượng bị cắt mép ảnh vẫn vẽ box ôm phần nhìn thấy tới đúng mép ảnh."
+    },
+    "Q_BASE_05": {
+      "correct_option": "B",
+      "guideline_ref": "V01, Tight Box",
+      "explanation": "Box car chỉ ôm sát thân xe thực tế, không tính quầng sáng đèn pha."
+    },
+    "Q_PILOT_01": {
+      "correct_option": "A",
+      "guideline_ref": "R01, R04",
+      "explanation": "Người thật bị nhòe nhẹ vẫn vẽ pedestrian; bỏ qua hình người trên bảng hiệu."
+    },
+    "Q_PILOT_02": {
+      "correct_option": "B",
+      "guideline_ref": "R01, R02, V04",
+      "explanation": "Người ngồi trên yên xe là rider; ba lô đeo trên lưng tính vào box rider."
+    },
+    "Q_PILOT_03": {
+      "correct_option": "B",
+      "guideline_ref": "R01, Occlusion",
+      "explanation": "Vật cản mảnh che dọc thân vẫn giữ 1 box pedestrian thống nhất."
+    },
+    "Q_PILOT_04": {
+      "correct_option": "A",
+      "guideline_ref": "V01, Truncation",
+      "explanation": "Cạnh dưới box dừng tại ranh giới vật cản (taplo) che khuất."
+    },
+    "Q_PILOT_05": {
+      "correct_option": "B",
+      "guideline_ref": "R02, V04",
+      "explanation": "Vật dụng gắn cố định trên yên sau xe tính vào box motorcycle."
+    }
+  }
+}

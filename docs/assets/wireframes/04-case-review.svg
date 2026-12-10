@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="960" height="580" fill="#f8fafc"/>
+  <rect x="0" y="0" width="960" height="56" fill="#0f172a"/>
+  <text x="24" y="34" fill="#ffffff" font-size="16" font-weight="bold">M14 · Guideline Decision Log</text>
+  <text x="272" y="33" fill="#94a3b8" font-size="13">← Quay lại Chi tiết Case</text>
+
+  <text x="48" y="96" fill="#0f172a" font-size="22" font-weight="bold">Review &amp; Duyệt quyết định — CASE-002</text>
+
+  <!-- Left summary -->
+  <rect x="48" y="118" width="340" height="420" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="68" y="148" fill="#0f172a" font-size="14" font-weight="bold">Thông tin Case</text>
+  <rect x="68" y="164" width="300" height="160" rx="6" fill="#e2e8f0"/>
+  <text x="150" y="248" fill="#475569" font-size="13">[Ảnh CASE-002]</text>
+  <text x="68" y="352" fill="#0f172a" font-size="13" font-weight="bold">Xe máy chở hàng cồng kềnh ban đêm</text>
+  <text x="68" y="376" fill="#475569" font-size="12">Câu hỏi: Phần hàng hóa nhô ra phía sau</text>
+  <text x="68" y="394" fill="#475569" font-size="12">có tính vào bounding box của xe không?</text>
+  <text x="68" y="428" fill="#2563eb" font-size="12">Link CVAT: Job #45 · Frame 92 ↗</text>
+
+  <!-- Right Review Form -->
+  <rect x="408" y="118" width="504" height="420" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="428" y="148" fill="#0f172a" font-size="14" font-weight="bold">Hành động duyệt *</text>
+  <rect x="428" y="162" width="220" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="454" y="186" fill="#166534" font-size="13" font-weight="bold">● Duyệt (Approve)</text>
+  <rect x="664" y="162" width="228" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="694" y="186" fill="#334155" font-size="13">○ Từ chối / Yêu cầu sửa</text>
+
+  <text x="428" y="230" fill="#0f172a" font-size="13" font-weight="bold">Kết luận quyết định gán nhãn *</text>
+  <rect x="428" y="240" width="464" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="440" y="264" fill="#94a3b8" font-size="12">Nhập quy tắc áp dụng chính thức cho annotator...</text>
+
+  <text x="428" y="338" fill="#0f172a" font-size="13" font-weight="bold">Lý do / Căn cứ guideline *</text>
+  <rect x="428" y="348" width="464" height="84" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="440" y="372" fill="#94a3b8" font-size="12">Giải thích vì sao chọn quy tắc này để lưu truy vết...</text>
+
+  <text x="428" y="454" fill="#64748b" font-size="12">Lưu ý: Annotator sẽ nhận lỗi 403 Forbidden nếu cố tình truy cập/gọi API duyệt.</text>
+
+  <rect x="640" y="480" width="104" height="38" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="676" y="504" fill="#334155" font-size="13">Hủy</text>
+  <rect x="756" y="480" width="136" height="38" rx="6" fill="#16a34a"/>
+  <text x="774" y="504" fill="#ffffff" font-size="13" font-weight="bold">Xác nhận duyệt</text>
+</svg>

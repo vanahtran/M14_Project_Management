@@ -2,6 +2,8 @@
 
 Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Cong viec](https://docs.google.com/spreadsheets/d/1m2G86c2vRVnkY17Z9KEA75iBWuXUWj5J-uHEhPuJTVI/edit?gid=891297318#gid=891297318). Trạng thái, lịch, review và bằng chứng thực tế cập nhật trong Google Sheets; tài liệu repo ghi phạm vi công việc và tiêu chí. Khi đổi phân công, cập nhật bảng chung và các file này trong cùng đợt thay đổi.
 
+**Mốc đang giữ nguyên:** phân công trước trưa thứ Năm 10/12 theo bảng Văn đã gửi ở TEAM.md: Văn auth/tích hợp/QA; Hòa UI T08/T14/T19; Minh T09/T17; Vũ T20/T21 và rà 30 case; Tùng T07/T10/T18. Chưa chia việc giai đoạn sau; các tuần/giờ dưới đây là lịch gốc, không thay bảng mốc hiện hành.
+
 Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ dự kiến và phụ thuộc chi tiết ở [CONG_VIEC.md](CONG_VIEC.md); owner/reviewer ở [TEAM.md](TEAM.md).
 
 ## Tuần 1 · 30/11–06/12/2026 — Luồng đầu tiên
@@ -19,17 +21,26 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 - T08/T09/T10 nối được tạo case → review; T12 dùng API thật để tạo → duyệt → tìm → mở lại CVAT, chạy theo GUIDE trên máy thành viên khác. TC01–TC05 được kiểm theo phạm vi triển khai.
 - T11 chốt protocol và đáp án tham chiếu trước pilot. T13 tổng hợp mốc 06/12 ở nơi lưu báo cáo riêng.
 
+### Ghi nhận cục bộ của Văn ngày 05/12
+
+- Làm trên nhánh `van`, chưa push phần việc của Văn.
+- Đã tổng hợp phạm vi T01 theo kế hoạch hiện có, giữ bản báo cáo khởi động T02 ngoài repo và tạo mẫu thu xác nhận T03 chưa điền.
+- Phần độc lập đã có: tài liệu phạm vi/luồng T01, lưu nguyên bản T02, đối chiếu phân công và mẫu xác nhận T03, danh mục bằng chứng và bản nháp đề nghị review cục bộ. Các đầu ra này chưa thay cho xác nhận hoặc nghiệm thu.
+- T13 đang chờ đầu vào T12; chưa hoàn thành báo cáo kết quả mốc hoặc xác nhận nghiệm thu.
+- Các đầu vào review T04/T06/T07/T11/T12 chưa được nhận trên checkout đã kiểm. Không kết luận tác giả chưa làm; không triển khai hoặc điền thay.
+- Không tự đặt giờ bàn giao/cam kết cho thành viên; chờ phản hồi thật. Chi tiết người/task/đầu vào đang chờ ở [WEEK1_HANDOFF.md](docs/WEEK1_HANDOFF.md).
+
 ## Tuần 2 · 07–13/12/2026 — Beta, guideline và export
 
-- **Trần Anh Văn:** [T25](CONG_VIEC.md#t25).
+- **Trần Anh Văn:** [T15](CONG_VIEC.md#t15), [T22](CONG_VIEC.md#t22), [T25](CONG_VIEC.md#t25).
 - **Nguyễn Huy Thiên Hòa:** [T14](CONG_VIEC.md#t14), [T19](CONG_VIEC.md#t19).
-- **Đinh Hữu Minh:** [T15](CONG_VIEC.md#t15), [T17](CONG_VIEC.md#t17).
+- **Đinh Hữu Minh:** [T17](CONG_VIEC.md#t17).
 - **Tạ Xuân Anh Vũ:** [T16](CONG_VIEC.md#t16), [T23](CONG_VIEC.md#t23), [T24](CONG_VIEC.md#t24).
-- **Nguyễn Thế Tùng:** [T18](CONG_VIEC.md#t18), [T22](CONG_VIEC.md#t22).
+- **Nguyễn Thế Tùng:** [T18](CONG_VIEC.md#t18).
 
 Điều kiện kiểm tra:
 
-- Hòa hoàn thiện tìm kiếm T14 và lịch sử guideline T19; Minh làm phân quyền T15 và revision/release T17.
+- Hòa hoàn thiện tìm kiếm T14 và lịch sử guideline T19; Văn làm auth/phân quyền T15 dựa trên code Tùng, Minh làm revision/release T17 và review auth dự kiến. Giữ bảng đã gửi trước trưa thứ Năm; chưa xác nhận tích hợp nhóm hoặc Done.
 - T18 xuất đúng snapshot, ảnh và tiếng Việt. Hòa kiểm lại export của Tùng.
 - T16 nâng bộ case lên khoảng 30 case được review, có nguồn hợp lệ.
 - T22 kiểm beta: TC04/TC06/TC07/TC11 cho quyền, phiên bản, export và khôi phục dữ liệu; có evidence và lỗi chặn được xử lý.
@@ -37,18 +48,32 @@ Các mốc sau là kế hoạch, chưa phải xác nhận hoàn thành. Giờ d�
 - Vũ chủ trì rà soát T24, Tùng review, Văn chốt phạm vi beta. T25 cập nhật mốc 10/12 và 13/12 ở nơi lưu báo cáo riêng.
 - **Reuse/metrics T20 và dashboard T21 chuyển sang tuần 3.** Beta tuần 2 chưa cần hai phần này để rehearsal; pilot chính thức chờ T20. Không ghi beta đã có tính năng chưa triển khai.
 
+## Chuẩn bị mốc 10/12 cập nhật ngày 08/12
+
+- Văn đã hoàn thiện auth backend và trang `/login.html` dựa trên code Tùng, giữ nguyên module review/export và UI nghiệp vụ. Code đã kiểm `92aa87c`, PR #12 chờ review chưa merge/review độc lập.
+- Toàn suite 223 test và 71 subtest qua; có 13 test auth thật và 1 test mới chạy backup/restore CLI trên DB app đã migration có case/ảnh. Browser desktop/mobile kiểm login/reload/logout qua. Kết quả này không thay nghiệm thu luồng nhóm hoặc TC đầy đủ.
+- Đã soạn kịch bản demo, ma trận QA và danh sách nhận bài ở [THURSDAY_HANDOFF.md](docs/THURSDAY_HANDOFF.md), [TEST_MATRIX.md](docs/TEST_MATRIX.md), [DEMO_FLOW.md](docs/DEMO_FLOW.md).
+- T25 có bản nháp chuẩn bị `M14_Project_Reports/bao-cao-M14-10-12-2026.md` cạnh repo và evidence riêng. Chưa nộp, chưa Tùng review, không ghi kết quả tương lai.
+- Chờ Hòa UI thật T08/T14/T19; Tùng review/export nối DB/route T10/T18 và ba link CVAT T07; Vũ reuse/metrics/dashboard T20/T21. Minh T09/T17 đã có; cần phối hợp seed và review chéo theo phân công dự kiến.
+- Văn không triển khai thay các module còn chờ; chưa ghi T15/T22/T25 hoặc TC01–TC12 Done và chưa chia lại việc giai đoạn sau.
+
+## Cập nhật 09/12/2026 — nối T10/T18
+
+- Tùng đã thêm repository SQLite và route review/history/resubmit, export Markdown/PDF trên nhánh `tung`; dùng auth/cookie/CSRF chung, `/api/health` báo `reviews`/`exports` true. Suite **227 passed, 71 subtests**; PR chờ review.
+- Chưa ghi T10/T18 Done: còn evidence TC04/TC05/TC07 trên UI/máy nhóm, mẫu export, xác nhận reviewer và ba link CVAT T07.
+
 ## Tuần 3 · 14–20/12/2026 — Reuse, pilot và bàn giao
 
 - **Trần Anh Văn:** [T31](CONG_VIEC.md#t31), [T33](CONG_VIEC.md#t33).
-- **Nguyễn Huy Thiên Hòa:** [T21](CONG_VIEC.md#t21), [T27](CONG_VIEC.md#t27).
-- **Đinh Hữu Minh:** [T20](CONG_VIEC.md#t20), [T28](CONG_VIEC.md#t28).
-- **Tạ Xuân Anh Vũ:** [T26](CONG_VIEC.md#t26), [T29](CONG_VIEC.md#t29).
+- **Nguyễn Huy Thiên Hòa:** [T27](CONG_VIEC.md#t27).
+- **Đinh Hữu Minh:** [T28](CONG_VIEC.md#t28).
+- **Tạ Xuân Anh Vũ:** [T20](CONG_VIEC.md#t20), [T21](CONG_VIEC.md#t21), [T26](CONG_VIEC.md#t26), [T29](CONG_VIEC.md#t29).
 - **Nguyễn Thế Tùng:** [T30](CONG_VIEC.md#t30), [T32](CONG_VIEC.md#t32).
 
 Thứ tự và điều kiện kiểm tra:
 
-1. Minh hoàn tất T20 đầu tuần: reuse không tính trùng, truy vết task ảnh hưởng và API metrics từ log thật.
-2. Hòa làm T21 sau T20; Vũ chạy pilot T26 khi T20/T23/T24 đủ điều kiện. Dashboard đối chiếu được mẫu số; khi chưa có dữ liệu ghi chưa đo.
+1. Vũ hoàn tất T20 đầu tuần: reuse không tính trùng, truy vết task ảnh hưởng và API metrics từ log thật.
+2. Vũ làm T21 sau T20; Vũ chạy pilot T26 khi T20/T23/T24 đủ điều kiện. Dashboard đối chiếu được mẫu số; khi chưa có dữ liệu ghi chưa đo.
 3. T26 triển khai đầu/giữa tuần để còn thời gian T27/T28 sửa lỗi và T29 phân tích; giữ raw log, không sửa gold theo kết quả.
 4. T30 chạy lại TC01–TC12 sau T20/T21/T27/T28, bao gồm reuse và metrics. Evidence/ngày kiểm đầy đủ; lỗi chặn đã đóng.
 5. T31 chuẩn bị kịch bản demo và tài liệu riêng; T32 kiểm clone sạch trên máy khác, cập nhật hướng dẫn chạy và quay video dự phòng.
@@ -56,14 +81,6 @@ Thứ tự và điều kiện kiểm tra:
 
 ## Công suất và quy tắc chốt mốc
 
-| Thành viên | Tuần 1 | Tuần 2 | Tuần 3 | Tổng giờ task |
-|---|---:|---:|---:|---:|
-| Trần Anh Văn | 6 | 2 | 6 | 14 |
-| Nguyễn Huy Thiên Hòa | 10 | 12 | 10 | 32 |
-| Đinh Hữu Minh | 10 | 12 | 10 | 32 |
-| Tạ Xuân Anh Vũ | 10 | 12 | 10 | 32 |
-| Nguyễn Thế Tùng | 11 | 12 | 9 | 32 |
-
-Bốn thành viên triển khai đều 32 giờ dự kiến, tối đa 12 giờ/tuần; Văn bao quát điều phối và review ngoài 14 giờ task trực tiếp. Đây là giả định cần thành viên xác nhận tại tab Nhan su. Khi có vướng hoặc thiếu công suất, cập nhật issue/Google Sheets và thống nhất điều chỉnh trước khi đổi cam kết.
+Chưa ước lượng lại công suất hoặc phân công thêm giai đoạn sau. Giữ giờ task gốc ở CONG_VIEC.md; không dùng tổng giờ tính trong các đợt chia lại đã rút lại làm cam kết của thành viên.
 
 Chỉ tính hoàn thành khi đạt tiêu chí task, reviewer khác owner xác nhận, có evidence/PR và ngày hoàn thành thực tế. Báo cáo và bản nộp mentor lưu riêng ngoài repo main.

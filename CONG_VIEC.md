@@ -12,13 +12,17 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 
 Đề xuất công nghệ: FastAPI/Python + SQLite ở backend, HTML/CSS/JavaScript thuần ở frontend. Khi T05 chốt phương án khác, cập nhật các đường dẫn trước khi bắt đầu code. Báo cáo, slide, video và log có dữ liệu cá nhân lưu ở nơi riêng; `work/` chỉ là file tạm trên máy, không được Git theo dõi.
 
+## Chuẩn bị phần việc của Văn trước 12:00 ngày 06/12
+
+Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `van`, chưa push; T13 đang chờ đầu vào T12, chưa có báo cáo kết quả mốc hoàn chỉnh. Xem [bộ bàn giao tuần 1](docs/WEEK1_HANDOFF.md): phạm vi T01 ở GUIDE.md, xác nhận T03 ở TEAM.md, báo cáo T02/T13 giữ ngoài repo. T04/T06/T07/T11/T12 là các đầu vào Văn review, không đổi owner sang Văn. Chỉ chốt Done sau evidence và review thực tế; không dùng prototype thay T12.
+
 ## Danh sách task
 
-- **Trần Anh Văn:** [T01](#t01), [T02](#t02), [T03](#t03), [T13](#t13), [T25](#t25), [T31](#t31), [T33](#t33).
-- **Nguyễn Huy Thiên Hòa:** [T04](#t04), [T08](#t08), [T14](#t14), [T19](#t19), [T21](#t21), [T27](#t27).
-- **Đinh Hữu Minh:** [T05](#t05), [T09](#t09), [T15](#t15), [T17](#t17), [T20](#t20), [T28](#t28).
-- **Tạ Xuân Anh Vũ:** [T06](#t06), [T11](#t11), [T16](#t16), [T23](#t23), [T24](#t24), [T26](#t26), [T29](#t29).
-- **Nguyễn Thế Tùng:** [T07](#t07), [T10](#t10), [T12](#t12), [T18](#t18), [T22](#t22), [T30](#t30), [T32](#t32).
+- **Trần Anh Văn:** [T01](#t01), [T02](#t02), [T03](#t03), [T13](#t13), [T15](#t15), [T22](#t22), [T25](#t25), [T31](#t31), [T33](#t33).
+- **Nguyễn Huy Thiên Hòa:** [T04](#t04), [T08](#t08), [T14](#t14), [T19](#t19), [T27](#t27).
+- **Đinh Hữu Minh:** [T05](#t05), [T09](#t09), [T17](#t17), [T28](#t28).
+- **Tạ Xuân Anh Vũ:** [T06](#t06), [T11](#t11), [T16](#t16), [T20](#t20), [T21](#t21), [T23](#t23), [T24](#t24), [T26](#t26), [T29](#t29).
+- **Nguyễn Thế Tùng:** [T07](#t07), [T10](#t10), [T12](#t12), [T18](#t18), [T30](#t30), [T32](#t32).
 
 <a id="t01"></a>
 
@@ -164,6 +168,10 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 - **Đầu ra bàn giao:** Script seed, smoke test và kịch bản demo.
 - **Bắt đầu/lưu ý:** Sau T07/T08/T09/T10; Hòa sửa UI, Minh sửa API khi tích hợp.
 
+**Điều phối trước trưa 10/12:** Văn tổ chức tích hợp/QA; giữ owner lịch sử của công cụ/module T12 là Tùng, không nhận làm thay.
+
+**Phân công giữ nguyên:** Theo bảng Văn đã gửi trước trưa thứ Năm 10/12: giữ nguyên phân công đợt này; chưa phân công lại việc giai đoạn sau. Reviewer là dự kiến, chưa ghi nhận xác nhận/duyệt thay thành viên.
+
 <a id="t13"></a>
 
 ## T13 — Tổng hợp báo cáo mốc 06/12
@@ -192,13 +200,15 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 
 ## T15 — Phân quyền ở backend
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Đinh Hữu Minh.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T09,T10.
-- **File cần tạo/sửa:** `src/backend/auth.py`; `src/backend/routes/auth.py`; `src/backend/app.py`; `tests/test_permissions.py`.
+- **File cần tạo/sửa:** `src/backend/services/auth_service.py`; `src/backend/services/auth_workflow.py`; `src/backend/routes/auth.py`; adapter DB/session; `src/backend/app.py`; `tests/test_permissions.py`.
 - **Thực hiện:** Làm đăng nhập, role phía server và ràng buộc quyền tại API; lấy identity từ xác thực, không tin role client.
 - **Tiêu chí hoàn thành:** Annotator gọi trực tiếp API duyệt nhận từ chối; reviewer đúng quyền duyệt được; tài khoản chưa đăng nhập bị chặn. TC04.
 - **Đầu ra bàn giao:** Auth, ma trận quyền và test trực tiếp API.
-- **Bắt đầu/lưu ý:** Sau T09/T10; Minh sở hữu auth.py; không dùng role chọn trên UI làm quyền.
+- **Bắt đầu/lưu ý:** Văn hoàn thiện auth dựa trên code Tùng, bàn giao tại docs/AUTH_HANDOFF.md (PR #12). Tùng giữ review/export. Chưa nghiệm thu luồng UI/review/export thật.
+
+**Phân công giữ nguyên:** Theo bảng Văn đã gửi trước trưa thứ Năm 10/12: giữ nguyên phân công đợt này; chưa phân công lại việc giai đoạn sau. Reviewer là dự kiến, chưa ghi nhận xác nhận/duyệt thay thành viên.
 
 <a id="t16"></a>
 
@@ -252,7 +262,7 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 
 ## T20 — Ghi reuse và liên kết task
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Nguyễn Thế Tùng.
 - **Kế hoạch:** tuần 3, 5 giờ dự kiến. **Phụ thuộc:** T17.
 - **File cần tạo/sửa:** `src/backend/routes/reuse.py`; `src/backend/routes/metrics.py`; `src/backend/services/reuse_service.py`; `tests/test_reuse.py`; `tests/test_metrics.py`.
 - **Thực hiện:** Ghi người/task/revision; chống ghi trùng; truy task bị ảnh hưởng khi revision thay thế; cung cấp số liệu thật cho dashboard.
@@ -260,29 +270,35 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 - **Đầu ra bàn giao:** Reuse/metrics API và test log mẫu.
 - **Bắt đầu/lưu ý:** Tuần 3, làm đầu tuần trước T21/T26; API reuse/metrics hoàn tất rồi mới chạy pilot chính thức.
 
+**Phân công giữ nguyên:** Theo bảng Văn đã gửi trước trưa thứ Năm 10/12: giữ nguyên phân công đợt này; chưa phân công lại việc giai đoạn sau. Reviewer là dự kiến, chưa ghi nhận xác nhận/duyệt thay thành viên.
+
 <a id="t21"></a>
 
 ## T21 — Dashboard số liệu vận hành
 
-- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Tạ Xuân Anh Vũ.
+- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Nguyễn Huy Thiên Hòa.
 - **Kế hoạch:** tuần 3, 5 giờ dự kiến. **Phụ thuộc:** T20.
 - **File cần tạo/sửa:** `src/frontend/js/dashboard.js`; `src/frontend/index.html`; `docs/METRICS.md`.
 - **Thực hiện:** Hiển thị số case, thời gian xử lý và lượt reuse từ API metrics; ghi định nghĩa và mẫu số.
 - **Tiêu chí hoàn thành:** Đối chiếu đúng 5 sự kiện test; không hardcode số liệu; không có log hiển thị chưa đo. TC10.
 - **Đầu ra bàn giao:** Dashboard có truy vết định nghĩa chỉ số.
-- **Bắt đầu/lưu ý:** Tuần 3, sau T20; Hòa tuần 2 tập trung tìm kiếm và lịch sử guideline.
+- **Bắt đầu/lưu ý:** Giữ Vũ thực hiện sau API T20 theo bảng đã gửi; nhãn tuần/giờ là ước lượng gốc, chưa chia lại kế hoạch sau mốc hiện tại.
+
+**Phân công giữ nguyên:** Theo bảng Văn đã gửi trước trưa thứ Năm 10/12: giữ nguyên phân công đợt này; chưa phân công lại việc giai đoạn sau. Reviewer là dự kiến, chưa ghi nhận xác nhận/duyệt thay thành viên.
 
 <a id="t22"></a>
 
 ## T22 — Kiểm thử quyền, version và export
 
-- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
+- **Owner:** Trần Anh Văn. **Reviewer:** Đinh Hữu Minh.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T15,T18,T19.
 - **File cần tạo/sửa:** `tests/test_permissions.py`; `tests/test_versions.py`; `tests/test_exports.py`; `tests/test_reuse.py`; `docs/TEST_MATRIX.md`; `scripts/backup_data.py`; `scripts/restore_data.py`; `tests/test_restore.py`.
 - **Thực hiện:** Chạy quyền/version/export và backup/restore cho beta; ghi lỗi thành issue. Hòa kiểm export do Tùng viết. Viết scripts/backup_data.py và scripts/restore_data.py cho TC11; reuse/metrics kiểm ở T30 tuần 3.
 - **Tiêu chí hoàn thành:** TC04/TC06/TC07/TC11 có kết quả thật và evidence; lỗi chặn beta được xử lý. TC08/TC09/TC10 để T30 sau khi có T20/T21.
 - **Đầu ra bàn giao:** Test matrix và evidence tại tab Nghiem thu; PR tại tab Cong viec.
 - **Bắt đầu/lưu ý:** Tuần 2; 5h ước lượng cho kiểm tra beta, backup/restore. Chưa chạy không ghi đạt.
+
+**Bàn giao lại 08/12/2026:** Văn nhận phần thực hiện còn lại theo chỉ đạo trong chat; giữ nguyên công cụ/tài liệu Tùng đã chuẩn bị. Chưa có evidence nghiệm thu, không đánh dấu Done hoặc xác nhận reviewer thay thành viên.
 
 <a id="t23"></a>
 
@@ -403,6 +419,10 @@ Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Con
 - **Tiêu chí hoàn thành:** Người khác chạy từ clone sạch bằng lệnh đã ghi; không cần file riêng trên máy tác giả; video mở được.
 - **Đầu ra bàn giao:** PR hướng dẫn đã kiểm + link video riêng.
 - **Bắt đầu/lưu ý:** Sau T30; 4h cho clone sạch, kiểm hướng dẫn và quay video. Không tự ghi đạt khi máy khác chưa chạy.
+
+**Giữ phân công cũ:** chưa chuyển T32 cho Văn; việc sau mốc hiện tại sẽ tính khi làm xong đợt này.
+
+**Phân công giữ nguyên:** Theo bảng Văn đã gửi trước trưa thứ Năm 10/12: giữ nguyên phân công đợt này; chưa phân công lại việc giai đoạn sau. Reviewer là dự kiến, chưa ghi nhận xác nhận/duyệt thay thành viên.
 
 <a id="t33"></a>
 
