@@ -197,5 +197,79 @@
     },
   };
 
+  global.M14Reuse = {
+    open({ release_item_id, revision_id, label, default_cvat_url = "" }) {
+      const modal = document.getElementById("reuse-modal");
+      const labelEl = document.getElementById("reuse-case-label");
+      const errEl = document.getElementById("reuse-error");
+      const form = document.getElementById("reuse-form");
+      const taskInput = document.getElementById("reuse-task-key");
+      const sceneInput = document.getElementById("reuse-scene-key");
+      const urlInput = document.getElementById("reuse-cvat-url");
+      const noteInput = document.getElementById("reuse-note");
+      const cancelBtn = document.getElementById("reuse-cancel");
+      const backdrop = document.getElementById("reuse-backdrop");
+      const submitBtn = document.getElementById("reuse-submit");
+      if (!modal || !form) return;
+
+      labelEl.textContent = label || "";
+      errEl.style.display = "none";
+      taskInput.value = "";
+      sceneInput.value = "";
+      urlInput.value = default_cvat_url || "";
+      noteInput.value = "";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Ghi nhận Reuse";
+      modal.classList.remove("hidden");
+
+      function close() {
+        modal.classList.add("hidden");
+        form.removeEventListener("submit", onSubmit);
+        cancelBtn.removeEventListener("click", close);
+        backdrop.removeEventListener("click", close);
+      }
+
+      async function onSubmit(e) {
+        e.preventDefault();
+        errEl.style.display = "none";
+        const target_task_key = taskInput.value.trim();
+        const scene_key = sceneInput.value.trim();
+        const target_cvat_url = urlInput.value.trim() || null;
+        const application_note = noteInput.value.trim();
+
+        if (!target_task_key || !scene_key || !application_note) {
+          errEl.textContent = "Vui lòng điền đủ Mã task CVAT, Mã cảnh và Ghi chú áp dụng.";
+          errEl.style.display = "block";
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Đang ghi...";
+        try {
+          await global.M14Api.recordReuseEvent({
+            release_item_id: Number(release_item_id),
+            revision_id: Number(revision_id),
+            target_task_key,
+            target_cvat_url,
+            scene_key,
+            application_note,
+          });
+          global.M14Toast?.show("Đã ghi nhận áp dụng quyết định (Reuse) thành công!", "success");
+          close();
+        } catch (err) {
+          errEl.textContent = err.message || "Không thể ghi nhận reuse.";
+          errEl.style.display = "block";
+          global.M14Toast?.show(errEl.textContent, "error");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Ghi nhận Reuse";
+        }
+      }
+
+      form.addEventListener("submit", onSubmit);
+      cancelBtn.addEventListener("click", close);
+      backdrop.addEventListener("click", close);
+    },
+  };
+
   document.addEventListener("DOMContentLoaded", init);
 })(window);

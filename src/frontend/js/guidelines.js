@@ -93,28 +93,60 @@
 
         <div class="case-list">
           ${(snapshot.items || [])
-            .map(
-              (item) => `
+            .map((item) => {
+              const frozenCase = item.snapshot?.case || item;
+              const decision = item.snapshot?.decision || item;
+              const caseCode = frozenCase.case_code || `CASE-${item.case_id}`;
+              const title = frozenCase.title || "";
+              const revNo = decision.revision_no || item.revision_id;
+              return `
             <div class="card">
               <div class="case-card-top">
                 <h2 class="case-card-title">
                   <a href="#/cases/${encodeURIComponent(item.case_id)}" style="color:inherit;text-decoration:none;">
-                    ${escapeHtml(item.case_code || `CASE-${item.case_id}`)} · ${escapeHtml(item.title)}
+                    ${escapeHtml(caseCode)} · ${escapeHtml(title)}
                   </a>
                 </h2>
-                <span class="tag-chip">Rev #${escapeHtml(item.revision_no || item.decision_revision_id)}</span>
+                <span class="tag-chip">Rev #${escapeHtml(revNo)}</span>
               </div>
-              <p style="margin:10px 0 6px;"><strong>Quyết định:</strong> ${escapeHtml(item.decision_text)}</p>
-              <p style="margin:0 0 10px; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(item.rationale)}</p>
+              <p style="margin:10px 0 6px;"><strong>Quyết định:</strong> ${escapeHtml(decision.decision_text || "")}</p>
+              <p style="margin:0 0 10px; color:var(--text-muted);"><strong>Lý do:</strong> ${escapeHtml(decision.rationale || "")}</p>
+              ${
+                isPublished
+                  ? `<div style="margin-top:10px;">
+                      <button
+                        type="button"
+                        class="btn btn-primary btn-sm btn-guideline-reuse"
+                        data-release-item-id="${escapeHtml(item.id)}"
+                        data-revision-id="${escapeHtml(item.revision_id)}"
+                        data-label="${escapeHtml(`${caseCode} · ${title}`)}"
+                        data-cvat-url="${escapeHtml(frozenCase.cvat_url || "")}"
+                      >
+                        Áp dụng quyết định (Ghi reuse)
+                      </button>
+                    </div>`
+                  : ""
+              }
             </div>
-          `
-            )
+          `;
+            })
             .join("")}
         </div>
       `;
 
       container.querySelector("#release-select")?.addEventListener("change", (e) => {
         renderGuidelines(container, e.target.value);
+      });
+
+      container.querySelectorAll(".btn-guideline-reuse").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          global.M14Reuse?.open({
+            release_item_id: btn.dataset.releaseItemId,
+            revision_id: btn.dataset.revisionId,
+            label: btn.dataset.label,
+            default_cvat_url: btn.dataset.cvatUrl || "",
+          });
+        });
       });
     } catch (err) {
       if (err.needsLogin) {

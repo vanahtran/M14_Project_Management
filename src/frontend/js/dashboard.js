@@ -141,7 +141,7 @@
       <section class="card" style="padding:20px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
           <div>
-            <h1 style="margin:0 0 4px;">Dashboard số liệu vận hành (T21)</h1>
+            <h1 style="margin:0 0 4px;">Dashboard số liệu vận hành</h1>
             <p style="margin:0;color:#64748b;font-size:14px;">Theo dõi số case, thời gian xử lý và lượt tái sử dụng quyết định từ API thật.</p>
           </div>
           <a href="#/cases" class="btn btn-ghost">← Về Kho Case</a>

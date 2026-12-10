@@ -54,6 +54,38 @@
     </div>
   </div>
 
+  <!-- Reuse Event Modal -->
+  <div id="reuse-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="reuse-modal-title">
+    <div class="modal-backdrop" id="reuse-backdrop"></div>
+    <div class="modal-content confirm-modal-box" style="max-width:500px;">
+      <h3 id="reuse-modal-title">Áp dụng quyết định (Ghi reuse)</h3>
+      <p id="reuse-case-label" class="helper-text" style="margin-bottom:12px;"></p>
+      <div id="reuse-error" class="alert-error" style="display:none;"></div>
+      <form id="reuse-form">
+        <div class="form-group">
+          <label for="reuse-task-key">Mã task CVAT (target_task_key) <span class="required">*</span></label>
+          <input type="text" id="reuse-task-key" maxlength="200" placeholder="Vd: cvat-task-12-job-45" required />
+        </div>
+        <div class="form-group">
+          <label for="reuse-scene-key">Mã cảnh / frame (scene_key) <span class="required">*</span></label>
+          <input type="text" id="reuse-scene-key" maxlength="120" placeholder="Vd: scene-urban-185" required />
+        </div>
+        <div class="form-group">
+          <label for="reuse-cvat-url">Link CVAT đang gán nhãn (tùy chọn)</label>
+          <input type="url" id="reuse-cvat-url" maxlength="2048" placeholder="https://app.cvat.ai/tasks/12/jobs/45?frame=185" />
+        </div>
+        <div class="form-group">
+          <label for="reuse-note">Ghi chú áp dụng (application_note) <span class="required">*</span></label>
+          <textarea id="reuse-note" rows="2" maxlength="2000" placeholder="Mô tả ngắn cách đã áp dụng quyết định..." required></textarea>
+        </div>
+        <div class="confirm-modal-actions">
+          <button type="button" id="reuse-cancel" class="btn btn-secondary">Hủy</button>
+          <button type="submit" id="reuse-submit" class="btn btn-primary">Ghi nhận Reuse</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Image Zoom Modal -->
   <div id="image-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
     <div class="modal-backdrop" id="modal-backdrop"></div>
