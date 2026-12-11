@@ -1,5 +1,11 @@
 # M14 — Guideline Decision Log App · Các mốc triển khai
 
+## Cập nhật 11/12/2026 — Văn rà và chuẩn bị kết thúc dự án
+
+Nhánh `van` đã cập nhật `product` tại `cf9d907`. Toàn suite sau sửa fixture DOM cho nút reuse mới: **341 passed, 71 subtests passed**; health/OpenAPI trên DB QA migration `0003_t20` xác nhận module đã đăng ký. Seed dry-run 30 case/30 ảnh, 0 lỗi, 30 CVAT pending. Đây là tự kiểm kỹ thuật của Codex, không thay approval/nghiệm thu nhóm.
+
+Đã cập nhật [demo T31](docs/DEMO_FLOW.md), lập [release checklist T33](docs/RELEASE_CHECKLIST.md), ghi [review đầu vào của Văn](docs/VAN_CLOSEOUT_REVIEW.md), báo cáo hồi cứu T13 và bản chuẩn bị T25/T31 ở `M14_Project_Reports/` ngoài repo. Chờ xác nhận T03, Minh review T15/T22, ba link CVAT thật, xử lý review dữ liệu/protocol, rehearsal/pilot/raw log và T30/T32. PR #22 đọc tại `99b3956`, chưa merge/approve trong đợt này. Chưa đổi task/TC sang Done, chưa tag/release.
+
 Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Cong viec](https://docs.google.com/spreadsheets/d/1m2G86c2vRVnkY17Z9KEA75iBWuXUWj5J-uHEhPuJTVI/edit?gid=891297318#gid=891297318). Trạng thái, lịch, review và bằng chứng thực tế cập nhật trong Google Sheets; tài liệu repo ghi phạm vi công việc và tiêu chí. Khi đổi phân công, cập nhật bảng chung và các file này trong cùng đợt thay đổi.
 
 **Mốc đang giữ nguyên:** phân công trước trưa thứ Năm 10/12 theo bảng Văn đã gửi ở TEAM.md: Văn auth/tích hợp/QA; Hòa UI T08/T14/T19; Minh T09/T17; Vũ T20/T21 và rà 30 case; Tùng T07/T10/T18. Chưa chia việc giai đoạn sau; các tuần/giờ dưới đây là lịch gốc, không thay bảng mốc hiện hành.

@@ -89,7 +89,9 @@ const window = {M14Api: {
 for (const name of ['history', 'guidelines']) {
   vm.runInNewContext(fs.readFileSync(`src/frontend/js/${name}.js`, 'utf8'), {window});
 }
-const container = () => ({innerHTML: '', querySelector: () => null});
+const container = () => ({
+  innerHTML: '', querySelector: () => null, querySelectorAll: () => [],
+});
 (async () => {
   const h = container(), g = container();
   await window.M14History.renderHistory(h, String(p.case.id));

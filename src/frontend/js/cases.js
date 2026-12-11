@@ -432,7 +432,14 @@
                       <p style="margin:0 0 8px;"><strong>Kết luận:</strong> ${escapeHtml(c.decision_text)}</p>
                       <p style="margin:0 0 8px;"><strong>Lý do:</strong> ${escapeHtml(c.decision_rationale)}</p>
                       <p class="helper-text" style="margin:0;">Reviewer: ${escapeHtml(c.reviewed_by_name)} · ${formatDate(c.reviewed_at)}</p>
-                    </div>`
+                    </div>
+                    ${
+                      c.effective_decision?.release_item_id && c.effective_decision?.id
+                        ? `<div style="margin-top:12px;">
+                            <button type="button" id="btn-record-reuse" class="btn btn-primary">Áp dụng quyết định (Ghi reuse)</button>
+                          </div>`
+                        : `<p class="helper-text" style="margin:10px 0 0;">Chờ phát hành release để ghi nhận áp dụng (reuse).</p>`
+                    }`
                   : `<div class="pending-box">
                       <p style="margin:0;">Chưa có quyết định duyệt chính thức (Trạng thái: <strong>${escapeHtml(c.status)}</strong>).</p>
                     </div>`
@@ -444,7 +451,7 @@
                 ? `<div class="card">
                     <div class="case-card-top" style="margin-bottom:10px;">
                       <h2 class="section-title" style="margin:0;">
-                        ${c.status === "resolved" ? "Cập nhật quyết định (T10)" : "Review quyết định (T10)"}
+                        ${c.status === "resolved" ? "Cập nhật quyết định" : "Review quyết định"}
                       </h2>
                       ${
                         c.status === "resolved"
@@ -510,6 +517,15 @@
       });
 
       const toggleUpdateBtn = container.querySelector("#btn-toggle-update-review");
+      const reuseBtn = container.querySelector("#btn-record-reuse");
+      reuseBtn?.addEventListener("click", () => {
+        global.M14Reuse?.open({
+          release_item_id: c.effective_decision.release_item_id,
+          revision_id: c.effective_decision.id,
+          label: `${c.display_id} · ${c.title}`,
+          default_cvat_url: c.cvat_url || "",
+        });
+      });
       const cancelUpdateBtn = container.querySelector("#btn-cancel-update-review");
       const reviewWrapper = container.querySelector("#review-form-wrapper");
 

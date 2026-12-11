@@ -41,13 +41,13 @@ Tất cả ảnh mẫu trong `data/images/` và `data/pilot/images/` đều đư
 
 | STT | File ảnh | Tác giả | Giấy phép | Nguồn gốc (Wikimedia Commons) |
 |---:|---|---|---|---|
-| 1 | `pilot_q_01.jpg` | Infrogmation | CC BY-SA 4.0 | [Link](https://commons.wikimedia.org/wiki/File:Carrollton_%26_Oak_intersection,_New_Orleans_4_June_2025_-_Bus_stop.jpg) |
-| 2 | `pilot_q_02.jpg` | Michael Rivera | CC BY 4.0 | [Link](https://commons.wikimedia.org/wiki/File:EB_Beaver_Street_US90_at_Eaverson_Street_Intersection,_Jacksonville_dashcam.jpg) |
+| 1 | pilot_q_01.jpg | Anon13131313 | CC0 | [Link](https://commons.wikimedia.org/wiki/File:Pedestrian_crossing_sign_in_Kyiv_at_Olesia_Honchara_Street.jpg) |
+| 2 | pilot_q_02.jpg | Feliciano Guimarães from Guimarães, Portugal | CC BY 2.0 | [Link](https://commons.wikimedia.org/wiki/File:Two_females_riding_Kymco_scooter_in_Marrakech_(4593194590).jpg) |
 | 3 | `pilot_q_03.jpg` | 4300streetcar | CC BY 4.0 | [Link](https://commons.wikimedia.org/wiki/File:MBTA_route_91_bus_at_Massachusetts_Avenue_intersection_November_2026.jpg) |
 | 4 | `pilot_q_04.jpg` | Michael Rivera | CC BY 4.0 | [Link](https://commons.wikimedia.org/wiki/File:NB_BUS_US129-441_BUS_GA24_at_West_Marion_Street_Intersection,_Eatonton_dashcam.jpg) |
 | 5 | `pilot_q_05.jpg` | Yoichi Okamoto | Public domain | [Link](https://commons.wikimedia.org/wiki/File:TRAFFIC_COP_HEMMED_IN_BY_HOMEBOUND_TRAFFIC_AT_INTERSECTION_OF_16TH_AND_K_STREET_NW_-_NARA_-_546639.jpg) |
-| 6 | `pilot_q_06.jpg` | Dan McCoy | Public domain | [Link](https://commons.wikimedia.org/wiki/File:TRAFFIC_IN_THE_HERALD_SQUARE_AREA_OF_MIDTOWN_MANHATTAN_NEAR_INTERSECTION_OF_34TH_STREET_AND_BROADWAY._NOTE_HIGH..._-_NARA_-_549899.jpg) |
-| 7 | `pilot_q_07.jpg` | DanTD | CC0 | [Link](https://commons.wikimedia.org/wiki/File:EB_I-10_Suwannee_Co_Rest_Area;_Car_Parking_Space.jpg) |
+| 6 | pilot_q_06.jpg | PattayaPatrol | CC BY-SA 4.0 | [Link](https://commons.wikimedia.org/wiki/File:DFC_4550_Night_traffic_outside_Terminal_21_Pattaya_lights_and_signs_glowing_along_Nong_Pla_Lai_road.jpg) |
+| 7 | pilot_q_07.jpg | PattayaPatrol | CC BY-SA 4.0 | [Link](https://commons.wikimedia.org/wiki/File:DSC_7860_A_busy_nighttime_street_scene_with_motorbikes_weaving_through_traffic_and_a_small_trailer_selling_colorful_clothing_illuminated_by_bright_shop_signs_and_headlights.jpg) |
 | 8 | `pilot_q_08.jpg` | Tdorante10 | CC BY-SA 4.0 | [Link](https://commons.wikimedia.org/wiki/File:Jacob_Riis_Park_td_(2018-08-12)_127_-_Parking_Lot.jpg) |
 | 9 | `pilot_q_09.jpg` | Tdorante10 | CC BY-SA 4.0 | [Link](https://commons.wikimedia.org/wiki/File:Jacob_Riis_Park_td_(2018-08-12)_136_-_Parking_Lot.jpg) |
 | 10 | `pilot_q_10.jpg` | DanTD | CC BY-SA 4.0 | [Link](https://commons.wikimedia.org/wiki/File:SB_I-95_North_Carolina_Welcome_Center;_2nd_Car_Parking_Lot.jpg) |
