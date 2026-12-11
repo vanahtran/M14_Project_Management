@@ -1,5 +1,7 @@
 # Hướng dẫn dự án M14
 
+**Trạng thái 11/12/2026:** app đã đăng ký auth/case/review/release/export/reuse/metrics với migration `0003_t20`; các đoạn T05/T09/T17 bên dưới là lịch sử bàn giao. Chạy môi trường riêng theo [AUTH_HANDOFF.md](docs/AUTH_HANDOFF.md), cài dependency [backend](src/backend/README.md), chạy `alembic upgrade head` trước mở app, import theo [SEED_IMPORT.md](docs/SEED_IMPORT.md). App không tự đọc `.env`; phải đặt DATABASE_URL, UPLOAD_DIR, APP_ORIGIN trong shell. [Demo hiện hành](docs/DEMO_FLOW.md) và [release checklist](docs/RELEASE_CHECKLIST.md) ghi điều kiện và phần chưa nghiệm thu.
+
 ## Mục tiêu
 
 Xây dựng web app giúp annotator, reviewer và người quản lý guideline lưu, tra cứu và thống nhất cách xử lý các tình huống khó khi gán nhãn. Mỗi quyết định cần có ảnh minh họa, lý do, người duyệt và phiên bản guideline để truy vết.

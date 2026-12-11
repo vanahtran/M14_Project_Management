@@ -2,6 +2,8 @@
 
 Web app dùng bên cạnh CVAT để lưu, tìm kiếm và duyệt quyết định cho các tình huống khó khi gán nhãn. MVP tập trung vào bounding box người và phương tiện trong ảnh đường phố, theo hướng dữ liệu ADAS.
 
+**Cập nhật 11/12/2026:** `product` đã tích hợp auth, UI/API case, review, release/snapshot, export, reuse và metrics/dashboard; nút reuse mới đã có. Các đoạn bàn giao cũ bên dưới ghi trạng thái lịch sử. Xem [kiểm tra và phần việc Văn](docs/VAN_CLOSEOUT_REVIEW.md), [demo hiện hành](docs/DEMO_FLOW.md) và [điều kiện release](docs/RELEASE_CHECKLIST.md). Chưa có nghiệm thu cuối, pilot thật hoặc xác nhận máy thành viên khác; tích hợp code chưa đồng nghĩa Done.
+
 Cấu trúc theo cách làm quen thuộc của các lab Day07/Day09: đọc hướng dẫn, nhận việc, triển khai, kiểm tra và review. Đã có backend T09 cho case/ảnh/database, T17 cho guideline release/snapshot và các module pre-work của nhóm. Xem [bàn giao T09](docs/T09_HANDOFF.md) để cài/chạy và [bàn giao T17](docs/T17_HANDOFF.md) để ghép phiên bản; còn cần ghép auth của Văn (PR #12), UI của Hòa và review/export của Tùng trước khi demo luồng người dùng đầy đủ. Frontend hiện vẫn có chế độ mock được đánh dấu riêng.
 
 Xem [bàn giao phần Văn trước trưa thứ Năm](docs/THURSDAY_HANDOFF.md) để biết phần đã kiểm và đầu vào đang chờ; [auth](docs/AUTH_HANDOFF.md) có cách chạy trang đăng nhập riêng.
