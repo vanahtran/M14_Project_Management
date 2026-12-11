@@ -39,3 +39,9 @@ Từ gốc repo, Python venv cài requirements-dev, Node có sẵn; đặt PYTHO
 Evidence riêng ngoài repo: `M14_Project_Reports/evidence/2026-12-11/minh-t28-rehearsal/` gồm full-suite.txt và junit.xml. Không đẩy DB/password/cookie/gold vào repo, không đánh dấu T26/T29 có kết quả người dùng từ các test này.
 
 Kết quả sau sửa: **342 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx; skip là quyền tạo symlink trên Windows. Hai test diễn tập đều qua; Ruff file test/service và diff check qua. Auth/review/export không có diff. Hash DB được bảo vệ khớp evidence trước. T28-R01 được sửa và retest, không phát hiện lỗi mới khác được xác nhận trong phạm vi suite; tự review kỹ thuật đủ để bàn giao bản sửa, không thay các nghiệm thu người dùng còn chờ.
+
+## Tự review lại 12/12
+
+Head kiểm `554ce40`; toàn suite chạy lại **342 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx. TC05/TC11 tái xuất JSON và log/JUnit riêng tại evidence/2026-12-12/minh-pr24-recheck; summary đã lọc ở docs/evidence/minh-pr24/recheck-20261212.json. Không có lỗi mới xác nhận được trong phạm vi test; không cần thêm thay đổi code sản phẩm. DB được bảo vệ vẫn khớp hash trước.
+
+Giới hạn luồng pilot: M14Reuse trong app.js hiện POST task/scene/note nhưng không có attempt_id. Vì vậy thao tác UI trên case demo/operational không được diễn giải thành event pilot; bản sửa scene chỉ áp dụng khi caller cung cấp attempt hợp lệ qua API. Trước T26 thật, Vũ/Hòa cần chốt cơ chế ghi/nhập attempt được điều phối và liên kết UI/API. Không tắt kiểm scene hoặc tự nâng data_kind để tránh giới hạn này. Đây là đầu vào tích hợp pilot còn chờ, không phải lỗi mới được gán đã sửa trong T28-R01.

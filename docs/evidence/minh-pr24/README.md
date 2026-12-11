@@ -1,5 +1,7 @@
 # Evidence nhận review PR #24
 
+**Mốc hiện hành:** xem `recheck-20261212.json` cho lượt kiểm lại sau T28 và commit đã kiểm. Các số 76/340 bên dưới được giữ làm lịch sử nhận review TC05/TC11; không phải kết quả toàn suite mới nhất. T28-R01 đã được sửa/test theo [biên bản diễn tập](../../T28_TECHNICAL_REHEARSAL.md); chỉ còn chờ các lỗi mới/nhận xét từ pilot thật.
+
 Ngày 11/12/2026, Codex chạy theo yêu cầu Minh; không phải approval của Hòa/Tùng/Văn. Product cơ sở c60592f, head trước bổ sung b0685f4. Chỉ thêm ghi JSON tùy chọn trong test TC05; không thay code backend/UI sản phẩm.
 
 - `run-summary.json`: commit, phạm vi, kết quả và giới hạn.

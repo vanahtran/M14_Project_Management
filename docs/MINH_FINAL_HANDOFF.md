@@ -1,5 +1,7 @@
 # Minh — bàn giao phần hiện hành
 
+**Cập nhật 12/12:** thông tin bên dưới ghi mốc demo ban đầu. Bản kiểm mới nhất trên PR #24 và trạng thái sẵn sàng bàn giao xem [MINH_REVIEW_20261211.md](MINH_REVIEW_20261211.md) và [T28_TECHNICAL_REHEARSAL.md](T28_TECHNICAL_REHEARSAL.md). T28-R01 từ diễn tập kỹ thuật đã sửa và có hồi quy; tiếp tục chờ phát sinh từ pilot thật, không còn mô tả toàn bộ T28 là chưa có đầu vào. Codex đã tự rà các phạm vi Văn/Hòa/Tùng theo yêu cầu Minh, không ghi thay approval của tài khoản thành viên.
+
 Đối chiếu product f89eab1 ngày 10/12/2026. PR #19 đã merge; nhánh minh đồng bộ product, gồm UI/API của Hòa và QA mới của Văn. Không thực hiện merge PR trong lần bàn giao này.
 
 ## Đã thực hiện

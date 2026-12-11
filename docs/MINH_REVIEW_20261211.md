@@ -57,6 +57,8 @@ Kết quả chạy lại: **340 passed, 1 skipped, 71 subtests passed**; một c
 
 ## T28 và phần chưa thể chốt
 
+**Cập nhật tự review 12/12:** sau mốc biên bản gốc, Minh yêu cầu diễn tập thay phần Vũ và tự review phạm vi Văn/Hòa/Tùng. Đã tái hiện/sửa T28-R01: reuse không được liên kết attempt của scene khác; hồi quy kiểm 422/không ghi audit/event/không tăng reuse, control đúng scene 201 → 200 dedupe → 409 metadata conflict và CSRF 403. Xem [phiếu lỗi và kết quả](T28_TECHNICAL_REHEARSAL.md). Đủ phần code/evidence để bàn giao bản sửa kỹ thuật; không tuyên bố đã hoàn thành T26/T29 người thật, T30/T32/máy nhóm hoặc approval của thành viên. Đoạn chờ đầu vào dưới đây là trạng thái trước diễn tập, chỉ còn áp dụng cho lỗi mới từ pilot thật.
+
 Repo hiện không có GitHub issue hoặc raw log lỗi pilot giao Minh; PR #22 cập nhật câu hỏi/gold/nguồn là chuẩn bị protocol, không phải kết quả T26. T28 chờ lỗi pilot có bước tái hiện, actor/role, expected/actual và commit; khi có mới sửa dữ liệu/quyền và thêm regression, bảo toàn snapshot cũ. Không tạo kết quả pilot hoặc tự đánh dấu T28 Done.
 
 Bản demo 30 case riêng ở schema hiện hành đã bàn giao trong MINH_FINAL_HANDOFF.md; cần Văn xác nhận DB nhóm dùng, Tùng cung cấp CVAT thật và reviewer khác owner duyệt. Không tự duyệt hoặc đổi dữ liệu demo thành pilot để vượt gate. Lần này không sửa Google Sheets, không gửi tin cho thành viên và không tạo approval GitHub thay người.
