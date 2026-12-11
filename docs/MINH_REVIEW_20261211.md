@@ -1,0 +1,37 @@
+# Minh — kiểm và bàn giao theo phân công lead 11/12
+
+Cơ sở `product` c60592f (sau PR #22/#23), nhánh minh đồng bộ không xung đột. Codex thực hiện theo yêu cầu Minh; không thay approval của Hòa/Tùng/Văn và không merge PR trong lần này.
+
+## T09/T17 — Hòa và Tùng nhận review
+
+Các endpoint và payload chuẩn ở API.md; tài liệu gốc T09_HANDOFF.md/T17_HANDOFF.md giữ lịch sử, không dùng trạng thái cũ làm kết luận hiện tại. App tích hợp dùng migration 0003_t20 và auth Văn, review/export Tùng, reuse/metrics Vũ; không đăng ký lại auth/router riêng.
+
+| Cần xác nhận | API / bằng chứng tự động |
+|---|---|
+| Case/ảnh lưu bền sau restart | test_cases.py, test_auth_integration.py: tạo multipart bằng bytes ảnh thật, đọc lại DB/ảnh sau restart |
+| Lọc đúng project/tag/status/release | test_cases.py, test_releases.py, test_release_filter_regressions.py: filter kết hợp, release phải đúng project/scope, draft không lộ annotator |
+| v1 bất biến sau v1.1 | test_releases.py, test_t17_integration.py, test_pr19_ui_integration.py: phát hành bản mới, giữ snapshot/revision cũ; UI render nested DTO thực |
+| Điểm ghép Tùng | review tạo revision cùng transaction/audit; export lấy release ID/snapshot/ảnh cố định, không đọc quyết định live thay bản cũ |
+
+Hòa nhận review T09/UI, Tùng nhận review T17 theo phân công; kết quả bên dưới là tự kiểm, không ghi thay chữ ký của họ.
+
+## Review tích hợp theo ảnh phân công
+
+| Phần | Đã kiểm bằng test trên bản tích hợp |
+|---|---|
+| T08/T19 | JS frontend thật chạy Node với DTO từ API/auth/review/publish thật: danh sách/filter/history, nested snapshot, ảnh và quyền thao tác. Các regression release/project của Văn được chạy lại |
+| T15 | Cookie/session/CSRF/Origin, role lấy DB, expiry/revoke/inactive/forged session, logout/replay, HTTPS cookie và không có user mặc định |
+| TC05 | test_concurrent_reviews_only_one_revision: hai reviewer cùng expected_version, một 201/một 409, DB chỉ một review/revision và row_version tăng một |
+| T22/TC11 | test_t22_restore_integration: tạo r1/r2 → publish v1/v1.1 → backup/verify/check-only/restore vào thư mục tạm; đối chiếu toàn bộ 13 bảng, snapshots/Markdown/bytes ảnh, PDF, current pointer, FK/integrity, auth/quyền/logout và reuse dedupe |
+
+Không chạy migration hoặc restore trên DB đang dùng. DATABASE_URL mặc định của tiến trình test trỏ Temp; fixture tạo DB/ảnh riêng. Evidence riêng ngoài repo: `M14_Project_Reports/evidence/2026-12-11/minh-integrated-review/`, gồm full-suite.txt, junit.xml, restore-result.json, seed-check.json và protected-db.json.
+
+Không có visual retest browser mới trong lần này; evidence UI trực quan của Văn ở T22_BROWSER_QA.md/VAN_CLOSEOUT_REVIEW.md là nguồn đối chiếu, không đổi người thực hiện sang Minh. Kết quả Node/API không thay nghiệm thu thao tác trình duyệt trên máy khác.
+
+Kết quả chạy lại: **340 passed, 1 skipped, 71 subtests passed**; một cảnh báo dependency TestClient/httpx. Ca skip là symlink không được Windows cho tạo; test drive/UNC/traversal và restore thực đều chạy. Không phát hiện lỗi mới cần sửa trong phạm vi đã kiểm. Số 341 của Văn trên môi trường khác gồm ca symlink chạy được; không gộp skipped thành passed.
+
+## T28 và phần chưa thể chốt
+
+Repo hiện không có GitHub issue hoặc raw log lỗi pilot giao Minh; PR #22 cập nhật câu hỏi/gold/nguồn là chuẩn bị protocol, không phải kết quả T26. T28 chờ lỗi pilot có bước tái hiện, actor/role, expected/actual và commit; khi có mới sửa dữ liệu/quyền và thêm regression, bảo toàn snapshot cũ. Không tạo kết quả pilot hoặc tự đánh dấu T28 Done.
+
+Bản demo 30 case riêng ở schema hiện hành đã bàn giao trong MINH_FINAL_HANDOFF.md; cần Văn xác nhận DB nhóm dùng, Tùng cung cấp CVAT thật và reviewer khác owner duyệt. Không tự duyệt hoặc đổi dữ liệu demo thành pilot để vượt gate. Lần này không sửa Google Sheets, không gửi tin cho thành viên và không tạo approval GitHub thay người.

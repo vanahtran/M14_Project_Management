@@ -1,6 +1,7 @@
 # Tài liệu kỹ thuật M14
 
 - [Minh — bàn giao phần hiện hành và demo 30 case](MINH_FINAL_HANDOFF.md).
+- [Minh kiểm T09/T17, UI/auth/TC05/TC11 theo phân công ngày 11/12](MINH_REVIEW_20261211.md).
 
 Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách kết nối CVAT tại đây khi triển khai.
 
