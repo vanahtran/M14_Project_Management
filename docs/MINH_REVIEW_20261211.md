@@ -15,6 +15,31 @@ Các endpoint và payload chuẩn ở API.md; tài liệu gốc T09_HANDOFF.md/T
 
 Hòa nhận review T09/UI, Tùng nhận review T17 theo phân công; kết quả bên dưới là tự kiểm, không ghi thay chữ ký của họ.
 
+### Cách nhận và chạy lại
+
+Checkout commit head PR #24, cài `src/backend/requirements-dev.txt` trong venv. Từ gốc repo trên PowerShell:
+
+```powershell
+$env:PYTHONUTF8 = '1'
+# Giá trị mặc định cách ly; fixture tự tạo SQLite/ảnh tạm.
+$env:DATABASE_URL = 'sqlite:///' + (Join-Path $env:TEMP 'm14-review-unused.db').Replace('\','/')
+$reviewEvidence = Join-Path $env:TEMP 'm14-review-evidence'
+New-Item -ItemType Directory -Force -Path $reviewEvidence | Out-Null
+$env:M14_TC05_EVIDENCE_DIR = $reviewEvidence
+$env:M14_T22_EVIDENCE_DIR = $reviewEvidence
+.\.venv\Scripts\python.exe -X utf8 -m pytest -q tests/test_t10_t18_integration.py::test_concurrent_reviews_only_one_revision tests/test_t22_restore_integration.py tests/test_cases.py tests/test_releases.py tests/test_t17_integration.py tests/test_pr19_ui_integration.py tests/test_release_filter_regressions.py --junitxml="$reviewEvidence/junit.xml"
+```
+
+Node.js cần có để các test UI chạy; kiểm skip trong log, không coi skip là pass. Hai biến evidence ghi JSON tổng hợp, không ghi cookie/password/hash session, database hoặc ảnh test vào repo. Test login sử dụng user fixture, không dùng account nhóm. Sau chạy, bỏ các biến cấu hình khỏi shell riêng nếu tiếp tục chạy app với cấu hình khác.
+
+TC05 kỳ vọng hai response 201/409, case resolved/row_version=2, một review và một revision. TC11 kỳ vọng 13 bảng giống trước login, hai release/hai revision/release items, ảnh cùng SHA256, Markdown giống bytes, PDF thành công, FK rỗng và integrity ok. Xem [evidence đã lọc trong repo](evidence/minh-pr24/README.md); log đầy đủ giữ ngoài repo. Đây là nghiệm thu kỹ thuật tự động, không thay TC trên trình duyệt/máy nhóm.
+
+Checklist nhận review (chưa đánh dấu thay thành viên):
+
+- [ ] Hòa chạy case/restart/filter và UI DTO trên commit được chọn, ghi actual/expected, môi trường và link log.
+- [ ] Tùng chạy v1 → v1.1, kiểm v1 cũ/export cũ và TC05/TC11; xác nhận hoặc ghi lỗi theo task.
+- [ ] Văn xác nhận đường dẫn DB demo nhóm, tổng hợp evidence vào bảng chung và điều phối nghiệm thu; không dùng DB riêng Minh như bằng chứng triển khai máy nhóm.
+
 ## Review tích hợp theo ảnh phân công
 
 | Phần | Đã kiểm bằng test trên bản tích hợp |
