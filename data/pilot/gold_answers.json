@@ -3,53 +3,53 @@
   "answers": {
     "Q_BASE_01": {
       "correct_option": "A",
-      "guideline_ref": "R01, R04",
-      "explanation": "Không gán nhãn hình người trên biển báo giao thông."
+      "guideline_ref": "R04",
+      "explanation": "Không gán nhãn pedestrian cho hình người trên biển báo giao thông."
     },
     "Q_BASE_02": {
       "correct_option": "C",
       "guideline_ref": "R02, V04",
-      "explanation": "1 box motorcycle cho xe và tách riêng từng box rider nếu nhìn rõ từng người."
+      "explanation": "1 box motorcycle cho xe và tách riêng từng box rider cho 2 người ngồi trên xe."
     },
     "Q_BASE_03": {
       "correct_option": "B",
-      "guideline_ref": "V03, Occlusion",
-      "explanation": "Vật cản hẹp cắt ngang thân xe vẫn giữ 1 box bus thống nhất."
+      "guideline_ref": "R01, V01, Truncation",
+      "explanation": "Người qua đường bị nhòe nhẹ vẫn nhận diện rõ nên vẽ pedestrian; ô tô cắt mép phải vẫn vẽ box car sát mép."
     },
     "Q_BASE_04": {
       "correct_option": "B",
-      "guideline_ref": "R01, Truncation",
+      "guideline_ref": "V01, Truncation",
       "explanation": "Đối tượng bị cắt mép ảnh vẫn vẽ box ôm phần nhìn thấy tới đúng mép ảnh."
     },
     "Q_BASE_05": {
       "correct_option": "B",
-      "guideline_ref": "V01, Tight Box",
-      "explanation": "Box car chỉ ôm sát thân xe thực tế, không tính quầng sáng đèn pha."
+      "guideline_ref": "R01, Occlusion",
+      "explanation": "Chỉ vẽ box ôm phần thân nhìn thấy phía trên vật cản, không kéo xuyên qua thân xe che khuất."
     },
     "Q_PILOT_01": {
       "correct_option": "A",
-      "guideline_ref": "R01, R04",
-      "explanation": "Người thật bị nhòe nhẹ vẫn vẽ pedestrian; bỏ qua hình người trên bảng hiệu."
+      "guideline_ref": "R02, V01, Truncation, Tight Box",
+      "explanation": "Shipper ngồi trên xe là rider, vẽ tới mép ảnh; box car/truck không tính quầng sáng đèn pha."
     },
     "Q_PILOT_02": {
       "correct_option": "B",
-      "guideline_ref": "R01, R02, V04",
-      "explanation": "Người ngồi trên yên xe là rider; ba lô đeo trên lưng tính vào box rider."
+      "guideline_ref": "R04, V04",
+      "explanation": "Thùng gắn cố định trên xe tính vào box motorcycle; ma-nơ-canh không phải người thật."
     },
     "Q_PILOT_03": {
       "correct_option": "B",
-      "guideline_ref": "R01, Occlusion",
-      "explanation": "Vật cản mảnh che dọc thân vẫn giữ 1 box pedestrian thống nhất."
+      "guideline_ref": "V01, Occlusion",
+      "explanation": "Trụ cột mảnh che dọc thân xe vẫn giữ 1 box car thống nhất."
     },
     "Q_PILOT_04": {
       "correct_option": "A",
-      "guideline_ref": "V01, Truncation",
-      "explanation": "Cạnh dưới box dừng tại ranh giới vật cản (taplo) che khuất."
+      "guideline_ref": "V06, Occlusion",
+      "explanation": "Không đoán bừa cho các xe bị che khuất >80% ở hàng sau."
     },
     "Q_PILOT_05": {
       "correct_option": "B",
-      "guideline_ref": "R02, V04",
-      "explanation": "Vật dụng gắn cố định trên yên sau xe tính vào box motorcycle."
+      "guideline_ref": "R04, V01, V02",
+      "explanation": "Không gán nhãn biểu tượng sơn trên mặt đường; chỉ gán nhãn phương tiện thật."
     }
   }
 }
