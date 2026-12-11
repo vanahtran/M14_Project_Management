@@ -55,3 +55,11 @@ Người điều phối phải cung cấp attempt đã tồn tại thuộc parti
 Kiểm UI JS thật ở test_reuse_attempt_ui.py: số hợp lệ và null, rỗng/0/âm/thập phân/ký pháp mũ/quá giới hạn, lỗi 404/422 giữ form, mở lại xóa attempt. Kết hợp test_t28_rehearsal.py kiểm cookie/CSRF và backend/mapping/metrics: nhóm 12 test qua. Đây vẫn là kiểm tự động, không là số liệu pilot người dùng hoặc visual/browser retest.
 
 Toàn suite sau thêm attempt UI: **352 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx; skip symlink thiếu quyền Windows. Ruff test mới, Node syntax app.js và diff check qua. Không đổi backend/auth/review/export hoặc DB đang dùng. Evidence riêng `evidence/2026-12-12/minh-pilot-attempt-ui/` có full-suite.txt/JUnit và đối chiếu DB hash.
+
+### Tự review form attempt — xử lý phản hồi chậm
+
+Phát hiện form có thể submit lần nữa khi request còn chờ; sau Hủy → mở case khác → gửi lượt mới, phản hồi success/error của form cũ có thể đóng modal mới hoặc ghi lỗi/bật nút của lượt mới. Hai test Node success/error tái hiện FAIL trước sửa. Bổ sung state pending/active theo mỗi lần mở, dọn handler khi mở lại và bỏ qua callback của form đã đóng; không chặn hoặc thay đổi kết quả request đã gửi ở server. Đóng modal không có nghĩa hủy event ở backend; retry vẫn dùng khóa task/revision theo hợp đồng.
+
+Sau sửa nhóm form attempt/backend rehearsal đạt **14 passed**. Test mới xác nhận chỉ một request khi gọi submit hai lần, modal lượt mới vẫn mở/pending, lỗi cũ không xuất hiện. Không đổi API/auth/review/export; kiểm bằng JS thật trong Node, chưa có visual retest browser hoặc người tham gia thật.
+
+Toàn suite tự review sau sửa: **354 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx; ca skip symlink quyền Windows. Ruff/Node syntax/diff check qua. Evidence `evidence/2026-12-12/minh-attempt-ui-review/` ngoài repo gồm log/JUnit/hash; summary an toàn ở docs/evidence/minh-pr24/attempt-ui-review-20261212.json. DB đang dùng/demo giữ nguyên; chưa merge.

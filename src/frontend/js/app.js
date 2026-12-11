@@ -221,8 +221,12 @@
     },
   };
 
+  let closeActiveReuse = null;
   global.M14Reuse = {
     open({ release_item_id, revision_id, label, default_cvat_url = "" }) {
+      closeActiveReuse?.();
+      let active = true;
+      let pending = false;
       const modal = document.getElementById("reuse-modal");
       const labelEl = document.getElementById("reuse-case-label");
       const errEl = document.getElementById("reuse-error");
@@ -258,8 +262,12 @@
       submitBtn.disabled = false;
       submitBtn.textContent = "Ghi nhận Reuse";
       modal.classList.remove("hidden");
+      closeActiveReuse = close;
 
       function close() {
+        if (!active) return;
+        active = false;
+        if (closeActiveReuse === close) closeActiveReuse = null;
         modal.classList.add("hidden");
         form.removeEventListener("submit", onSubmit);
         cancelBtn.removeEventListener("click", close);
@@ -269,6 +277,7 @@
 
       async function onSubmit(e) {
         e.preventDefault();
+        if (!active || pending) return;
         errEl.style.display = "none";
         const target_task_key = taskInput.value.trim();
         const scene_key = sceneInput.value.trim();
@@ -290,6 +299,7 @@
           return;
         }
 
+        pending = true;
         submitBtn.disabled = true;
         submitBtn.textContent = "Đang ghi...";
         try {
@@ -302,9 +312,12 @@
             application_note,
             attempt_id: pilot ? attemptId : null,
           });
+          if (!active) return;
           global.M14Toast?.show("Đã ghi nhận áp dụng quyết định (Reuse) thành công!", "success");
           close();
         } catch (err) {
+          if (!active) return;
+          pending = false;
           errEl.textContent = err.message || "Không thể ghi nhận reuse.";
           errEl.style.display = "block";
           global.M14Toast?.show(errEl.textContent, "error");
