@@ -7,6 +7,9 @@ releases and image bytes come from migrated SQLite and the real upload folder.
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from threading import Barrier
+import json
+import os
+from pathlib import Path
 
 from conftest import migrate
 from fastapi.testclient import TestClient
@@ -414,5 +417,13 @@ def test_concurrent_reviews_only_one_revision(settings):
                     )
                     == 1
                 )
+                evidence_dir = os.environ.get("M14_TC05_EVIDENCE_DIR")
+                if evidence_dir:
+                    Path(evidence_dir, "tc05-result.json").write_text(
+                        json.dumps({"scenario": "two reviewers approve same version", "statuses": results,
+                            "expected_version": 1, "row_version_after": case.row_version,
+                            "case_status": case.status, "review_count": 1, "revision_count": 1,
+                            "real_cookie_csrf_origin": True}, indent=2), encoding="utf-8"
+                    )
     finally:
         app.state.engine.dispose()

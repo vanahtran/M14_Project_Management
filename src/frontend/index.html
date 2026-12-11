@@ -57,6 +57,19 @@
       <div id="reuse-error" class="alert-error" style="display:none;"></div>
       <form id="reuse-form">
         <div class="form-group">
+          <label for="reuse-context">Ngữ cảnh áp dụng</label>
+          <select id="reuse-context">
+            <option value="regular">Thông thường / demo</option>
+            <option value="pilot">Lượt pilot có mã attempt</option>
+          </select>
+          <p class="helper-text">Chọn pilot khi đang tham gia lượt do người điều phối cấp. Không nhập mã task vào ô attempt.</p>
+        </div>
+        <div class="form-group">
+          <label for="reuse-attempt-id">Mã lượt pilot (attempt_id)</label>
+          <input type="text" inputmode="numeric" id="reuse-attempt-id" maxlength="16" disabled aria-describedby="reuse-attempt-help" />
+          <p id="reuse-attempt-help" class="helper-text">Bắt buộc khi chọn pilot. Dùng mã attempt đã tồn tại, thuộc participant của bạn và đúng mã cảnh. Form này không tạo lượt mới hoặc chấm đáp án.</p>
+        </div>
+        <div class="form-group">
           <label for="reuse-task-key">Mã task CVAT (target_task_key) <span class="required">*</span></label>
           <input type="text" id="reuse-task-key" maxlength="200" placeholder="Vd: cvat-task-12-job-45" required />
         </div>

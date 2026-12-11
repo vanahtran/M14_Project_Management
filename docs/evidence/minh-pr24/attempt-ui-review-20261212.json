@@ -1,0 +1,17 @@
+{
+  "reviewed_head": "7fdb72622fb86adfb4545c6e4ef6e7faf1d88018",
+  "date": "2026-12-12",
+  "finding": "duplicate submissions and stale form callbacks affect reopened reuse modal",
+  "regressions_before_fix_failed": 2,
+  "targeted_passed": 14,
+  "full_suite": {
+    "passed": 354,
+    "skipped": 1,
+    "subtests_passed": 71
+  },
+  "skip_reason": "Windows symlink privilege",
+  "protected_db_unchanged": true,
+  "auth_review_export_modified": false,
+  "visual_retest": false,
+  "merged": false
+}

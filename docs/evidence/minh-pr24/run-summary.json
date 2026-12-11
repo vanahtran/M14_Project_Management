@@ -1,0 +1,14 @@
+{
+  "source_product": "c60592f52037a1a13f77170aa9befa8cb68ebd48",
+  "review_base_head": "b0685f489b63ca12f1458a467b1fd924f44edd43",
+  "scope": "working tree with optional TC05 evidence writer; no product implementation changes",
+  "targeted_passed": 76,
+  "targeted_skipped": 0,
+  "prior_full_suite": {
+    "passed": 340,
+    "skipped": 1,
+    "subtests_passed": 71
+  },
+  "warning": "Starlette TestClient/httpx deprecation",
+  "visual_retest": false
+}

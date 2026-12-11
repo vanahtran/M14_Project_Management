@@ -1,0 +1,13 @@
+{
+  "scenario": "two reviewers approve same version",
+  "statuses": [
+    201,
+    409
+  ],
+  "expected_version": 1,
+  "row_version_after": 2,
+  "case_status": "resolved",
+  "review_count": 1,
+  "revision_count": 1,
+  "real_cookie_csrf_origin": true
+}

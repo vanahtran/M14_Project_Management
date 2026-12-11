@@ -1,0 +1,30 @@
+{
+  "scenario": "T22 restore with two published releases",
+  "schema": "0003_t20",
+  "all_table_rows_equal_before_login": true,
+  "table_counts": {
+    "alembic_version": 1,
+    "projects": 1,
+    "users": 2,
+    "activity_logs": 8,
+    "edge_cases": 1,
+    "sessions": 2,
+    "attachments": 1,
+    "review_events": 2,
+    "decision_revisions": 2,
+    "guideline_releases": 2,
+    "release_items": 2,
+    "answer_attempts": 0,
+    "reuse_events": 1
+  },
+  "two_releases_and_revisions_preserved": true,
+  "release_details_equal": true,
+  "markdown_bytes_equal": true,
+  "pdf_exports_ok": true,
+  "image_sha256": "211f24cb4d19fee58970bdd6052ba796ee252e1a7621c839b4dfc27d42b02a7c",
+  "image_bytes_equal": true,
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "auth_roles_csrf_logout_ok": true,
+  "reuse_retry_deduplicated": true
+}

@@ -221,8 +221,12 @@
     },
   };
 
+  let closeActiveReuse = null;
   global.M14Reuse = {
     open({ release_item_id, revision_id, label, default_cvat_url = "" }) {
+      closeActiveReuse?.();
+      let active = true;
+      let pending = false;
       const modal = document.getElementById("reuse-modal");
       const labelEl = document.getElementById("reuse-case-label");
       const errEl = document.getElementById("reuse-error");
@@ -231,6 +235,8 @@
       const sceneInput = document.getElementById("reuse-scene-key");
       const urlInput = document.getElementById("reuse-cvat-url");
       const noteInput = document.getElementById("reuse-note");
+      const contextInput = document.getElementById("reuse-context");
+      const attemptInput = document.getElementById("reuse-attempt-id");
       const cancelBtn = document.getElementById("reuse-cancel");
       const backdrop = document.getElementById("reuse-backdrop");
       const submitBtn = document.getElementById("reuse-submit");
@@ -242,24 +248,50 @@
       sceneInput.value = "";
       urlInput.value = default_cvat_url || "";
       noteInput.value = "";
+      contextInput.value = "regular";
+      attemptInput.value = "";
+      attemptInput.disabled = true;
+      attemptInput.required = false;
+      function onContextChange() {
+        const pilot = contextInput.value === "pilot";
+        attemptInput.disabled = !pilot;
+        attemptInput.required = pilot;
+        if (!pilot) attemptInput.value = "";
+      }
+      contextInput.addEventListener("change", onContextChange);
       submitBtn.disabled = false;
       submitBtn.textContent = "Ghi nhận Reuse";
       modal.classList.remove("hidden");
+      closeActiveReuse = close;
 
       function close() {
+        if (!active) return;
+        active = false;
+        if (closeActiveReuse === close) closeActiveReuse = null;
         modal.classList.add("hidden");
         form.removeEventListener("submit", onSubmit);
         cancelBtn.removeEventListener("click", close);
         backdrop.removeEventListener("click", close);
+        contextInput.removeEventListener("change", onContextChange);
       }
 
       async function onSubmit(e) {
         e.preventDefault();
+        if (!active || pending) return;
         errEl.style.display = "none";
         const target_task_key = taskInput.value.trim();
         const scene_key = sceneInput.value.trim();
         const target_cvat_url = urlInput.value.trim() || null;
         const application_note = noteInput.value.trim();
+        const pilot = contextInput.value === "pilot";
+        const attemptText = attemptInput.value.trim();
+        const attemptId = Number(attemptText);
+        if (pilot && (!/^[1-9]\d*$/.test(attemptText) || !Number.isSafeInteger(attemptId))) {
+          errEl.textContent = "Nhập mã attempt là số nguyên dương do người điều phối cấp.";
+          errEl.style.display = "block";
+          attemptInput.focus();
+          return;
+        }
 
         if (!target_task_key || !scene_key || !application_note) {
           errEl.textContent = "Vui lòng điền đủ Mã task CVAT, Mã cảnh và Ghi chú áp dụng.";
@@ -267,6 +299,7 @@
           return;
         }
 
+        pending = true;
         submitBtn.disabled = true;
         submitBtn.textContent = "Đang ghi...";
         try {
@@ -277,10 +310,14 @@
             target_cvat_url,
             scene_key,
             application_note,
+            attempt_id: pilot ? attemptId : null,
           });
+          if (!active) return;
           global.M14Toast?.show("Đã ghi nhận áp dụng quyết định (Reuse) thành công!", "success");
           close();
         } catch (err) {
+          if (!active) return;
+          pending = false;
           errEl.textContent = err.message || "Không thể ghi nhận reuse.";
           errEl.style.display = "block";
           global.M14Toast?.show(errEl.textContent, "error");
