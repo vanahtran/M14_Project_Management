@@ -1,0 +1,41 @@
+# T28 — diễn tập kỹ thuật và tự review liên phần
+
+11/12/2026 · Codex theo yêu cầu Minh chạy thay phần diễn tập Vũ và tự review các phạm vi Văn/Hòa/Tùng. Không phải approval GitHub từ các tài khoản thành viên. Không merge hoặc gửi tin nhắn thay thành viên.
+
+## Cách chạy và giới hạn
+
+Cơ sở product c60592f; minh đang có bàn giao PR #24. Dùng DB/ảnh tạm qua fixture migrated 0003_t20, cookie/CSRF/Origin thật, annotator và reviewer tách biệt. Tạo case bằng ảnh fixture, reviewer duyệt, publish rồi ghi reuse và truy vấn metrics. Không dùng gold_answers hoặc đưa đáp án cho người tham gia; không có người tham gia thật, không ghi số đo tốc độ/độ đúng người dùng vào raw log T26/T29. Các duration/participant fixture chỉ dùng test, không nhập vào DB nhóm hoặc Sheets Pilot.
+
+Lần này là diễn tập tự động theo điều kiện kỹ thuật protocol, không hoàn thành T26 tuyển 3–5 người hay phỏng vấn UX. T28 có thể nhận và sửa lỗi từ diễn tập này, nhưng vẫn phải tiếp nhận thêm lỗi từ pilot thật sau đó.
+
+## Phiếu bàn giao lỗi T28-R01
+
+| Trường | Nội dung |
+|---|---|
+| Trigger | User có participant đúng, attempt pilot/app hợp lệ của scene A, POST reuse khai scene B khác nguồn |
+| Trước sửa | API 201, event data_kind=pilot dù scene không thuộc lượt; metrics có thể tính một reuse không đúng tình huống của attempt |
+| Kỳ vọng | 422, không ghi event/audit và không tăng reuse metrics |
+| Tái hiện | tests/test_t28_rehearsal.py::test_pilot_attempt_cannot_claim_reuse_for_another_scene FAIL trước sửa |
+| Sửa | reuse_service kiểm attempt.scene_key == body.scene_key cùng các kiểm project/participant/phase/method/data_kind |
+| Bảo toàn | Không đổi schema, auth, review/export hoặc revision/release cũ; retry cũ giữ semantics idempotency |
+
+Control diễn tập cùng file: đúng scene ghi 201 → retry 200 deduplicated/same ID → khác metadata 409 DUPLICATE_CONFLICT, CSRF sai 403; metrics cohort một event, DB một event/audit. Các fixture này được đánh dấu rõ test, không là hiệu quả pilot thật.
+
+## Tự review phạm vi thành viên
+
+| Phạm vi tự rà | Bằng chứng được chạy trong suite |
+|---|---|
+| Văn: auth/QA | test_auth_integration, beta restore, T22 path/restore, quyền/CSRF/logout/role server |
+| Hòa: T08/T19 | test_pr19_ui_integration, release_filter_regressions, home_navigation; JS thật/DTO API, history và snapshot đúng version |
+| Tùng: review/export/T17 | test_t10_t18_integration, test_releases, test_t17_integration; hai reviewer cạnh tranh, bất biến v1/v1.1, Markdown/PDF và ảnh/hash |
+| Minh: dữ liệu/quyền | importer/restart/filter, T28 scene mapping, rollback/audit, reuse dedupe/metrics |
+
+Đây là tự review nguồn và test; không có visual/browser retest mới, không chứng nhận job/frame CVAT thật, máy thành viên khác hoặc gate T30/T32. Không tự ghi những hạn chế này thành Đạt trên bảng nghiệm thu.
+
+## Chạy lại
+
+Từ gốc repo, Python venv cài requirements-dev, Node có sẵn; đặt PYTHONUTF8=1, DATABASE_URL mặc định trỏ Temp. Chạy `python -X utf8 -m pytest -q tests/test_t28_rehearsal.py tests/test_reuse_regressions.py tests/test_reuse_metrics.py`; chạy `python -X utf8 -m pytest -q` để kiểm toàn bộ. Fixture tự tạo DB/ảnh tạm, không dùng DB demo đang có.
+
+Evidence riêng ngoài repo: `M14_Project_Reports/evidence/2026-12-11/minh-t28-rehearsal/` gồm full-suite.txt và junit.xml. Không đẩy DB/password/cookie/gold vào repo, không đánh dấu T26/T29 có kết quả người dùng từ các test này.
+
+Kết quả sau sửa: **342 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx; skip là quyền tạo symlink trên Windows. Hai test diễn tập đều qua; Ruff file test/service và diff check qua. Auth/review/export không có diff. Hash DB được bảo vệ khớp evidence trước. T28-R01 được sửa và retest, không phát hiện lỗi mới khác được xác nhận trong phạm vi suite; tự review kỹ thuật đủ để bàn giao bản sửa, không thay các nghiệm thu người dùng còn chờ.

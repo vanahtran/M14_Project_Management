@@ -169,6 +169,7 @@ def record_reuse_event(
             or attempt.phase != "pilot"
             or attempt.method != "app"
             or attempt.data_kind != "pilot"
+            or attempt.scene_key != body.scene_key
             or not user.participant_code
             or not user.participant_code.strip()
             or attempt.participant_code != user.participant_code

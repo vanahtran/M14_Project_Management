@@ -314,6 +314,8 @@ Actor từ session; data_kind=pilot khi nối attempt thật được điều ph
 
 Chỉ current release published; release_item/revision phải khớp; pilot cần attempt phase=pilot/method=app cùng participant đã map vào user và cùng project. Lượt còn in_progress có thể ghi reuse trước khi chốt đáp án; báo cáo pilot chỉ đếm khi lượt valid/completed. Không nhận data_kind hay user_id từ client.
 
+Khi liên kết attempt, scene_key của reuse phải khớp scene_key của attempt; không dùng một lượt của scene khác để tăng số reuse của cohort pilot. Sai scene trả 422 trước khi ghi event/audit. Retry đã tồn tại vẫn theo luật idempotency bên dưới.
+
 201 trả `{id,user_id,release_item_id,revision_id,target_task_key,scene_key,application_note,attempt_id,data_kind,created_at,deduplicated:false}`. Cùng UNIQUE user/task/revision và cùng metadata nghiệp vụ trả 200 cùng event với deduplicated=true; created_at không đổi. Metadata khác cùng khóa trả 409 DUPLICATE_CONFLICT. Kiểm duplicate hiện có trước kiểm current release: retry của event đã ghi hợp lệ vẫn trả bản cũ khi current release đã đổi; insert mới từ bản cũ trả 409 RELEASE_NOT_CURRENT. Không tăng metrics khi chỉ GET case/ảnh.
 
 GET `/decision-revisions/{revision_id}/impacted-tasks?page=1&page_size=20`: reviewer, 200 list envelope, item `{target_task_key,users:[{id,display_name}],first_used_at,last_used_at,scene_keys}`. DISTINCT task, gom các event liên quan revision; báo việc cần xem lại chứ không tuyên bố annotation sai. Không có reuse trả rỗng; revision không tồn tại 404.
