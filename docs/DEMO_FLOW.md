@@ -1,31 +1,38 @@
-# Kịch bản demo mốc thứ Năm
+# T31 — Kịch bản demo M14 trong 5 phút
 
-Mốc trước trưa ngày 10/12/2026. Đây là trình tự chạy tích hợp của Văn sau khi nhận bài; trạng thái chuẩn bị 08/12 chưa cho phép demo toàn luồng. Auth được kiểm bằng browser/API thật; các bước review/export/UI nghiệp vụ đang chờ theo `THURSDAY_HANDOFF.md`.
+Văn chuẩn bị ngày 11/12/2026, cơ sở `product` tại `cf9d90755393a512b49efa086558a22f91e9c724`. Reviewer: Tùng. Kịch bản cập nhật theo module đã tích hợp; kết quả đánh giá cuối chờ T26/T29 và buổi chạy thử cùng Tùng. Không dùng số liệu QA làm pilot.
 
 ## Chuẩn bị
 
-1. Dùng đúng commit nhóm đã review, database/ảnh riêng đã migration `0002_t17`; cài theo `AUTH_HANDOFF.md` và đặt APP_ORIGIN đúng origin.
-2. Cấp hai tài khoản annotator/reviewer bằng lệnh nhập mật khẩu kín, không chọn role từ UI. Mở hai browser context khác nhau để không ghi đè cookie.
-3. Nhận seed/nguồn ảnh và cách import nhóm đã chốt; Tùng bàn giao ba link CVAT thật. Không lấy đáp án pilot/gold làm quyết định đã duyệt.
-4. Kiểm health/capabilities và OpenAPI: chỉ chuyển bước khi route/repository đã nối. Giữ auth riêng, không đăng ký trùng login/me/logout qua router tổng của Tùng.
+1. Chốt SHA đã nghiệm thu theo [release checklist](RELEASE_CHECKLIST.md). Dùng DB/ảnh demo riêng và backup trước buổi chạy; migrate tới head `0003_t20` theo [auth](AUTH_HANDOFF.md), cài dependency theo [backend](../src/backend/README.md), import theo [SEED_IMPORT.md](SEED_IMPORT.md).
+2. Đặt `APP_ORIGIN` đúng origin. Tạo annotator/reviewer bằng CLI nhập mật khẩu kín, mở hai browser profile/context riêng. Không chiếu mật khẩu/cookie/gold.
+3. Chuẩn bị case người/xe với ảnh/nguồn được review; một bản v1 và revision mới/v1.1. Ghi project/case/release ID thực vào phiếu buổi chạy. Seed giữ CVAT pending, không tự duyệt.
+4. Nhận ba link CVAT thật từ Tùng và Văn kiểm đúng job/frame. URL hợp lệ cú pháp chưa chứng minh job/frame tồn tại.
+5. Kiểm `/api/health` và `/openapi.json`: auth/reviews/releases/exports/reuse/metrics đúng môi trường. Capability=true chưa thay thao tác thật.
+6. Chuẩn bị MD/PDF v1/v1.1, raw log và kết quả T29 nếu có; chưa có log ghi “Chưa đo”.
 
-## Phần có thể chạy ngay
+## Lời dẫn và thao tác
 
-1. Mở `/login.html`, đăng nhập annotator. Sai mật khẩu phải báo lỗi; thành công hiển thị tài khoản/vai trò từ server.
-2. Reload vẫn còn phiên; logout trở về form. Các ca CSRF, session hết hạn/thu hồi, inactive, role phía server có test riêng.
-3. Chạy test QA auth và backup/restore theo `TEST_MATRIX.md`; dữ liệu test riêng không dùng làm số liệu pilot.
+| Thời gian | Người/thao tác | Kết quả cần thấy |
+|---|---|---|
+| 0:00–0:30 | Văn giới thiệu M14 lưu/tra quyết định bên cạnh CVAT | MVP bounding box 2D người/xe; link/ảnh thủ công |
+| 0:30–1:15 | Annotator tạo case có câu hỏi, ảnh, nguồn, CVAT; tải lại | Dữ liệu lưu bền; thiếu câu hỏi báo lỗi |
+| 1:15–2:00 | Reviewer khác tác giả duyệt có lý do/quy tắc; mở lịch sử | Quyền server, annotator không tự duyệt; lưu người/ngày/revision |
+| 2:00–2:40 | Tìm theo từ khóa/project/tag/status, mở case và CVAT | Lọc đúng, mở đúng job/frame thật, xóa lọc khôi phục danh sách |
+| 2:40–3:35 | Chọn v1 rồi v1.1, xem quyết định thay thế, tải MD/PDF | v1 giữ nguyên; file đúng snapshot, ảnh, tiếng Việt |
+| 3:35–4:15 | Bấm “Áp dụng quyết định”, nhập task/cảnh/ghi chú; gửi lại cùng dữ liệu | Không tăng trùng người/task/revision; dashboard đọc API; ghi rõ đây là demo |
+| 4:15–5:00 | Văn trình bày kết quả và giới hạn | Người/lượt/mẫu số khớp raw log T29; chưa đo thì ghi “Chưa đo”; dẫn hướng dẫn/video |
 
-## Phần chạy sau khi nhận đủ bài
+Draft/publish hiện dùng API reviewer thật; UI Guideline dùng xem/chọn/xuất. Nếu cần tạo bản ngay, dùng payload [T17](T17_HANDOFF.md) và nói rõ thao tác API. Có thể chuẩn bị hai bản trước để giữ thời lượng. Backup/restore và tranh chấp reviewer dành cho phần hỏi đáp/QA ở [TEST_MATRIX.md](TEST_MATRIX.md).
 
-| Bước | Thao tác | Kỳ vọng | Đầu vào |
-|---|---|---|---|
-| 1 | Annotator tạo case có ảnh/nguồn/link CVAT, mở lại sau reload | Case/ảnh còn, lỗi dữ liệu thiếu rõ | Hòa T08 + seed nhóm |
-| 2 | Annotator gọi duyệt; reviewer khác người tạo duyệt có lý do | Annotator bị 403; reviewer tạo event/revision/audit đúng | Tùng T10 nối DB/route |
-| 3 | Hai reviewer xử lý cùng expected_version | Một thành công, một 409, không trùng revision | Tùng T10 |
-| 4 | Tìm/lọc case rồi mở đúng CVAT job/frame | Đúng kết quả, không dùng placeholder | Hòa T14 và Tùng T07 |
-| 5 | Phát hành v1, có revision mới rồi v1.1, mở lại v1 | Snapshot cũ giữ nguyên, truy người/ngày | Minh T17 đã có; chờ review thật và Hòa T19 |
-| 6 | Chọn bản và tải Markdown/PDF | Đúng snapshot, ảnh và tiếng Việt | Tùng T18 + Hòa T19 |
-| 7 | Bấm áp dụng hai lần cùng người/task/revision | Không tăng trùng; dashboard khớp log/mẫu số | Vũ T20/T21 |
-| 8 | Backup/restore DB và ảnh của demo sang đích mới | Case/release/ảnh/hash còn đúng | CLI Tùng đã có; kiểm thêm release sau bước 5 |
+## Phiếu buổi chạy thử với Tùng
 
-Nếu bước nào chưa đủ đầu vào, ghi “chờ” và người/task trong evidence; không thay bằng demo mock hoặc tự điền kết quả. Báo cáo chỉ dẫn các bước thực sự đã chạy trên commit cụ thể. Chưa quay video demo toàn luồng hoặc xác nhận chạy trên máy thành viên khác khi chưa làm được.
+| Trường | Hiện tại |
+|---|---|
+| SHA, môi trường, ngày giờ | Chờ buổi chạy thật |
+| Project/case/release ID, ba link CVAT | Chờ dữ liệu demo được xác nhận |
+| Người thao tác hai role | Chờ xác nhận |
+| Thời lượng, bước chưa qua | Chưa chạy thử cùng Tùng |
+| Evidence/video, Tùng review | Chờ |
+
+Bước lỗi phải ghi lỗi và phân biệt evidence đã kiểm với thao tác trực tiếp. Không dùng mock để ghi nghiệm thu hoặc tự xác nhận máy khác đã chạy.
