@@ -1,0 +1,15 @@
+{
+  "base_head": "fc1fe4bd4e60b85e88d3f8feedd89aa17b7ffddc",
+  "date": "2026-12-12",
+  "full_suite": {
+    "passed": 352,
+    "skipped": 1,
+    "subtests_passed": 71
+  },
+  "ui_new_tests": 10,
+  "targeted_ui_backend_passed": 12,
+  "visual_retest": false,
+  "protected_db_unchanged": true,
+  "attempt_creation_provided": false,
+  "existing_attempt_linking_provided": true
+}

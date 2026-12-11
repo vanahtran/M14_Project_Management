@@ -45,3 +45,13 @@ Kết quả sau sửa: **342 passed, 1 skipped, 71 subtests passed**, một cả
 Head kiểm `554ce40`; toàn suite chạy lại **342 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx. TC05/TC11 tái xuất JSON và log/JUnit riêng tại evidence/2026-12-12/minh-pr24-recheck; summary đã lọc ở docs/evidence/minh-pr24/recheck-20261212.json. Không có lỗi mới xác nhận được trong phạm vi test; không cần thêm thay đổi code sản phẩm. DB được bảo vệ vẫn khớp hash trước.
 
 Giới hạn luồng pilot: M14Reuse trong app.js hiện POST task/scene/note nhưng không có attempt_id. Vì vậy thao tác UI trên case demo/operational không được diễn giải thành event pilot; bản sửa scene chỉ áp dụng khi caller cung cấp attempt hợp lệ qua API. Trước T26 thật, Vũ/Hòa cần chốt cơ chế ghi/nhập attempt được điều phối và liên kết UI/API. Không tắt kiểm scene hoặc tự nâng data_kind để tránh giới hạn này. Đây là đầu vào tích hợp pilot còn chờ, không phải lỗi mới được gán đã sửa trong T28-R01.
+
+## Bổ sung form liên kết attempt 12/12
+
+Đoạn giới hạn trên ghi trạng thái trước thay đổi này. Form reuse nay có chọn ngữ cảnh thông thường/demo hoặc pilot. Chọn pilot bắt buộc nhập attempt_id nguyên dương an toàn; form gửi số qua adapter/auth/CSRF hiện hành, không nhận actor/data_kind. Chọn thường gửi null, tắt/xóa ô attempt; mỗi lần mở modal đặt lại trạng thái, tránh giữ nhầm mã lượt trước.
+
+Người điều phối phải cung cấp attempt đã tồn tại thuộc participant của tài khoản đang đăng nhập, project phù hợp, phase pilot/method app/data_kind pilot và scene_key giống ô Mã cảnh. Form không tạo/chấm/hoàn thành attempt. Backend vẫn quyết định và từ chối 404/422 nếu mã thiếu/sai/không khớp; UI giữ form mở, hiện lỗi và cho sửa. Lượt in_progress có thể ghi reuse nhưng chỉ valid/completed mới vào metrics theo hợp đồng. Không đổi case nguồn demo thành pilot.
+
+Kiểm UI JS thật ở test_reuse_attempt_ui.py: số hợp lệ và null, rỗng/0/âm/thập phân/ký pháp mũ/quá giới hạn, lỗi 404/422 giữ form, mở lại xóa attempt. Kết hợp test_t28_rehearsal.py kiểm cookie/CSRF và backend/mapping/metrics: nhóm 12 test qua. Đây vẫn là kiểm tự động, không là số liệu pilot người dùng hoặc visual/browser retest.
+
+Toàn suite sau thêm attempt UI: **352 passed, 1 skipped, 71 subtests passed**, một cảnh báo TestClient/httpx; skip symlink thiếu quyền Windows. Ruff test mới, Node syntax app.js và diff check qua. Không đổi backend/auth/review/export hoặc DB đang dùng. Evidence riêng `evidence/2026-12-12/minh-pilot-attempt-ui/` có full-suite.txt/JUnit và đối chiếu DB hash.
