@@ -25,6 +25,7 @@ Tùng giữ owner tổng hợp T30; Văn review cuối. Codex thực hiện lư�
 - Log/JUnit, DB count/hash, before/after export và bản báo cáo ở `../M14_Project_Reports/final-closeout-20261213/`; DB/credentials/backup QA ở work, không commit.
 - Full suite 376 test/71 subtest qua. [Minh QA Ubuntu](MINH_QA_20261213.md) độc lập trên product 2ed4af4/da33936; không gọi là đã kiểm hai bản sửa UI mới.
 - Lượt 13/12 trên commit code `75e7277`: full suite **375 passed, 1 skipped, 71 subtests** (skip symlink Windows) và E2E core qua; không thay actual TC01–TC11. TC12 vẫn thiếu raw log/người tham gia thật.
+- Targeted trên code tương đương `12c69cb` (`75e7277`): nhóm auth/review/release/backup-restore/T28 **111 passed, 28 subtests** trong 51 giây; là kiểm kỹ thuật, không thay nghiệm thu nhóm hoặc actual TC12.
 - Khi có dữ liệu TC12, thu raw log ngoài repo theo [PILOT_PROTOCOL](PILOT_PROTOCOL.md)/[PILOT_RUNBOOK](PILOT_RUNBOOK.md): mã người, mã câu hỏi, phase/method, thời điểm/elapsed, câu trả lời, reuse, task/revision; chỉ tổng hợp aggregate vào repo, không commit PII hoặc gold.
 - Các bước browser đã quan sát trong chat. Không tự tạo tên file screenshot/video chưa lưu.
 - T32 cần bằng chứng người khác chạy/GUI/video theo tiêu chí gốc. Agent QA vẫn giữ riêng, không nhập vào tab Pilot người dùng.
