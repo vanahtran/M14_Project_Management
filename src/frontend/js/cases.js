@@ -95,11 +95,17 @@
     const listBody = container.querySelector("#case-list-body");
     const summaryEl = container.querySelector("#search-summary");
 
+    let searchRequest = 0;
     async function loadAndDraw() {
+      const request = ++searchRequest;
+      const filters = { ...state.filters };
+      const isCurrent = () => request === searchRequest
+        && container.querySelector("#case-list-body") === listBody;
       summaryEl.textContent = "";
       listBody.innerHTML = `<div class="loading-box">Đang tải danh sách case...</div>`;
       try {
-        const res = await global.M14Api.listCases(state.filters);
+        const res = await global.M14Api.listCases(filters);
+        if (!isCurrent()) return;
         const items = res.items || [];
         summaryEl.textContent = `Tìm thấy ${res.total ?? items.length} case.`;
 
@@ -146,6 +152,7 @@
             .join("")}
         </div>`;
       } catch (err) {
+        if (!isCurrent()) return;
         if (err.needsLogin) return renderLoginPrompt(container);
         listBody.innerHTML = `
           <div class="alert-error">
@@ -447,6 +454,38 @@
             </div>
 
             ${
+              c.permissions?.can_edit && c.permissions?.can_resubmit
+                ? `<div class="card">
+                    <h2 class="section-title">Bổ sung và gửi lại case</h2>
+                    <p class="helper-text">Cập nhật thông tin reviewer yêu cầu, rồi gửi lại để duyệt.</p>
+                    <div id="resubmit-error" class="alert-error" role="alert" style="display:none;"></div>
+                    <form id="case-resubmit-form">
+                      <div class="form-group"><label for="resubmit-title">Tiêu đề</label>
+                        <input id="resubmit-title" value="${escapeHtml(c.title)}" maxlength="200" required /></div>
+                      <div class="form-group"><label for="resubmit-question">Câu hỏi</label>
+                        <textarea id="resubmit-question" rows="3" maxlength="10000" required>${escapeHtml(c.question)}</textarea></div>
+                      <div class="form-group"><label for="resubmit-description">Thông tin bổ sung</label>
+                        <textarea id="resubmit-description" rows="3" maxlength="10000">${escapeHtml(c.description || "")}</textarea></div>
+                      <div class="form-group"><label for="resubmit-cvat">Link CVAT</label>
+                        <input id="resubmit-cvat" value="${escapeHtml(c.cvat_url || "")}" maxlength="2048" /></div>
+                      <div class="form-group"><label for="resubmit-tags">Tags (phân cách bằng dấu phẩy)</label>
+                        <input id="resubmit-tags" value="${escapeHtml((c.tags || []).join(", "))}" /></div>
+                      <div class="form-group"><label for="resubmit-images">Ảnh bổ sung (không bắt buộc)</label>
+                        <input type="file" id="resubmit-images" accept="image/jpeg,image/png" multiple /></div>
+                      <div class="form-group"><label for="resubmit-source-ref">Nguồn ảnh bổ sung</label>
+                        <input id="resubmit-source-ref" maxlength="500" /></div>
+                      <div class="form-group"><label for="resubmit-source-note">Ghi chú quyền dùng ảnh bổ sung</label>
+                        <input id="resubmit-source-note" maxlength="2000" /></div>
+                      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="submit" id="btn-resubmit-case" class="btn btn-primary">Lưu bổ sung và gửi lại</button>
+                        <button type="button" id="btn-refresh-case" class="btn btn-secondary">Tải lại dữ liệu</button>
+                      </div>
+                    </form>
+                  </div>`
+                : ""
+            }
+
+            ${
               c.permissions?.can_review
                 ? `<div class="card">
                     <div class="case-card-top" style="margin-bottom:10px;">
@@ -515,6 +554,67 @@
       imgEl?.addEventListener("error", () => {
         imgEl.alt = "Không tải được ảnh minh họa";
       });
+
+      if (c.permissions?.can_edit && c.permissions?.can_resubmit) {
+        const form = container.querySelector("#case-resubmit-form");
+        const submit = container.querySelector("#btn-resubmit-case");
+        const refresh = container.querySelector("#btn-refresh-case");
+        const error = container.querySelector("#resubmit-error");
+        const images = container.querySelector("#resubmit-images");
+        let current = c;
+        let pending = false;
+        refresh.addEventListener("click", () => {
+          if (!pending) return renderCaseDetail(container, caseId, openImageModal);
+        });
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (pending) return;
+          error.style.display = "none";
+          const title = container.querySelector("#resubmit-title").value.trim();
+          const question = container.querySelector("#resubmit-question").value.trim();
+          const description = container.querySelector("#resubmit-description").value.trim();
+          const cvat_url = container.querySelector("#resubmit-cvat").value.trim() || null;
+          const tags = [...new Set(container.querySelector("#resubmit-tags").value
+            .split(",").map(tag => tag.trim().toLowerCase()).filter(Boolean))];
+          const files = Array.from(images.files || []);
+          const sourceRef = container.querySelector("#resubmit-source-ref").value.trim();
+          const sourceNote = container.querySelector("#resubmit-source-note").value.trim();
+          if (!title || !question || (files.length && (!sourceRef || !sourceNote))) {
+            error.textContent = "Nhập đủ tiêu đề, câu hỏi; ảnh bổ sung cần nguồn và ghi chú quyền dùng.";
+            error.style.display = "block";
+            return;
+          }
+          pending = true;
+          submit.disabled = refresh.disabled = true;
+          submit.textContent = "Đang lưu và gửi lại...";
+          try {
+            const changes = {};
+            for (const [key, value] of Object.entries({ title, question, description, cvat_url, tags })) {
+              if (JSON.stringify(value) !== JSON.stringify(current[key])) changes[key] = value;
+            }
+            if (Object.keys(changes).length) {
+              current = await global.M14Api.updateCase(c.id, { expected_version: current.row_version, ...changes });
+            }
+            if (files.length) {
+              current = await global.M14Api.addCaseAttachments(c.id, current.row_version, files, sourceRef, sourceNote);
+              images.value = "";
+            }
+            current = await global.M14Api.resubmitCase(c.id, current.row_version);
+            global.M14Toast?.show("Đã gửi lại case để reviewer duyệt.", "success");
+            // A late response must not replace another route the user has opened.
+            if (container.querySelector("#case-resubmit-form") === form) {
+              await renderCaseDetail(container, caseId, openImageModal);
+            }
+          } catch (err) {
+            error.textContent = err.message || "Chưa gửi lại được. Có thể tải lại dữ liệu để kiểm tra phiên bản mới.";
+            error.style.display = "block";
+          } finally {
+            pending = false;
+            submit.disabled = refresh.disabled = false;
+            submit.textContent = "Lưu bổ sung và gửi lại";
+          }
+        });
+      }
 
       const toggleUpdateBtn = container.querySelector("#btn-toggle-update-review");
       const reuseBtn = container.querySelector("#btn-record-reuse");

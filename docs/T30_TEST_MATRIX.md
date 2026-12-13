@@ -1,94 +1,30 @@
-# T30 — Ma trận kiểm thử nghiệm thu TC01–TC12
+# T30 — Ma trận kiểm kỹ thuật hiện hành 13/12/2026
 
-- **Task:** T30 — Kiểm thử nghiệm thu bản cuối. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
-- **Trạng thái:** **Khung pre-work, chưa chạy nghiệm thu.** Bảng dưới là kế hoạch/ô evidence; mọi ô kết quả để **Chưa kiểm**. Không đánh dấu đạt khi chưa chạy trên app thật.
-- **Điều kiện chạy đủ:** sau T20/T21/T27/T28, trên commit đã merge `product`, có database/ảnh thật và tài khoản 2 role.
-- **Nguồn chuẩn:** tab Nghiệm thu bên ngoài (TC01–TC12) và tiêu chí trong `CONG_VIEC.md`; tài liệu này chỉ là checklist nội bộ, không thay tab chính thức.
+Tùng giữ owner tổng hợp T30; Văn review cuối. Codex thực hiện lượt kiểm dưới đây theo ủy quyền hoàn tất phần Văn, không gán thao tác cho thành viên khác. Cơ sở nhánh van/PR #28; SHA/tree sau merge ghi tại gói bàn giao và Sheet. App QA và restore riêng tại 127.0.0.1:8034/8035, schema 0003_t20; CVAT là online task 2833105.
 
-## 1. Quy ước
+Đã kiểm đủ bước kỹ thuật TC01–TC11 trên môi trường này; TC12 thiếu dữ liệu người tham gia. **Chưa chốt T30 toàn bộ hoặc release cuối.** Các tài liệu/test pre-work cũ không thay bảng actual này.
 
-| Nhãn | Nghĩa |
-|---|---|
-| **Chưa kiểm** | Chưa chạy, không được ghi đạt |
-| **Đạt** | Đã chạy đúng bước, có evidence, người review xác nhận |
-| **Không đạt** | Có lỗi; mở issue, ghi mã lỗi và commit |
-| **Chặn** | Thiếu dependency/môi trường; ghi rõ thiếu gì |
-
-Evidence tối thiểu: commit SHA, lệnh/click, dữ liệu đầu vào, kết quả thực tế, ảnh/log/video, ngày giờ và người chạy. Không dùng ảnh chụp màn hình không thấy dữ liệu hoặc log tự viết.
-
-## 2. Ma trận TC01–TC12
-
-| TC | Nội dung | Task chính | Điều kiện trước | Cách kiểm | Kết quả hiện tại | Evidence cần |
-|---|---|---|---|---|---|---|
-| TC01 | Tạo case + ảnh, tải lại còn dữ liệu; thiếu trường/ảnh lỗi rõ | T09, T12 | App + DB + `UPLOAD_DIR` chạy | Tạo case 1–5 ảnh; restart; mở detail; thử thiếu `question`, ảnh sai/lớn | **Chưa kiểm** | Request/response, case id, ảnh/hash sau restart |
-| TC02 | Tìm/lọc q, project, tag, status, version; rỗng không lỗi | T09, T14 | Có ≥ 30 case seed | Kết hợp bộ lọc, xóa lọc, page rỗng, tiếng Việt có/không dấu | **Chưa kiểm** | Query + kết quả, ảnh UI |
-| TC03 | 3 link CVAT mở đúng job/frame; link sai bị báo | T07 | Có 3 link thật + quyền CVAT | Mở từng link, kiểm job/frame; thử placeholder/host sai | **Chưa kiểm** | 3 link thật, ảnh job/frame, người xác nhận |
-| TC04 | Annotator không duyệt được; reviewer khác creator duyệt được; chưa login bị chặn | T10, T15 | Auth + 2 role | Gọi trực tiếp API bằng session annotator/creator/reviewer; thiếu CSRF | **Chưa kiểm** | Mã HTTP, response, không có review/revision thừa |
-| TC05 | Hai review cùng version: một thành công, một 409, chỉ một revision | T10 | Case `open` đủ ảnh/CVAT | Gửi 2 request song song cùng `expected_version` | **Chưa kiểm** | Hai response, DB chỉ 1 event/revision |
-| TC06 | v1 rồi v1.1; snapshot v1 không đổi; truy người/ngày/thay thế | T17, T19 | Module release | Publish v1, sửa case, publish v1.1; đọc lại v1 | **Chưa kiểm** | Release detail v1 trước/sau, UI lịch sử |
-| TC07 | Export v1/v1.1 đúng snapshot; ảnh không cắt; tiếng Việt đúng; release thiếu báo rõ | T18, T19 | T17 + ảnh | Export cả hai bản; mở file; thử release id sai/thiếu ảnh | **Chưa kiểm** | File .md/.pdf, ảnh, text tiếng Việt, lỗi 404/409 |
-| TC08 | Reuse cùng người/task/revision không đếm hai lần | T20 | API reuse | Gửi trùng tuần tự và song song | **Chưa kiểm** | Response, count trong DB/metrics |
-| TC09 | Revision thay thế truy được task bị ảnh hưởng | T20 | Có reuse + revision mới | Gọi impacted-tasks cho revision cũ/mới | **Chưa kiểm** | Danh sách task, query DB |
-| TC10 | Metrics khớp 5 sự kiện biết trước; mẫu số/null đúng | T20, T21 | Log mẫu | Tính tay 5 event, so API/dashboard | **Chưa kiểm** | 5 event, số tính tay, response metrics |
-| TC11 | Backup/restore database + ảnh snapshot; case/release/ảnh/hash còn | T22 | DB beta + ảnh | Backup, restore sang thư mục mới, so case/release/ảnh/hash | **Chưa kiểm** | Manifest, report restore, so sánh trước/sau |
-| TC12 | Mỗi lượt pilot có mã người/case/điều kiện/thời gian/độ đúng; không sửa gold | T23, T29 | Protocol + log | Đối chiếu log gốc với tab Pilot | **Chưa kiểm** | Log gốc (lưu ngoài repo), người xác nhận |
-
-## 3. Test tự động đã có (không thay TC)
-
-Các test dưới đây khóa logic trước khi app lên; chạy trên mọi commit:
-
-```bash
-python -m unittest discover -s tests -p "test_reviews.py" -v          # T10: 24 test
-python -m unittest discover -s tests -p "test_cvat_url.py" -v         # T07 backend: 9 test
-python -m unittest discover -s tests -p "test_cvat_links.py" -v       # T07 helper: 11 test
-python -m unittest discover -s tests -p "test_seed_data.py" -v        # T12: 21 test
-python -m unittest discover -s tests -p "test_exports.py" -v          # T18: 17 test
-python -m unittest discover -s tests -p "test_backup_restore.py" -v   # T22: 16 test
-python -m unittest discover -s tests -v                               # toàn bộ
-```
-
-Mapping gần đúng:
-
-| Test | Phần của TC |
-|---|---|
-| `test_reviews.py` | TC04/TC05 logic quyền, version, revision |
-| `test_cvat_links.py`, `test_cvat_url.py` | TC03 cấu trúc link; **không** xác nhận job/frame tồn tại |
-| `test_seed_data.py` | TC01/TC02 dữ liệu seed; **không** thay API/UI |
-| `test_exports.py` | TC07 renderer; **không** thay file/ảnh thật |
-| `test_backup_restore.py` | TC11 cơ chế; **không** thay DB beta |
-
-## 4. Phân công review chéo
-
-| Mảng | Người chạy | Người kiểm |
+| TC | Kết quả | Actual/evidence |
 |---|---|---|
-| CVAT/TC03, pilot/TC12 | Văn | Tùng |
-| Review/version/TC04–TC06 | Minh | Tùng/Văn |
-| Export/TC07 | Tùng | Hòa |
-| Restore/TC11 | Tùng | Minh |
-| Reuse/metrics/TC08–TC10 | Minh/Hòa | Tùng |
+| TC01 | Đạt QA | Tạo case bằng UI, thiếu câu hỏi báo lỗi; tải ảnh thật/link CVAT thật; reload còn dữ liệu. Case 6 và ảnh giữ đúng sau restore. |
+| TC02 | Đạt QA | Đổi nhanh project/tag/status sau sửa trả 2 case; q không có trả 0; xóa lọc 6; chọn v1 trả 5. Hồi quy response cũ thành công/lỗi không ghi đè. |
+| TC03 | Đạt QA online | Mở ba job 4821127/4821128/4821129 thuộc task 2833105; frame 0/1/2 và ảnh ADAS-001/011/030 đúng trong CVAT online. |
+| TC04 | Đạt QA | Auth/cookie/CSRF/Origin thật; anon 401, annotator review 403, thiếu CSRF 403; UI annotator không có form duyệt. Test auth/role trong suite đã qua. |
+| TC05 | Đạt QA | UI request_info v2 → owner bổ sung v3 → resubmit open v4 → reviewer approve resolved v5, history có actor/ngày/lý do/revision. Test đồng thời 201/409, một event/revision. |
+| TC06 | Đạt QA | v1/v1.1 khác revision; UI chọn v1 giữ quyết định cũ; publish bản QA thứ ba qua API thật, JSON/Markdown ba release giữ nguyên sau restore. |
+| TC07 | Đạt QA | Tải MD/PDF v1/v1.1 từ nút UI. Mỗi PDF 5 ảnh/5 trang, có tiếng Việt; đã xem toàn bộ trang render. Ảnh/hash thiếu bị chặn trong integration tests. |
+| TC08 | Đạt QA | UI ghi reuse cùng payload hai lần, DB chỉ có một event cho task CVAT frame 2. Năm event demo riêng giữ nguyên; race/rollback kiểm bằng tests. |
+| TC09 | Đạt QA | Endpoint impacted-tasks của revision cũ trả task đã ghi; đối chiếu revision thay thế. Hồ sơ Vũ 5 revision ×3 task cũng tái tính khớp. |
+| TC10 | Đạt QA | Năm event demo chuẩn: dashboard/API đúng 5 case/5 event/5 task; tính tay mean từ timestamp khớp làm tròn API. Cohort pilot rỗng hiện Chưa đo 0/0. |
+| TC11 | Đạt QA | Backup/verify/check-only/restore vào đích mới: 13 bảng giống từng hàng trước login, 6 ảnh cùng hash/bytes, 3 release/detail/Markdown đúng; app restore và PDF dùng được. |
+| TC12 | Bị chặn | Không có raw log/người tham gia thật được xác nhận. Agent QA có báo cáo riêng, không được ghi thành pilot người dùng hoặc tự đổi tiêu chí. |
 
-Không tự nghiệm thu phần mình viết. Mọi "Đạt" phải có người kiểm thứ hai.
+## Nguồn và giới hạn
 
-## 5. Trình tự chạy đề xuất
+- [Biên bản phần Văn](VAN_FINAL_CLOSEOUT_20261213.md), [evidence JSON](evidence/van-final-closeout-20261213.json).
+- Log/JUnit, DB count/hash, before/after export và bản báo cáo ở `../M14_Project_Reports/final-closeout-20261213/`; DB/credentials/backup QA ở work, không commit.
+- Full suite 375 test/71 subtest qua. [Minh QA Ubuntu](MINH_QA_20261213.md) độc lập trên product 2ed4af4/da33936; không gọi là đã kiểm hai bản sửa UI mới.
+- Các bước browser đã quan sát trong chat. Không tự tạo tên file screenshot/video chưa lưu.
+- T32 cần bằng chứng người khác chạy/GUI/video theo tiêu chí gốc. Agent QA vẫn giữ riêng, không nhập vào tab Pilot người dùng.
 
-1. Chốt commit `product` và môi trường; ghi SHA, phiên bản Python/Node/OS.
-2. Chạy toàn bộ test tự động; lưu log.
-3. Seed 30 case; kiểm TC01/TC02.
-4. Chạy luồng 2 role: tạo → review → tìm → mở CVAT (TC03–TC05).
-5. Publish v1/v1.1, export, kiểm ảnh/tiếng Việt (TC06/TC07).
-6. Reuse/metrics/dashboard (TC08–TC10).
-7. Backup/restore sang thư mục mới (TC11).
-8. Đối chiếu log pilot (TC12).
-9. Mở issue cho mọi "Không đạt"; sửa xong chạy lại đúng TC đó.
-10. Điền tab Nghiệm thu + cập nhật `CHECKPOINTS.md`; chỉ T30 Done khi tất cả TC bắt buộc Đạt.
-
-## 6. Checklist T30
-
-- [x] Khung TC01–TC12 + mapping task/test.
-- [x] Quy ước evidence và review chéo.
-- [ ] Chạy sau T20/T21/T27/T28.
-- [ ] Điền kết quả/ngày/người chạy thật.
-- [ ] Đóng issue lỗi chặn.
-- [ ] Văn review T30.
-
-Chưa có kết quả thật thì cột kết quả vẫn là **Chưa kiểm**.
+Chỉ đóng T30 khi TC12 và các lỗi chặn/đầu vào bắt buộc còn lại đạt; không thay tiêu chí để tự chốt Done. Có sửa runtime mới sau lượt này phải kiểm lại phần ảnh hưởng và ghi SHA/evidence mới.

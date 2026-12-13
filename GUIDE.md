@@ -1,5 +1,12 @@
 # Hướng dẫn dự án M14
 
+## Cách chạy hiện hành — 13/12/2026
+
+App đã ghép đủ auth/case/review/release/export/reuse/metrics. Dùng [quickstart backend](src/backend/README.md) để clone sạch, đặt DB/ảnh/origin, migrate, tạo hai role, import và chạy server. M14 phục vụ luôn frontend; không cần Docker hoặc CVAT local. CVAT online có ba job/frame thật ở [CVAT_SETUP](docs/CVAT_SETUP.md).
+
+Owner đã có form bổ sung/gửi lại case needs_info; backend giữ quyền/CSRF/version. Guideline tạo/publish bằng API reviewer, UI xem/lịch sử/export. [Rubric v0.2](data/pilot/versions/rubric-v0.2-20261213/README.md) tách riêng các đầu vào QA đã dùng, không ghi đè gold/snapshot cũ. Các đoạn pre-work bên dưới là lịch sử nếu khác quickstart hiện hành.
+
+
 **Trạng thái 11/12/2026:** app đã đăng ký auth/case/review/release/export/reuse/metrics với migration `0003_t20`; các đoạn T05/T09/T17 bên dưới là lịch sử bàn giao. Chạy môi trường riêng theo [AUTH_HANDOFF.md](docs/AUTH_HANDOFF.md), cài dependency [backend](src/backend/README.md), chạy `alembic upgrade head` trước mở app, import theo [SEED_IMPORT.md](docs/SEED_IMPORT.md). App không tự đọc `.env`; phải đặt DATABASE_URL, UPLOAD_DIR, APP_ORIGIN trong shell. [Demo hiện hành](docs/DEMO_FLOW.md) và [release checklist](docs/RELEASE_CHECKLIST.md) ghi điều kiện và phần chưa nghiệm thu.
 
 ## Mục tiêu

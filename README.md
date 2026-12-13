@@ -2,6 +2,10 @@
 
 Web app dùng bên cạnh CVAT để lưu, tìm kiếm và duyệt quyết định cho các tình huống khó khi gán nhãn. MVP tập trung vào bounding box người và phương tiện trong ảnh đường phố, theo hướng dữ liệu ADAS.
 
+**Kết quả phần Văn 13/12:** [Biên bản hiện hành](docs/VAN_FINAL_CLOSEOUT_20261213.md): ba link CVAT online thật, rubric v0.2 riêng, đã sửa luồng bổ sung/gửi lại và lỗi response bộ lọc; 375 test/71 subtest qua. TC12 người dùng và điều kiện bàn giao còn lại được ghi đúng trạng thái.
+
+**Điều phối hiện hành:** Văn review cuối toàn bộ task/TC theo chỉ đạo ngày 13/12; xem [hồ sơ phần Văn](docs/VAN_HANDOFF_20261213.md), môi trường QA, evidence và điều kiện nghiệm thu.
+
 **Cập nhật 13/12/2026:** Đã rà toàn bộ nhánh nhóm; xem [biên bản tích hợp và đề xuất việc tiếp](docs/INTEGRATION_20261213.md). Suite hiện tại 355 test và 71 subtest qua; còn nghiệm thu CVAT/máy nhóm/T30/T32.
 
 **Cập nhật 11/12/2026 (lịch sử):** `product` đã tích hợp auth, UI/API case, review, release/snapshot, export, reuse và metrics/dashboard; nút reuse mới đã có. Các đoạn bàn giao cũ bên dưới ghi trạng thái lịch sử. Xem [kiểm tra và phần việc Văn](docs/VAN_CLOSEOUT_REVIEW.md), [demo hiện hành](docs/DEMO_FLOW.md) và [điều kiện release](docs/RELEASE_CHECKLIST.md). Chưa có nghiệm thu cuối, pilot thật hoặc xác nhận máy thành viên khác; tích hợp code chưa đồng nghĩa Done.

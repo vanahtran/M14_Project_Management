@@ -1,0 +1,43 @@
+{
+  "host": "app.cvat.ai",
+  "task_name": "M14-T07-2D-QA-2026-12-13",
+  "links": [
+    {
+      "case_id": "ADAS-001",
+      "task_id": 2833105,
+      "job_id": 4821127,
+      "frame": 0,
+      "image_ref": "data/images/adas_case_01.jpg",
+      "sha256": "e3a65368adfb14bd8214d08bcafacc0198a48362f2459041be64aecefb6f9e0b",
+      "url": "https://app.cvat.ai/tasks/2833105/jobs/4821127?frame=0",
+      "verified_by": "Codex theo ủy quyền Văn",
+      "verified_date": "2026-12-13",
+      "verification": "Opened live CVAT 2D UI; filename, frame number and displayed image matched uploaded seed image."
+    },
+    {
+      "case_id": "ADAS-011",
+      "task_id": 2833105,
+      "job_id": 4821128,
+      "frame": 1,
+      "image_ref": "data/images/adas_case_11.jpg",
+      "sha256": "9b0b09e2f3a2c646c2d1c2cb552a0537107d89cf0eefc5f25a5823e89ed37128",
+      "url": "https://app.cvat.ai/tasks/2833105/jobs/4821128?frame=1",
+      "verified_by": "Codex theo ủy quyền Văn",
+      "verified_date": "2026-12-13",
+      "verification": "Opened live CVAT 2D UI; filename, frame number and displayed image matched uploaded seed image."
+    },
+    {
+      "case_id": "ADAS-030",
+      "task_id": 2833105,
+      "job_id": 4821129,
+      "frame": 2,
+      "image_ref": "data/images/adas_case_30.jpg",
+      "sha256": "31b9cadf386cc07db1f5ec9dd2c30ec7123b4be81fcd7484e7b930d16a89ab5f",
+      "url": "https://app.cvat.ai/tasks/2833105/jobs/4821129?frame=2",
+      "verified_by": "Codex theo ủy quyền Văn",
+      "verified_date": "2026-12-13",
+      "verification": "Opened live CVAT 2D UI; filename, frame number and displayed image matched uploaded seed image."
+    }
+  ],
+  "notes": "New real online task; private-account access required. Original QA seed/frozen snapshot unchanged; this sidecar does not rewrite old releases."
+}

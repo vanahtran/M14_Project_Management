@@ -1,0 +1,44 @@
+{
+  "reviewer": "Codex theo yêu cầu Văn; technical review only",
+  "date": "2026-12-13",
+  "pr": 27,
+  "head": "51770d56effc8b3153b3b8518cefb9bc9e946381",
+  "zip_sha256": "4d9f610d7aa1c08cc2858b9b02be8e10ae8d031c390ddca33b375dd125ad6392",
+  "cohort": "agent-demo",
+  "answer_rows": 30,
+  "correct": {
+    "baseline": 15,
+    "pilot": 15
+  },
+  "denominator": {
+    "baseline": 15,
+    "pilot": 15
+  },
+  "mean_seconds_per_5_question_block": {
+    "baseline": 13.064,
+    "pilot": 30.418666666666667
+  },
+  "per_question_timed_rows": 0,
+  "reuse_separate_qa_events": 15,
+  "deduplicated_retries": 15,
+  "impacted_revisions": 5,
+  "tasks_per_revision": 3,
+  "source_hashes_match": 40,
+  "source_audit_methods": {
+    "visually_consistent": 33,
+    "exact_original": 7
+  },
+  "source_note": "Checked local bytes and SOURCES metadata against author audit; did not repeat all remote Commons fetches. 33 visual matches are not byte-identical originals.",
+  "raw_api_note": "Recomputed archived API/JSON records; no replay against original QA DB in this review.",
+  "human_pilot_confirmed_rows": 0,
+  "verification": {
+    "full_tests": 369,
+    "subtests": 71,
+    "failures": 0,
+    "warnings": 1,
+    "elapsed_sec": 40.98,
+    "audit_policy_regression": true,
+    "ruff_pr27": "passed",
+    "git_diff_check": "passed"
+  }
+}

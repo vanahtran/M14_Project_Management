@@ -1,12 +1,16 @@
 # Quy tắc làm việc M14
 
+## Quyết định reviewer ngày 13/12/2026
+
+Theo chỉ đạo Văn trong chat, Văn là người review cuối và chốt toàn bộ T01–T33/TC01–TC12, kể cả phần Văn. Quyết định này thay phân công reviewer cũ cho công việc tiếp theo; owner/người chạy test giữ nguyên. Review lịch sử không đổi người hoặc ngày. Codex tự kiểm không phải approval của Văn. Vẫn bàn giao evidence/SHA và chỉ chốt Done sau xác nhận thật của Văn.
+
 ## Nhận việc và review
 
 - Mỗi task có ID, đầu ra, owner, reviewer, hạn, phụ thuộc và tiêu chí nghiệm thu.
 - Mỗi thành viên dùng một nhánh riêng xuyên suốt dự án, đặt tên đơn giản theo tên mình như `van`, `hoa`, `minh`, `vu`, `tung`. Tạo lần đầu từ `product`; dùng lại cho các task và giai đoạn, không cần cú pháp hay tiền tố.
 - Đẩy nhánh riêng lên remote, sau đó mở PR vào `product` (base: `product`, compare: nhánh riêng). Không push trực tiếp vào `product` hoặc `main`.
 - Một PR giải quyết một thay đổi rõ ràng, kèm cách kiểm tra và bằng chứng.
-- Reviewer phải khác tác giả; chỉ merge vào `product` sau khi đạt tiêu chí task.
+- Reviewer mặc định khác tác giả; đợt 13/12 áp dụng quyết định Văn review cuối ở trên. Chỉ merge vào `product` sau kiểm tra và review theo phạm vi được giao.
 
 ## Trạng thái
 

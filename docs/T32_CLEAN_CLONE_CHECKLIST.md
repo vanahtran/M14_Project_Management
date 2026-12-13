@@ -1,74 +1,26 @@
-# T32 — Checklist clone sạch và video demo (pre-work)
+# T32 — Clone sạch và video, cập nhật 13/12/2026
 
-- **Task:** T32 — Quay video demo và kiểm cách chạy. **Owner:** Nguyễn Thế Tùng. **Reviewer dự kiến:** Nguyễn Huy Thiên Hòa.
-- **Trạng thái:** **Pre-work, chưa chạy trên máy khác.** T32 phụ thuộc T30; chưa có app hoàn chỉnh để clone/chạy. Tài liệu này chỉ là checklist, không phải evidence.
-- **Điều kiện bắt đầu:** T30 đã đạt TC bắt buộc trên commit `product`; có lệnh cài/chạy/migration trong `GUIDE.md`.
+Owner giữ Tùng; Văn review cuối. Codex đã thực hiện kiểm clone sạch kỹ thuật theo ủy quyền Văn; chưa ghi Tùng/Hòa đã thao tác trên máy riêng. Không dùng các lệnh unittest/uvicorn thiếu app-dir của bản pre-work cũ.
 
-**Giữ phân công cũ:** chưa chuyển T32 cho Văn; hoàn tất đợt trước trưa thứ Năm rồi mới tính việc sau. Giữ nguyên pre-work và trạng thái chưa nghiệm thu.
+## Quy trình đúng
 
-## 1. Chuẩn bị trước khi nhờ người khác
+1. Clone repo mới, chọn product/SHA đã bàn giao. Không copy venv/node_modules/DB/uploads/credential từ máy tác giả.
+2. Làm theo [quickstart backend](../src/backend/README.md): Python 3.11, requirements-dev, DB/ảnh mới, APP_ORIGIN đúng port, Alembic head, hai tài khoản nhập mật khẩu kín, import seed mới và chạy Uvicorn với --app-dir src.
+3. Dùng Node 24 để chạy các regression JS. `python -m pytest -q`, `python -m pip check`.
+4. UI hai role: tạo → request_info → owner bổ sung/gửi lại → approve → tìm/CVAT → version/export → reuse/dashboard. Tạo/publish guideline bằng API reviewer thật.
+5. Backup/verify/check-only/restore sang đích mới theo T22; kiểm case/release/ảnh và export lại.
+6. Ghi SHA/tree, OS/Python/Node, người chạy và actual/evidence. Video lưu ngoài repo, không chứa mật khẩu/cookie/gold.
 
-- [ ] Chốt commit SHA trên `product`; ghi ngày, người chuẩn bị.
-- [ ] `GUIDE.md` có đủ: phiên bản Python/Node, lệnh tạo venv, cài dependency, biến môi trường mẫu, migrate, seed, chạy app, chạy test.
-- [ ] Không có đường dẫn tuyệt đối/file riêng trên máy tác giả trong hướng dẫn.
-- [ ] `.env.example` chỉ có tên biến, không có secret thật.
-- [ ] `data/app.db`, `data/uploads/`, `work/`, backup không nằm trong git.
-- [ ] Seed chạy lại được mà không tạo case trùng.
-- [ ] Có tài khoản demo 2 role hoặc lệnh tạo tài khoản; mật khẩu không commit.
+## Evidence đã có
 
-## 2. Máy kiểm phải sạch
+- Clone từ GitHub vào thư mục tạm mới, venv mới cài requirements-dev, không copy dependency hoặc DB; suite nền 369 test/71 subtest qua. Sau sửa UI: clone cập nhật tới d0543fa, full 375 test/71 subtest qua; quickstart migrate/tạo hai role/import30/rerun0trùng/HTTP đã kiểm, có 3 link CVAT thật và 27 pending.
+- Minh có hai lần GitHub Actions Ubuntu kiểm product 2ed4af4/da33936, xem [MINH_QA_20261213](MINH_QA_20261213.md).
+- CUA trên máy Văn đã kiểm app QA/restore và CVAT online thật; [biên bản](VAN_FINAL_CLOSEOUT_20261213.md).
 
-- [ ] Thư mục clone mới, chưa từng chạy repo.
-- [ ] Không copy `.venv`, `node_modules`, database, ảnh upload hoặc file cấu hình từ máy tác giả.
-- [ ] Kiểm tra `git status` sạch sau clone.
-- [ ] Ghi OS, phiên bản Python/Node, trình duyệt.
+## Chưa được tự ghi đạt
 
-## 3. Các bước người kiểm chạy
+- [ ] Một thành viên khác clone và chạy GUI theo hướng dẫn, có người/ngày/môi trường thật.
+- [ ] Video demo thực mở được và link đã giao.
+- [ ] T30 đủ các TC bắt buộc, gồm TC12 theo tiêu chí hiện hành.
 
-```bash
-git clone <repo-url> m14-check
-cd m14-check
-git switch product
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -r src/backend/requirements.txt
-python -m unittest discover -s tests -v
-python scripts/seed_data.py --check
-python -m uvicorn backend.app:app --reload
-```
-
-Mở frontend theo `GUIDE.md`, đăng nhập 2 role và chạy:
-
-1. Tạo case có ảnh + câu hỏi + CVAT.
-2. Reviewer yêu cầu bổ sung; owner resubmit.
-3. Reviewer approve; kiểm revision/history.
-4. Tìm/lọc case; mở lại CVAT.
-5. Export release Markdown/PDF.
-6. Backup/restore sang thư mục mới.
-
-## 4. Evidence T32
-
-| Trường | Ghi |
-|---|---|
-| Commit SHA | |
-| Máy/OS/Python/Node | |
-| Người chạy (khác owner) | |
-| Thời điểm | |
-| Lệnh đã chạy | |
-| Kết quả từng bước | |
-| Lỗi/hướng dẫn còn thiếu | |
-| Link video demo | |
-| Người xác nhận (Hòa) | |
-
-Video quay sau khi các bước trên đạt: màn hình rõ, có tiếng hoặc phụ đề, mở được bằng trình phát thông thường, không chứa mật khẩu/token. Video lưu ngoài repo; chỉ dẫn link trong báo cáo.
-
-## 5. Checklist T32
-
-- [ ] T30 đạt.
-- [ ] Hướng dẫn chạy đã cập nhật và không phụ thuộc máy tác giả.
-- [ ] Người khác clone sạch chạy được.
-- [ ] Video demo mở được, lưu ngoài repo.
-- [ ] Hòa review T32.
-
-Chưa có người khác chạy thành công thì T32 vẫn **chưa đạt**.
+Agent clone/CI không thay tên người hoặc video chưa tồn tại. T32 chưa đóng toàn bộ; không tự chuyển owner sang Văn.

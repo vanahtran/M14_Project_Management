@@ -34,6 +34,11 @@ VAN = 'Trần Anh Văn'
 
 def parse_plan(text: str) -> list[dict]:
     tasks = []
+    policy = re.search(
+        r'^<!-- m14-review-policy: final-reviewer=(.+?); allow-own-tasks=true -->$',
+        text, re.M,
+    )
+    final_reviewer = policy.group(1) if policy else None
     pattern = r'^## (T\d{2}) — (.+?)\n(.*?)(?=^## T\d{2} — |\Z)'
     for match in re.finditer(pattern, text, re.M | re.S):
         task_id, title, body = match.groups()
@@ -43,6 +48,7 @@ def parse_plan(text: str) -> list[dict]:
         tasks.append({'id': task_id, 'title': title,
                       'owner': people.group(1) if people else '',
                       'reviewer': people.group(2) if people else '',
+                      'self_review_authorized': bool(people and people.group(2) == final_reviewer),
                       'week': int(week.group(1)) if week else None,
                       'dependencies': re.findall(r'T\d{2}', dependency.group(1)) if dependency else []})
     return tasks
@@ -59,7 +65,8 @@ def validate_plan(tasks: list[dict]) -> list[str]:
     for t in tasks:
         if not t['owner'] or not t['reviewer'] or t['week'] is None:
             errors.append(f"{t['id']}: thiếu owner, reviewer hoặc tuần.")
-        if t['owner'] and t['owner'] == t['reviewer']:
+        if (t['owner'] and t['owner'] == t['reviewer']
+                and not t.get('self_review_authorized')):
             errors.append(f"{t['id']}: owner và reviewer trùng nhau.")
         for dep in t['dependencies']:
             if dep not in graph:
@@ -117,12 +124,13 @@ def audit(root: Path, reports_dir: Path | None = None) -> dict:
             'plan_errors': errors, 'total_tasks': len(tasks),
             'reports_directory': str(reports_dir),
             'van_owned_tasks': [t['id'] for t in week1 if t['owner'] == VAN],
-            'van_review_tasks': [t['id'] for t in week1 if t['reviewer'] == VAN],
+            'van_review_tasks': [t['id'] for t in week1 if t['reviewer'] == VAN and t['owner'] != VAN],
+            'van_final_review_tasks': [t['id'] for t in week1 if t['reviewer'] == VAN],
             'manual_checks': [
-                'T01: Văn xác nhận phạm vi; Tùng review có bằng chứng.',
-                'T02: Tùng review; kiểm quyền truy cập link báo cáo của người nhận.',
+                'T01: xác nhận phạm vi; reviewer hiện hành chốt bằng evidence, không suy ra từ file.',
+                'T02: reviewer hiện hành xác nhận; kiểm quyền truy cập link báo cáo của người nhận.',
                 'T03: đủ 5 xác nhận vai trò, reviewer và giờ sẵn có; cập nhật bảng chung.',
-                'T13: evidence T12 API/CVAT thật, review của Tùng và báo cáo cập nhật trước hạn.',
+                'T13: evidence T12 API/CVAT thật, review theo phân công hiện hành; không hồi tố kết quả mới về mốc cũ.',
             ],
             'week1': week1}
 

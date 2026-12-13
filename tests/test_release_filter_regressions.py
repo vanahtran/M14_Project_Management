@@ -225,3 +225,41 @@ window.M14Cases.renderCaseList(container,state).then(()=>{
     assert observed["sent"]["release_id"] == "all"
     assert observed["sent"]["q"] == "người"
     assert 'value="7" selected' not in observed["html"]
+
+
+def test_slow_previous_search_cannot_replace_newer_results():
+    for old_outcome in ("success", "error"):
+        observed = run_node(
+            r"""
+const fs=require('fs'),vm=require('vm');
+const p=JSON.parse(fs.readFileSync(0,'utf8')),pending=[];
+let reload;
+const summary={textContent:''},body={innerHTML:'',querySelector:()=>null};
+const container={innerHTML:'',querySelector:s=>s==='#search-summary'?summary:body};
+const state={filters:{q:'old',tag:'all'}};
+const window={M14Search:{renderFilterBar:()=>'',bindFilterEvents:(c,s,fn)=>{reload=fn}},
+ M14Api:{getFilterOptions:async()=>({}),listCases:filters=>new Promise((resolve,reject)=>{
+  pending.push({filters,resolve,reject});
+ })}};
+vm.runInNewContext(fs.readFileSync('src/frontend/js/cases.js','utf8'),{window});
+(async()=>{
+ const first=window.M14Cases.renderCaseList(container,state);
+ await new Promise(setImmediate);
+ state.filters.q='new';state.filters.tag='car';
+ const second=reload();
+ pending[1].resolve({total:2,items:[{id:2,title:'Latest result',tags:['car']}]});
+ await second;
+ if(p.outcome==='success')pending[0].resolve({total:6,items:[{id:1,title:'Stale result',tags:[]}]});
+ else pending[0].reject(Object.assign(Error('Stale auth failure'),{needsLogin:true}));
+ await first;
+ process.stdout.write(JSON.stringify({summary:summary.textContent,html:body.innerHTML,
+  container:container.innerHTML,oldFilters:pending[0].filters}));
+})().catch(e=>{console.error(e);process.exit(1)});
+""",
+            {"outcome": old_outcome},
+        )
+        assert observed["summary"] == "Tìm thấy 2 case."
+        assert "Latest result" in observed["html"]
+        assert "Stale result" not in observed["html"]
+        assert "Bạn chưa đăng nhập" not in observed["container"]
+        assert observed["oldFilters"] == {"q": "old", "tag": "all"}

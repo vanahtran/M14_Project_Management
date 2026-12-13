@@ -1,10 +1,12 @@
 """Exercise the mock case detail using the shared CVAT validator."""
 
 import json
+import re
 import shutil
 import subprocess
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,5 +58,5 @@ async function run(url, withHelper) {
 
     def test_helper_loaded_before_cases(self):
         html = (ROOT / "src/frontend/index.html").read_text(encoding="utf-8")
-        self.assertLess(html.index('src="js/cvat-link.js"'),
-                        html.index('src="js/cases.js"'))
+        scripts = [urlsplit(src).path for src in re.findall(r'<script[^>]+src="([^"]+)"', html)]
+        self.assertLess(scripts.index("js/cvat-link.js"), scripts.index("js/cases.js"))

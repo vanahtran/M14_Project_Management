@@ -2,12 +2,18 @@
 
 Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Cong viec](https://docs.google.com/spreadsheets/d/1m2G86c2vRVnkY17Z9KEA75iBWuXUWj5J-uHEhPuJTVI/edit?gid=891297318#gid=891297318). Trạng thái, lịch, review và bằng chứng thực tế cập nhật trong Google Sheets; tài liệu repo ghi phạm vi công việc và tiêu chí. Khi đổi phân công, cập nhật bảng chung và các file này trong cùng đợt thay đổi.
 
+<!-- m14-review-policy: final-reviewer=Trần Anh Văn; allow-own-tasks=true -->
+
+## Reviewer hiện hành — 13/12/2026
+
+Văn nhận review cuối toàn bộ task theo chỉ đạo trong chat; owner và người chạy test không đổi. Reviewer bên dưới đã cập nhật sang Văn, kể cả hồ sơ Văn theo chỉ đạo này. Không chuyển các review cũ thành approval của Văn và không tự đánh dấu Done. Xem [TEAM.md](TEAM.md) và [hồ sơ điều phối](docs/VAN_HANDOFF_20261213.md).
+
 ## Cách nhận việc và nghiệm thu
 
 1. Xem [TEAM.md](TEAM.md), nhận đúng Task ID trong Google Sheets và tạo issue theo mẫu Công việc M14.
 2. Đọc file cần tạo/sửa, phụ thuộc, reviewer và tiêu chí ở task bên dưới trước khi tạo nhánh.
 3. Chốt công nghệ tại T05. Các đường dẫn code dưới đây là **file dự kiến tạo**, chưa phải xác nhận chúng đã tồn tại hoặc ứng dụng đã chạy được.
-4. Viết code theo [GUIDE.md](GUIDE.md), mở PR kèm cách kiểm tra; reviewer khác owner xác nhận theo [RULES.md](RULES.md).
+4. Viết code theo [GUIDE.md](GUIDE.md), mở PR kèm cách kiểm tra; Văn review cuối theo [RULES.md](RULES.md).
 5. Cập nhật trạng thái, bằng chứng/PR và ngày xong ở tab Cong viec; kết quả test ở tab Nghiem thu. Cột M của Cong viec lưu bằng chứng/PR; cột H của Nghiem thu lưu evidence, còn cột M của Nghiem thu là file kiểm tra/tham chiếu.
 
 Đề xuất công nghệ: FastAPI/Python + SQLite ở backend, HTML/CSS/JavaScript thuần ở frontend. Khi T05 chốt phương án khác, cập nhật các đường dẫn trước khi bắt đầu code. Báo cáo, slide, video và log có dữ liệu cá nhân lưu ở nơi riêng; `work/` chỉ là file tạm trên máy, không được Git theo dõi.
@@ -28,7 +34,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T01 — Chốt phạm vi MVP
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 2 giờ dự kiến. **Phụ thuộc:** Không có task bắt buộc trước đó.
 - **File cần tạo/sửa:** `GUIDE.md`; `CHECKPOINTS.md`.
 - **Thực hiện:** Đối chiếu MVP 5 phần; ghi ngoài phạm vi; xác nhận tiêu chí với nhóm.
@@ -40,7 +46,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T02 — Lập và lưu báo cáo khởi động
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 1 giờ dự kiến. **Phụ thuộc:** Không có task bắt buộc trước đó.
 - **File cần tạo/sửa:** Ngoài repo: M14_Project_Reports/bao-cao-M14-03-12-2026.md.
 - **Thực hiện:** Giữ báo cáo khởi động ở nơi lưu báo cáo riêng; gắn link bản chung vào cột M khi có.
@@ -52,7 +58,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T03 — Xác nhận vai trò và giờ tham gia
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 2 giờ dự kiến. **Phụ thuộc:** Không có task bắt buộc trước đó.
 - **File cần tạo/sửa:** `TEAM.md`; `CONG_VIEC.md`; `RULES.md`.
 - **Thực hiện:** Xác nhận vai trò, reviewer, giờ mỗi tuần với 5 người; ghi quy ước nhánh và nhận task.
@@ -76,7 +82,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T05 — Thiết kế schema và API
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Owner:** Đinh Hữu Minh. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 4 giờ dự kiến. **Phụ thuộc:** T01.
 - **File cần tạo/sửa:** `docs/ARCHITECTURE.md`; `docs/API.md`; `docs/DATA_MODEL.md`; `GUIDE.md`.
 - **Thực hiện:** Chốt với nhóm đề xuất FastAPI/Python + SQLite + HTML/CSS/JS thuần; định nghĩa schema, endpoint, xác thực/role và JSON ví dụ.
@@ -112,7 +118,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T08 — Dựng giao diện tạo và xem case
 
-- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Đinh Hữu Minh.
+- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 6 giờ dự kiến. **Phụ thuộc:** T04,T05.
 - **File cần tạo/sửa:** `src/frontend/index.html`; `src/frontend/css/styles.css`; `src/frontend/js/app.js`; `src/frontend/js/api.js`; `src/frontend/js/cases.js`.
 - **Thực hiện:** Khởi tạo frontend; làm danh sách, tạo và xem case; nối API T09 qua api.js; xử lý tải ảnh và lỗi.
@@ -124,7 +130,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T09 — API tạo, đọc và lưu case
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Owner:** Đinh Hữu Minh. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 6 giờ dự kiến. **Phụ thuộc:** T05.
 - **File cần tạo/sửa:** `src/backend/app.py`; `src/backend/db.py`; `src/backend/models.py`; `src/backend/routes/cases.py`; `src/backend/requirements.txt`; `tests/test_cases.py`.
 - **Thực hiện:** Khởi tạo FastAPI và SQLite; endpoint tạo/list/detail/search; kiểm tra dữ liệu, lưu ảnh; seed dữ liệu thử.
@@ -136,7 +142,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T10 — Xây reviewer flow bản đầu
 
-- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Đinh Hữu Minh.
+- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 5 giờ dự kiến. **Phụ thuộc:** T05,T09.
 - **File cần tạo/sửa:** `src/backend/routes/reviews.py`; `src/backend/services/review_service.py`; `tests/test_reviews.py`; `docs/API.md`.
 - **Thực hiện:** Tùng làm module duyệt/từ chối; Minh cung cấp model và auth dependency; Hòa ghép giao diện trong cases.js.
@@ -176,7 +182,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T13 — Tổng hợp báo cáo mốc 06/12
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 1, 1 giờ dự kiến. **Phụ thuộc:** T12.
 - **File cần tạo/sửa:** Ngoài repo: báo cáo mốc 06/12; `trong repo: CHECKPOINTS.md`.
 - **Thực hiện:** Lấy demo/PR từ T12; ghi việc xong, vướng, cam kết; lưu báo cáo ngoài repo main.
@@ -188,7 +194,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T14 — Hoàn thiện tìm kiếm và bộ lọc
 
-- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 6 giờ dự kiến. **Phụ thuộc:** T08,T09.
 - **File cần tạo/sửa:** `src/frontend/js/search.js`; `src/frontend/js/cases.js`; `tests/test_search.py`; `docs/API.md`.
 - **Thực hiện:** Làm từ khóa/project/tag/status/version, xóa lọc và trạng thái rỗng; dùng query API cases của T09.
@@ -200,7 +206,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T15 — Phân quyền ở backend
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Đinh Hữu Minh.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T09,T10.
 - **File cần tạo/sửa:** `src/backend/services/auth_service.py`; `src/backend/services/auth_workflow.py`; `src/backend/routes/auth.py`; adapter DB/session; `src/backend/app.py`; `tests/test_permissions.py`.
 - **Thực hiện:** Làm đăng nhập, role phía server và ràng buộc quyền tại API; lấy identity từ xác thực, không tin role client.
@@ -226,7 +232,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T17 — Chụp revision và phát hành guideline
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Đinh Hữu Minh. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 7 giờ dự kiến. **Phụ thuộc:** T15.
 - **File cần tạo/sửa:** `src/backend/routes/guidelines.py`; `src/backend/services/version_service.py`; `src/backend/models.py`; `tests/test_versions.py`.
 - **Thực hiện:** Tạo revision bất biến, phát hành release snapshot và liên kết bản thay thế; đảm bảo thao tác nhất quán.
@@ -238,7 +244,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T18 — Xây export Markdown/PDF
 
-- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 7 giờ dự kiến. **Phụ thuộc:** T17.
 - **File cần tạo/sửa:** `src/backend/routes/exports.py`; `src/backend/services/export_service.py`; `tests/test_exports.py`; `src/backend/requirements.txt`.
 - **Thực hiện:** Xuất Markdown/PDF từ release_id cố định; kèm ảnh, ID, revision và font tiếng Việt; thống nhất dependency với Minh.
@@ -250,7 +256,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T19 — Giao diện lịch sử và guideline
 
-- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Đinh Hữu Minh.
+- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 6 giờ dự kiến. **Phụ thuộc:** T17.
 - **File cần tạo/sửa:** `src/frontend/js/guidelines.js`; `src/frontend/js/history.js`; `src/frontend/index.html`.
 - **Thực hiện:** Hiển thị release, revision cũ và bản thay thế; chọn phiên bản để xem/xuất qua API.
@@ -262,7 +268,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T20 — Ghi reuse và liên kết task
 
-- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 5 giờ dự kiến. **Phụ thuộc:** T17.
 - **File cần tạo/sửa:** `src/backend/routes/reuse.py`; `src/backend/routes/metrics.py`; `src/backend/services/reuse_service.py`; `tests/test_reuse.py`; `tests/test_metrics.py`.
 - **Thực hiện:** Ghi người/task/revision; chống ghi trùng; truy task bị ảnh hưởng khi revision thay thế; cung cấp số liệu thật cho dashboard.
@@ -276,7 +282,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T21 — Dashboard số liệu vận hành
 
-- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 5 giờ dự kiến. **Phụ thuộc:** T20.
 - **File cần tạo/sửa:** `src/frontend/js/dashboard.js`; `src/frontend/index.html`; `docs/METRICS.md`.
 - **Thực hiện:** Hiển thị số case, thời gian xử lý và lượt reuse từ API metrics; ghi định nghĩa và mẫu số.
@@ -290,7 +296,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T22 — Kiểm thử quyền, version và export
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Đinh Hữu Minh.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 5 giờ dự kiến. **Phụ thuộc:** T15,T18,T19.
 - **File cần tạo/sửa:** `tests/test_permissions.py`; `tests/test_versions.py`; `tests/test_exports.py`; `tests/test_reuse.py`; `docs/TEST_MATRIX.md`; `scripts/backup_data.py`; `scripts/restore_data.py`; `tests/test_restore.py`.
 - **Thực hiện:** Chạy quyền/version/export và backup/restore cho beta; ghi lỗi thành issue. Hòa kiểm export do Tùng viết. Viết scripts/backup_data.py và scripts/restore_data.py cho TC11; reuse/metrics kiểm ở T30 tuần 3.
@@ -316,7 +322,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T24 — Review phạm vi và khóa tính năng
 
-- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Tạ Xuân Anh Vũ. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 2 giờ dự kiến. **Phụ thuộc:** T22,T23.
 - **File cần tạo/sửa:** `CHECKPOINTS.md`; `CONG_VIEC.md`; `docs/RELEASE_CHECKLIST.md`.
 - **Thực hiện:** Vũ chủ trì rà soát phạm vi beta và case, tổng hợp tính năng hoãn/lỗi; Văn chốt ưu tiên và điều kiện chuyển sang pilot.
@@ -328,7 +334,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T25 — Báo cáo mốc 10/12 và 13/12
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 2, 2 giờ dự kiến. **Phụ thuộc:** T14.
 - **File cần tạo/sửa:** Ngoài repo: báo cáo 10/12 và 13/12; `trong repo: CHECKPOINTS.md`.
 - **Thực hiện:** Tổng hợp demo và evidence theo mốc; nêu phần chưa làm và điều chỉnh kế hoạch.
@@ -352,7 +358,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T27 — Sửa lỗi giao diện từ pilot
 
-- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Nguyễn Huy Thiên Hòa. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 5 giờ dự kiến. **Phụ thuộc:** T26.
 - **File cần tạo/sửa:** `src/frontend/js/cases.js`; `src/frontend/js/search.js`; `src/frontend/js/guidelines.js`; `src/frontend/js/dashboard.js`.
 - **Thực hiện:** Chỉ sửa module bị issue pilot; thêm bước tái hiện và kiểm lại UI liên quan.
@@ -364,7 +370,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T28 — Sửa lỗi dữ liệu và quyền
 
-- **Owner:** Đinh Hữu Minh. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Đinh Hữu Minh. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 5 giờ dự kiến. **Phụ thuộc:** T26.
 - **File cần tạo/sửa:** `src/backend/routes/`; `src/backend/services/`; `src/backend/models.py`; `tests/test_regressions.py`.
 - **Thực hiện:** Sửa lỗi dữ liệu/quyền theo issue; bổ sung regression cho lỗi đã xác nhận; bảo vệ dữ liệu cũ.
@@ -400,7 +406,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T31 — Chuẩn bị demo và báo cáo cuối
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 4 giờ dự kiến. **Phụ thuộc:** T29.
 - **File cần tạo/sửa:** `docs/DEMO_FLOW.md`; ngoài repo: slide và báo cáo cuối.
 - **Thực hiện:** Chuẩn bị kịch bản 5 phút, chọn case, đối chiếu số liệu và nêu giới hạn; lưu slide/báo cáo riêng.
@@ -412,7 +418,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T32 — Quay video demo và kiểm cách chạy
 
-- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
+- **Owner:** Nguyễn Thế Tùng. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 4 giờ dự kiến. **Phụ thuộc:** T30.
 - **File cần tạo/sửa:** `README.md`; `GUIDE.md`; `src/frontend/README.md`; `src/backend/README.md`; ngoài repo: video demo.
 - **Thực hiện:** Cho thành viên khác clone và chạy theo hướng dẫn; quay video dự phòng sau khi test đạt.
@@ -428,7 +434,7 @@ Phần tài liệu cục bộ T01/T02/T03 được chuẩn bị trên nhánh `va
 
 ## T33 — Bàn giao bản cuối và backlog sau pilot
 
-- **Owner:** Trần Anh Văn. **Reviewer:** Nguyễn Thế Tùng.
+- **Owner:** Trần Anh Văn. **Reviewer:** Trần Anh Văn.
 - **Kế hoạch:** tuần 3, 2 giờ dự kiến. **Phụ thuộc:** T30,T31,T32.
 - **File cần tạo/sửa:** `CHECKPOINTS.md`; `CONG_VIEC.md`; `docs/RELEASE_CHECKLIST.md`; `README.md`.
 - **Thực hiện:** Chốt release/tag sau nghiệm thu; ghi lỗi còn lại, việc sau pilot và owner; dẫn link tài liệu bàn giao.

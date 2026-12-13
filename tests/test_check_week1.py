@@ -25,6 +25,15 @@ class PlanAuditTests(unittest.TestCase):
         self.assertTrue(any('T99' in e for e in errors))
         self.assertTrue(any('vòng lặp' in e for e in errors))
 
+    def test_self_review_exception_requires_explicit_named_policy(self):
+        template = ('## T01 — Example\n'
+                    '- **Owner:** {name}. **Reviewer:** {name}.\n'
+                    '- **Kế hoạch:** tuần 1. **Phụ thuộc:** Không có.\n')
+        policy = '<!-- m14-review-policy: final-reviewer=Trần Anh Văn; allow-own-tasks=true -->\n'
+        self.assertTrue(module.validate_plan(module.parse_plan(template.format(name=module.VAN))))
+        self.assertEqual([], module.validate_plan(module.parse_plan(policy + template.format(name=module.VAN))))
+        self.assertTrue(module.validate_plan(module.parse_plan(policy + template.format(name='Người khác'))))
+
     def test_missing_metadata_or_unreadable_task_format(self):
         tasks = module.parse_plan('## T01 — Example\nNo metadata\n')
         self.assertTrue(module.validate_plan(tasks))
@@ -67,7 +76,9 @@ class PlanAuditTests(unittest.TestCase):
     def test_van_scope_separates_ownership_and_review(self):
         result = module.audit(Path(__file__).resolve().parents[1])
         self.assertEqual(['T01', 'T02', 'T03', 'T13'], result['van_owned_tasks'])
-        self.assertEqual(['T04', 'T06', 'T07', 'T11', 'T12'], result['van_review_tasks'])
+        self.assertEqual(['T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12'], result['van_review_tasks'])
+        self.assertEqual(13, len(result['van_final_review_tasks']))
+        self.assertTrue(set(result['van_owned_tasks']).isdisjoint(result['van_review_tasks']))
 
 
 if __name__ == '__main__':

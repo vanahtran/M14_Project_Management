@@ -1,0 +1,55 @@
+{
+  "_security_note": "KHÔNG chia sẻ file này qua màn hình người tham gia pilot. Không sửa đáp án khóa theo kết quả làm bài.",
+  "answers": {
+    "Q_BASE_01": {
+      "correct_option": "A",
+      "guideline_ref": "R04",
+      "explanation": "Không gán nhãn pedestrian cho hình người trên biển báo giao thông."
+    },
+    "Q_BASE_02": {
+      "correct_option": "C",
+      "guideline_ref": "R02, V04",
+      "explanation": "1 box motorcycle cho xe và tách riêng từng box rider cho 2 người ngồi trên xe."
+    },
+    "Q_BASE_03": {
+      "correct_option": "B",
+      "guideline_ref": "R01, V01, Truncation",
+      "explanation": "Người qua đường bị nhòe nhẹ vẫn nhận diện rõ nên vẽ pedestrian; ô tô cắt mép phải vẫn vẽ box car sát mép."
+    },
+    "Q_BASE_04": {
+      "correct_option": "B",
+      "guideline_ref": "V01, Truncation",
+      "explanation": "Đối tượng bị cắt mép ảnh vẫn vẽ box ôm phần nhìn thấy tới đúng mép ảnh."
+    },
+    "Q_BASE_05": {
+      "correct_option": "B",
+      "guideline_ref": "R01, Occlusion",
+      "explanation": "Chỉ vẽ box ôm phần thân nhìn thấy phía trên vật cản, không kéo xuyên qua thân xe che khuất."
+    },
+    "Q_PILOT_01": {
+      "correct_option": "A",
+      "guideline_ref": "R02, V01, Truncation, Tight Box",
+      "explanation": "Shipper ngồi trên xe là rider, vẽ tới mép ảnh; box car/truck không tính quầng sáng đèn pha."
+    },
+    "Q_PILOT_02": {
+      "correct_option": "B",
+      "guideline_ref": "R04, V04",
+      "explanation": "Thùng gắn cố định trên xe tính vào box motorcycle; ma-nơ-canh không phải người thật."
+    },
+    "Q_PILOT_03": {
+      "correct_option": "B",
+      "guideline_ref": "V01, Occlusion",
+      "explanation": "Trụ cột mảnh che dọc thân xe vẫn giữ 1 box car thống nhất."
+    },
+    "Q_PILOT_04": {
+      "correct_option": "A",
+      "guideline_ref": "V06, Occlusion",
+      "explanation": "Không đoán bừa cho các xe bị che khuất >80% ở hàng sau."
+    },
+    "Q_PILOT_05": {
+      "correct_option": "B",
+      "guideline_ref": "R04, V01, V02",
+      "explanation": "Không gán nhãn biểu tượng sơn trên mặt đường; chỉ gán nhãn phương tiện thật."
+    }
+  }
+}
