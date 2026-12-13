@@ -8,7 +8,7 @@ Theo ủy quyền hoàn tất toàn bộ phần Văn, Codex đã tạo task CVAT
 
 Đã fast-forward `tung` lên `origin/product` `12c69cb`; PR #14 (review/export) đã merge vào `product` từ 10/12. Chạy lại toàn suite trên head này: **375 passed, 1 skipped, 71 subtests passed** (skip symlink Windows, không phải lỗi). [CVAT_SETUP](docs/CVAT_SETUP.md) đã có sidecar ba link thật task 2833105 do Codex kiểm theo ủy quyền Văn; T10/T18 đã có evidence TC04/TC05/TC07 trong [biên bản Văn](docs/VAN_FINAL_CLOSEOUT_20261213.md). T07/T10/T18 vẫn chờ Văn xác nhận nghiệm thu cuối; chưa đánh dấu Done.
 
-Lượt 13/12 trên `75e7277` (đầu PR #33): clone mới + venv riêng, full suite **375 passed, 1 skipped, 71 subtests**, `pip check` sạch; E2E HTTP tạo case → request_info → resubmit → approve → publish → export Markdown/PDF qua auth thật. T32 vẫn chờ thành viên khác chạy GUI và video; không đánh dấu Done.
+Lượt 13/12 trên commit code `75e7277` (PR #33; sau đó chỉ thêm tài liệu): clone mới + venv riêng, full suite **375 passed, 1 skipped, 71 subtests**, `pip check` sạch; E2E HTTP tạo case → request_info → resubmit → approve → publish → export Markdown/PDF qua auth thật. T32 vẫn chờ thành viên khác chạy GUI và video; không đánh dấu Done.
 
 ## Nhận bàn giao Vũ — 13/12/2026
 
