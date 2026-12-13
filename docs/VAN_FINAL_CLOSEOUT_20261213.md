@@ -2,6 +2,12 @@
 
 Codex thực hiện theo ủy quyền mới của Văn trong chat: hoàn thành các phần việc của Văn khi Văn đi có việc; tự tìm đầu vào; dùng CVAT online; được dọn phần thừa cần thiết. Các quyết định kỹ thuật dưới đây đã được thực hiện theo ủy quyền, không còn để Văn quay lại chọn phương án rubric. Không ghi rằng Văn/Tùng/Hòa/Minh trực tiếp làm các thao tác do Codex chạy.
 
+## Bản chốt nhánh tải ảnh trả delta
+
+Sau PR #28, kiểm tra hợp đồng thật của POST attachments cho thấy response chỉ gồm case_id/row_version/attachments. Client đã giữ metadata từ bước PATCH và gộp delta ảnh/version, nên retry resubmit sau upload không gửi PATCH metadata thừa. Test dùng response từ backend/auth thật: trước sửa 5 request, sau sửa 4 request, giữ expected_version=4 và không upload lại ảnh. Lượt GUI/restore ở biên bản PR #28 giữ nguyên phạm vi; bổ sung này được kiểm bằng regression hợp đồng.
+
+Bản code `4b80d71b8c2b0e15dbcee7b21d787a43a70e561a`: toàn suite **376 test/71 subtest qua** trong 41,66 giây; clone sạch/venv riêng cũng **376/71** trong 41,13 giây. Có một cảnh báo dependency hiện có. Các số 375 bên dưới là lượt trước bổ sung này, không bị hồi tố thành số mới.
+
 ## Đã hoàn tất trong đợt này
 
 1. Nhận thêm bàn giao Minh `74e892e`, xác minh GitHub Actions thành công ở [run 49080481348](https://github.com/vanahtran/M14_Project_Management/actions/runs/49080481348); đồng thời nhận lượt CI #2 trên `da33936` ([49082472448](https://github.com/vanahtran/M14_Project_Management/actions/runs/49082472448)), PR #29 đã merge; giữ rõ hai bản ứng dụng và test tự động Ubuntu, không gọi đó là người khác đã thao tác UI.

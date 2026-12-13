@@ -3,10 +3,10 @@
   "performed_by": "Codex theo ủy quyền Văn trong chat, không gán thao tác cho thành viên khác",
   "authority": "hoàn thành hết tất cả các phần việc của tao; dùng CVAT online; được dọn dữ liệu cần thiết sau backup",
   "full_suite": {
-    "passed": 375,
+    "passed": 376,
     "subtests_passed": 71,
     "warnings": 1,
-    "seconds": 32.94
+    "seconds": 41.66
   },
   "base_clean_clone": {
     "passed": 369,
@@ -121,10 +121,10 @@
     "T03 confirmation hours and historical submission links remain unverified"
   ],
   "final_clean_clone": {
-    "sha": "d0543fadbc34df438bb6675c938dd3df1249e5ca",
-    "passed": 375,
+    "sha": "4b80d71b8c2b0e15dbcee7b21d787a43a70e561a",
+    "passed": 376,
     "subtests": 71,
-    "seconds": 32.63,
+    "seconds": 41.13,
     "fresh_venv": true,
     "guide_migration_users_import_idempotence_http": true,
     "cases": 30,
@@ -141,5 +141,33 @@
     "run_date": "2026-12-13",
     "unittest_passed": 105,
     "claim": "Re-run historical code now; not evidence of actions performed on 06/12."
+  },
+  "previous_full_suite_375": {
+    "passed": 375,
+    "subtests_passed": 71,
+    "warnings": 1,
+    "seconds": 32.94
+  },
+  "previous_clean_clone_375": {
+    "sha": "d0543fadbc34df438bb6675c938dd3df1249e5ca",
+    "passed": 375,
+    "subtests": 71,
+    "seconds": 32.63,
+    "fresh_venv": true,
+    "guide_migration_users_import_idempotence_http": true,
+    "cases": 30,
+    "real_cvat_links": 3,
+    "pending_cvat": 27
+  },
+  "attachment_delta_followup": {
+    "response_keys": [
+      "case_id",
+      "row_version",
+      "attachments"
+    ],
+    "retry_request_count_before": 5,
+    "retry_request_count_after": 4,
+    "expected_resubmit_version": 4,
+    "source": "Real auth/backend response passed through executable frontend regression; not a claim of a new browser recording."
   }
 }

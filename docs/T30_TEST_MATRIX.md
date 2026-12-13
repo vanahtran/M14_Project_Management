@@ -23,8 +23,10 @@ Tùng giữ owner tổng hợp T30; Văn review cuối. Codex thực hiện lư�
 
 - [Biên bản phần Văn](VAN_FINAL_CLOSEOUT_20261213.md), [evidence JSON](evidence/van-final-closeout-20261213.json).
 - Log/JUnit, DB count/hash, before/after export và bản báo cáo ở `../M14_Project_Reports/final-closeout-20261213/`; DB/credentials/backup QA ở work, không commit.
-- Full suite 375 test/71 subtest qua. [Minh QA Ubuntu](MINH_QA_20261213.md) độc lập trên product 2ed4af4/da33936; không gọi là đã kiểm hai bản sửa UI mới.
+- Full suite 376 test/71 subtest qua. [Minh QA Ubuntu](MINH_QA_20261213.md) độc lập trên product 2ed4af4/da33936; không gọi là đã kiểm hai bản sửa UI mới.
 - Các bước browser đã quan sát trong chat. Không tự tạo tên file screenshot/video chưa lưu.
 - T32 cần bằng chứng người khác chạy/GUI/video theo tiêu chí gốc. Agent QA vẫn giữ riêng, không nhập vào tab Pilot người dùng.
 
 Chỉ đóng T30 khi TC12 và các lỗi chặn/đầu vào bắt buộc còn lại đạt; không thay tiêu chí để tự chốt Done. Có sửa runtime mới sau lượt này phải kiểm lại phần ảnh hưởng và ghi SHA/evidence mới.
+
+Bản chốt tải ảnh giữ metadata khi API trả delta; regression backend/auth DTO thật FAIL trước/PASS sau. Browser evidence trước đó giữ riêng theo SHA, xem biên bản phần Văn.
