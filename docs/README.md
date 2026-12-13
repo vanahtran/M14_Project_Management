@@ -14,12 +14,12 @@ Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách 
 - [Cải tiến giao diện workspace](UI_POLISH_REVIEW.md): responsive, bộ lọc, bàn phím, kết quả kiểm Chrome và giới hạn UI còn dùng mock.
 - [Tùng phản hồi T05](T05_TUNG_REVIEW.md): interface model/auth/review và các điểm cần Minh chốt trước T09/T10.
 - [Hướng dẫn CVAT và kiểm link job/frame](CVAT_SETUP.md): cấu trúc link, allowlist và bằng chứng T07.
-- [Hợp đồng lõi review T10](T10_REVIEW_CONTRACT.md): state machine, mã lỗi và phần Minh/Hòa cần ghép.
+- [Hợp đồng lõi review T10](T10_REVIEW_CONTRACT.md): state machine, mã lỗi và trạng thái tích hợp product.
 - [Seed dry-run và kế hoạch import T12](T12_SEED_IMPORT.md): map seed → DB, xử lý placeholder CVAT, transaction khi T09 lên.
 - [Import seed vào SQLite](SEED_IMPORT.md): preview/apply 30 case, chống trùng, rollback và hướng dẫn chạy bằng user có sẵn.
-- [Hợp đồng export T18](T18_EXPORT_CONTRACT.md): renderer Markdown từ release snapshot, mã lỗi và phần PDF còn chờ.
+- [Hợp đồng export T18](T18_EXPORT_CONTRACT.md): renderer Markdown/PDF từ release snapshot, mã lỗi và trạng thái tích hợp product.
 - [Backup/restore SQLite và ảnh T22](T22_BACKUP_RESTORE.md): manifest hash, lệnh chạy và tiêu chí TC11.
-- [Ma trận nghiệm thu TC01–TC12 T30](T30_TEST_MATRIX.md): khung evidence, phân công review chéo, chưa chạy nghiệm thu.
+- [Ma trận nghiệm thu TC01–TC12 T30](T30_TEST_MATRIX.md): QA kỹ thuật TC01–TC11, TC12 chờ dữ liệu người tham gia và Văn review cuối.
 - [Checklist clone sạch và video T32](T32_CLEAN_CLONE_CHECKLIST.md): bước kiểm trên máy khác, evidence và điều kiện chưa đạt.
 
 - [Sổ tay làm việc](So_tay_dieu_hanh_M14.html)

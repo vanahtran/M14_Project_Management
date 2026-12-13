@@ -1,9 +1,9 @@
 # T18 — Hợp đồng export Markdown/PDF
 
-- **Task:** T18 — Xây export Markdown/PDF. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Nguyễn Huy Thiên Hòa.
-- **Trạng thái:** **Backend đã tích hợp trên nhánh `tung`, chưa phải T18 Done.** Route Markdown/PDF dùng auth chung đã đăng ký; repository trả ReleaseDetail từ snapshot published và kiểm bytes/hash ảnh thật. Mẫu export, evidence TC07 và xác nhận của Hòa còn chờ.
-- **Đã làm:** renderer Markdown/PDF, `SQLiteExportRepository`, `routes/exports.py`, đăng ký route/capability trong `integration.py` và test tích hợp DB/auth thật.
-- **Chưa làm:** mẫu export v1/v1.1 lưu ngoài repo, evidence TC07 trên máy nhóm/UI và Hòa review.
+- **Task:** T18 — Xây export Markdown/PDF. **Owner:** Nguyễn Thế Tùng. **Reviewer hiện hành:** Trần Anh Văn (phân công 13/12); **reviewer gốc:** Nguyễn Huy Thiên Hòa.
+- **Trạng thái:** **Backend đã merge vào `product` qua PR #14; chưa phải T18 Done.** Route Markdown/PDF dùng auth chung đã đăng ký; repository trả ReleaseDetail từ snapshot published và kiểm bytes/hash ảnh thật. Evidence TC07 đã ghi trong [biên bản QA của Văn](VAN_FINAL_CLOSEOUT_20261213.md); mẫu export ngoài repo và xác nhận nghiệm thu cuối còn chờ.
+- **Đã làm:** renderer Markdown/PDF, `SQLiteExportRepository`, `routes/exports.py`, đăng ký route/capability trong `integration.py` và test tích hợp DB/auth thật; đã merge vào `product` qua PR #14.
+- **Chưa làm:** xác nhận mẫu export v1/v1.1 ngoài repo (biên bản Văn ghi tại `M14_Project_Reports/final-closeout-20261213/`, không có trên máy Tùng) và xác nhận nghiệm thu cuối của Văn.
 - **Phụ thuộc:** T17 (ReleaseDetail + snapshot) và API.md mục 6.
 
 **Bản sửa sau review PR #14 — Minh:** `integration.py` truyền `settings.cvat_allowed_hosts` vào `create_export_router(..., allowed_cvat_hosts=...)`, dùng cùng allowlist với tạo case/review. Markdown và PDF không đọc lại cấu hình env khác với Settings của app. Caller dùng factory độc lập và không truyền keyword mới vẫn dùng env như trước. Test hồi quy kiểm custom host trong Settings khi `CVAT_ALLOWED_HOSTS` cố ý khác.
@@ -157,7 +157,8 @@ python -m pytest -q tests/test_exports.py tests/test_pdf_export.py tests/test_t1
 - [x] `routes/exports.py` + ghép T17, đăng ký trong app.
 - [x] Kiểm ảnh/hash thật trước khi trả file.
 - [x] Kiểm nội dung và font PDF tiếng Việt với snapshot thật trên DB test.
-- [ ] Mẫu export v1/v1.1 lưu ngoài repo + evidence TC07.
-- [ ] Hòa review T18.
+- [x] Evidence TC07: QA tải MD/PDF v1/v1.1 từ UI, kiểm 5 ảnh/5 trang và tiếng Việt trong biên bản Văn.
+- [ ] Mẫu export v1/v1.1 ngoài repo: cần Văn xác nhận đường dẫn `M14_Project_Reports/final-closeout-20261213/` (không có trên máy Tùng).
+- [ ] Văn xác nhận nghiệm thu T18 (reviewer hiện hành); Hòa là reviewer gốc.
 
-Chỉ đánh dấu T18 Done sau khi có mẫu xuất thực, evidence TC07 và Hòa xác nhận.
+Chỉ đánh dấu T18 Done sau khi Văn xác nhận mẫu xuất, evidence TC07 và nghiệm thu.

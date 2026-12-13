@@ -4,6 +4,10 @@
 
 Theo ủy quyền hoàn tất toàn bộ phần Văn, Codex đã tạo task CVAT online 2833105 và kiểm ba job/frame, triển khai bundle rubric v0.2 giữ nguyên QA cũ, sửa owner UI bổ sung/resubmit và race tìm kiếm. Full suite 375 test/71 subtest qua, browser hai role và backup/restore 13 bảng/6 ảnh/3 release qua. [Biên bản hiện hành](docs/VAN_FINAL_CLOSEOUT_20261213.md) liệt kê TC01–TC11 đã kiểm, TC12 và T32/nguồn xác nhận lịch sử chưa đủ; không tag release hoặc giả approval của thành viên.
 
+## Đồng bộ nhánh Tùng — 13/12/2026
+
+Đã fast-forward `tung` lên `origin/product` `12c69cb`; PR #14 (review/export) đã merge vào `product` từ 10/12. Chạy lại toàn suite trên head này: **375 passed, 1 skipped, 71 subtests passed** (skip symlink Windows, không phải lỗi). [CVAT_SETUP](docs/CVAT_SETUP.md) đã có sidecar ba link thật task 2833105 do Codex kiểm theo ủy quyền Văn; T10/T18 đã có evidence TC04/TC05/TC07 trong [biên bản Văn](docs/VAN_FINAL_CLOSEOUT_20261213.md). T07/T10/T18 vẫn chờ Văn xác nhận nghiệm thu cuối; chưa đánh dấu Done.
+
 ## Nhận bàn giao Vũ — 13/12/2026
 
 PR #27 (`51770d5`) đã qua review kỹ thuật; raw CSV/JSON tái tính khớp 30 câu, mỗi điều kiện 15/15, 15 event/15 retry và 3 task/revision. Nhận manifest tái lập cohort agent; chưa coi là khóa trước đo cho cohort mới. Audit kế hoạch đã hỗ trợ chính sách Văn review cuối có khai báo; toàn suite **369 test/71 subtest** qua. [Kết luận và rubric đề xuất](docs/VAN_VU_REVIEW_20261213.md) phân biệt QA agent với pilot người dùng; chưa ghi approval của Văn hoặc Done/TC12.

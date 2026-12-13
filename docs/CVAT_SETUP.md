@@ -5,7 +5,7 @@
 - **Phạm vi:** MVP chỉ lưu và mở link CVAT thủ công. Không gọi API CVAT, không đồng bộ annotation và không tải nội dung từ URL người dùng nhập.
 - **Đầu ra:** `src/frontend/js/cvat-link.js` (helper), `tests/test_cvat_links.py` (test), tài liệu này và bảng bằng chứng ba link thật.
 
-Trạng thái ngày 06/12/2026: helper + test + hướng dẫn đã soạn; **ba link CVAT thật chưa được xác minh** vì cần quyền truy cập job thật. Không đánh dấu T07 Done trước khi điền bảng bằng chứng và reviewer xác nhận.
+Trạng thái 13/12/2026: helper + test + hướng dẫn đã có trong `product`; ba link CVAT thật đã được mở và đối chiếu job/frame trong task online 2833105 (mục 8), evidence TC03 đã ghi trong [biên bản QA của Văn](VAN_FINAL_CLOSEOUT_20261213.md) và [T30_TEST_MATRIX](T30_TEST_MATRIX.md). **T07 chưa Done** vì còn chờ reviewer hiện hành Văn xác nhận nghiệm thu. Việc mở/kiểm ba job do Codex thực hiện theo ủy quyền Văn; tài liệu không ghi thay thao tác của thành viên.
 
 ## 1. Cấu trúc link được chấp nhận
 
@@ -193,7 +193,7 @@ function isValidCvatUrl(url) {
 
 ### 7.4. `product`
 
-Helper đã vào `product` qua PR #4; tích hợp với giao diện mock được chuẩn bị trên nhánh `tung`. Backend vẫn cần kiểm link độc lập.
+Helper đã vào `product` qua PR #4; frontend hiện dùng API/auth thật. Backend vẫn kiểm link độc lập.
 
 ## 8. Bằng chứng kiểm ba link thật — 13/12/2026
 
@@ -245,11 +245,12 @@ Các URL trong test là URL tổng hợp; test **không** chứng minh một job
 - [x] Test cho link hợp lệ, link lỗi và placeholder.
 - [x] Ba link CVAT thật mở đúng job/frame (mục 8), Codex kiểm theo ủy quyền Văn.
 - [x] Review kỹ thuật thực hiện theo ủy quyền Văn trong chat; không ghi Văn trực tiếp mở từng frame.
-- [ ] Cập nhật evidence/TC03 khi có link thật.
+- [x] Cập nhật evidence/TC03: TC03 trong biên bản QA 13/12 và T30_TEST_MATRIX.
+- [ ] Văn xác nhận nghiệm thu T07.
 
 ## 11. Giới hạn và việc cần phối hợp
 
 - Helper không xác nhận link “mở đúng frame” — chỉ kiểm tra cấu trúc. Việc mở và đối chiếu phải làm thủ công.
 - Nếu CVAT đổi format URL, cập nhật `TASK_JOB_PATH`/`JOB_ONLY_PATH`, test và tài liệu này.
 - Backend T09/T10 phải validate lại bằng allowlist; không tin kết quả từ client.
-- Khi có 3 link thật, cập nhật bảng mục 8, chụp evidence và nhờ Văn review trước khi đánh dấu Done.
+- Ba link thật và evidence TC03 đã có; còn chờ Văn xác nhận nghiệm thu trước khi đánh dấu T07 Done.

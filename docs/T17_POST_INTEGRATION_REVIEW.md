@@ -50,8 +50,8 @@ Kết quả cuối trên Windows: **224 test passed, 71 subtests passed**; gồm
 
 ## Phần còn chờ tích hợp nhóm
 
-- Review T10: concrete SQLite repository/transaction/CAS và route review/history/resubmit do Tùng nối — **đã có trên nhánh `tung`** với DB/auth/cookie/CSRF thật và test đồng thời hai reviewer.
-- Export T18: concrete snapshot/bytes repository và route Markdown/PDF được đăng ký với auth chung — **đã có trên nhánh `tung`**; test ở đây chỉ chứng minh tương thích renderer.
+- Review T10: concrete SQLite repository/transaction/CAS và route review/history/resubmit do Tùng nối — **đã có trong `product`** qua PR #14, với DB/auth/cookie/CSRF thật và test đồng thời hai reviewer.
+- Export T18: concrete snapshot/bytes repository và route Markdown/PDF được đăng ký với auth chung — **đã có trong `product`** qua PR #14; test ở đây chỉ chứng minh tương thích renderer.
 - Hòa ghép UI nghiệp vụ với API thật; Vũ ghép reuse/metrics. T17 không tự bật các capability này.
 - TC06 qua UI/máy thành viên khác và nghiệm thu đầy đủ còn cần bằng chứng nhóm. Kết quả backend không tự chuyển trạng thái các task của thành viên sang Done.
 
