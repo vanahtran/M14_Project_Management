@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-13",
+  "task": "T32",
+  "run": "clean-clone technical verification",
+  "performed_by": "Codex trên máy hiện hành theo ủy quyền; không phải thành viên khác chạy GUI hoặc quay video",
+  "commit": {
+    "sha": "75e727730b40f1ca73c70f46141873a07f2016b6",
+    "branch": "tung",
+    "note": "Các commit sau 75e7277 trong PR #33 chỉ sửa tài liệu."
+  },
+  "base_product": {
+    "sha": "12c69cb5c17cdafc249c1eb80ec94db6431e616b",
+    "merge": "PR #32"
+  },
+  "environment": {
+    "os": "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "python": "3.11.15",
+    "node": "24.14.1",
+    "node_npm": "11.19.0"
+  },
+  "setup": {
+    "clone": "Clone mới từ GitHub, không copy venv/node_modules/DB/uploads",
+    "venv": "Venv mới, cài requirements-dev",
+    "database": "SQLite mới trong thư mục work riêng, không commit",
+    "uploads": "Thư mục ảnh mới trong thư mục work riêng, không commit",
+    "schema_revision": "0003_t20",
+    "accounts": [
+      "annotator (role annotator, mật khẩu nhập kín)",
+      "reviewer (role reviewer, mật khẩu nhập kín)"
+    ],
+    "seed": {
+      "inserted": 30,
+      "copied_images": 30,
+      "cvat_pending": 27,
+      "rerun_inserted": 0,
+      "rerun_unchanged": 30
+    }
+  },
+  "suite": {
+    "passed": 375,
+    "skipped": 1,
+    "skip_reason": "Symlink test trên Windows thiếu quyền tạo link",
+    "subtests_passed": 71,
+    "seconds": 203.89,
+    "warning": "Starlette TestClient dùng httpx bị deprecation; không phải lỗi test"
+  },
+  "pip_check": "No broken requirements found.",
+  "health": {
+    "status": 200,
+    "schema_revision": "0003_t20",
+    "capabilities": {
+      "auth": true,
+      "reviews": true,
+      "releases": true,
+      "exports": true,
+      "reuse": true,
+      "metrics": true
+    }
+  },
+  "e2e": {
+    "anonymous_cases": 401,
+    "login": {
+      "annotator": 200,
+      "reviewer": 200
+    },
+    "seed_cases_total": 30,
+    "seed_case_id": 1,
+    "seed_image": {
+      "bytes": 406807,
+      "sha256": "e3a65368adfb14bd8214d08bcafacc0198a48362f2459041be64aecefb6f9e0b",
+      "cvat_url": "https://app.cvat.ai/tasks/2833105/jobs/4821127?frame=0"
+    },
+    "created_case": {
+      "id": 31,
+      "case_code": "CASE-3EEE19CBA4324A91",
+      "status": "resolved",
+      "row_version": 5,
+      "attachments": 1
+    },
+    "review": {
+      "request_info": 201,
+      "owner_supplement": 200,
+      "owner_resubmit": 200,
+      "approve": 201,
+      "review_events": 2,
+      "decision_revision_id": 1,
+      "decision_revision_no": 1,
+      "history_total": 2,
+      "history_leaks_gold": false
+    },
+    "release": {
+      "id": 1,
+      "version_label": "v1",
+      "status": "published",
+      "is_current": true,
+      "row_version": 2
+    },
+    "exports": {
+      "markdown": {
+        "status": 200,
+        "bytes": 1619,
+        "sha256": "254b796c692dc8b0dab03c948655b5b81e216cabab10b5ca3490a1401c2fe0f4",
+        "contains_attachment_route": true
+      },
+      "pdf": {
+        "status": 200,
+        "bytes": 26546,
+        "sha256": "360ca3b44d365b9956113f65e8295a37851706c812d3cf1b1487aca03fa551b3",
+        "starts_with_pdf_header": true,
+        "pages": 3,
+        "has_embedded_image": true
+      }
+    },
+    "metrics": {
+      "status": 200,
+      "project_id": 1,
+      "from": "2026-12-01T00:00:00Z",
+      "to": "2026-12-21T00:00:00Z",
+      "data_kind": "demo"
+    }
+  },
+  "not_covered": [
+    "Thành viên khác clone và chạy GUI trên máy riêng",
+    "Video demo thực được quay, mở được và bàn giao link",
+    "Văn xác nhận nghiệm thu T32",
+    "T30 TC12 có raw log/người tham gia thật"
+  ],
+  "note": "Đây là bằng chứng kỹ thuật trên máy hiện hành, không thay tiêu chí người khác chạy/GUI/video. DB, uploads, mật khẩu và cookie không nằm trong repo."
+}

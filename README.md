@@ -6,7 +6,7 @@ Web app dùng bên cạnh CVAT để lưu, tìm kiếm và duyệt quyết đị
 
 **Điều phối hiện hành:** Văn review cuối toàn bộ task/TC theo chỉ đạo ngày 13/12; xem [hồ sơ phần Văn](docs/VAN_HANDOFF_20261213.md), môi trường QA, evidence và điều kiện nghiệm thu.
 
-**Cập nhật 13/12/2026:** Đã rà toàn bộ nhánh nhóm; xem [biên bản tích hợp và đề xuất việc tiếp](docs/INTEGRATION_20261213.md). Suite hiện tại 355 test và 71 subtest qua; còn nghiệm thu CVAT/máy nhóm/T30/T32.
+**Cập nhật 13/12/2026:** Đã rà toàn bộ nhánh nhóm; xem [biên bản tích hợp và đề xuất việc tiếp](docs/INTEGRATION_20261213.md). Suite trên `bf7f4ff` là 355 test và 71 subtest qua; lượt sau trên `12c69cb`/`75e7277` là **375 passed, 1 skipped, 71 subtests** (skip symlink Windows); còn nghiệm thu CVAT/máy nhóm/T30/T32.
 
 **Cập nhật 11/12/2026 (lịch sử):** `product` đã tích hợp auth, UI/API case, review, release/snapshot, export, reuse và metrics/dashboard; nút reuse mới đã có. Các đoạn bàn giao cũ bên dưới ghi trạng thái lịch sử. Xem [kiểm tra và phần việc Văn](docs/VAN_CLOSEOUT_REVIEW.md), [demo hiện hành](docs/DEMO_FLOW.md) và [điều kiện release](docs/RELEASE_CHECKLIST.md). Chưa có nghiệm thu cuối, pilot thật hoặc xác nhận máy thành viên khác; tích hợp code chưa đồng nghĩa Done.
 

@@ -20,7 +20,7 @@ Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách 
 - [Hợp đồng export T18](T18_EXPORT_CONTRACT.md): renderer Markdown/PDF từ release snapshot, mã lỗi và trạng thái tích hợp product.
 - [Backup/restore SQLite và ảnh T22](T22_BACKUP_RESTORE.md): manifest hash, lệnh chạy và tiêu chí TC11.
 - [Ma trận nghiệm thu TC01–TC12 T30](T30_TEST_MATRIX.md): QA kỹ thuật TC01–TC11, TC12 chờ dữ liệu người tham gia và Văn review cuối.
-- [Checklist clone sạch và video T32](T32_CLEAN_CLONE_CHECKLIST.md): bước kiểm trên máy khác, evidence và điều kiện chưa đạt.
+- [Checklist clone sạch và video T32](T32_CLEAN_CLONE_CHECKLIST.md): đã kiểm clone kỹ thuật tới `75e7277`; còn người khác chạy GUI/video và Văn nghiệm thu.
 
 - [Sổ tay làm việc](So_tay_dieu_hanh_M14.html)
 - [Quy trình GitHub](GITHUB.md)
