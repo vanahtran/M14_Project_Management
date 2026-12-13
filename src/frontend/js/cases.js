@@ -596,7 +596,8 @@
               current = await global.M14Api.updateCase(c.id, { expected_version: current.row_version, ...changes });
             }
             if (files.length) {
-              current = await global.M14Api.addCaseAttachments(c.id, current.row_version, files, sourceRef, sourceNote);
+              const uploaded = await global.M14Api.addCaseAttachments(c.id, current.row_version, files, sourceRef, sourceNote);
+              current = { ...current, row_version: uploaded.row_version, attachments: uploaded.attachments };
               images.value = "";
             }
             current = await global.M14Api.resubmitCase(c.id, current.row_version);
