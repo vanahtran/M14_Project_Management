@@ -1,5 +1,9 @@
 # M14 — Guideline Decision Log App · Các mốc triển khai
 
+## Nhận bàn giao Vũ — 13/12/2026
+
+PR #27 (`51770d5`) đã qua review kỹ thuật; raw CSV/JSON tái tính khớp 30 câu, mỗi điều kiện 15/15, 15 event/15 retry và 3 task/revision. Nhận manifest tái lập cohort agent; chưa coi là khóa trước đo cho cohort mới. Audit kế hoạch đã hỗ trợ chính sách Văn review cuối có khai báo; toàn suite **369 test/71 subtest** qua. [Kết luận và rubric đề xuất](docs/VAN_VU_REVIEW_20261213.md) phân biệt QA agent với pilot người dùng; chưa ghi approval của Văn hoặc Done/TC12.
+
 ## Điều phối phần Văn — 13/12/2026
 
 Văn nhận review cuối toàn bộ task/TC theo chỉ đạo trong chat; owner/người chạy kiểm không đổi. Đã lập [hồ sơ nghiệm thu và bàn giao](docs/VAN_HANDOFF_20261213.md), cập nhật phân công và chuẩn bị báo cáo 13/12/T31 ngoài repo. Bản ứng dụng ứng viên `2ed4af4`; chỉ tự kiểm kỹ thuật, chưa xác nhận TC/CVAT/pilot người dùng hoặc tag release. Các reviewer ghi trong biên bản cũ giữ nghĩa lịch sử.

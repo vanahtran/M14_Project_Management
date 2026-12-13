@@ -4,10 +4,10 @@ Cập nhật 13/12/2026. Văn review/chốt cuối toàn bộ theo chỉ đạo 
 
 | Điều kiện | Người bàn giao | Trạng thái |
 |---|---|---|
-| Phạm vi MVP/T24 | Vũ tổng hợp, Văn chốt | MVP 2D/link thủ công giữ nguyên; cần nguồn xác nhận và review guideline/gold VAN-R01–R03 |
+| Phạm vi MVP/T24 | Vũ tổng hợp, Văn chốt | MVP 2D/link thủ công giữ nguyên; mapping/rubric đã được Codex rà cụ thể tại VAN_VU_REVIEW_20261213.md; Văn cần chốt rubric/bộ mới |
 | CVAT thật/T07 | Tùng | Chờ ba link/quyền/ảnh job-frame; seed vẫn 30 pending |
 | Dữ liệu T06/T16, protocol T11 | Vũ | Seed dry-run 30/30 hợp lệ kỹ thuật; cần review nội dung/nguồn/gold |
-| Pilot/T26 và phân tích T29 | Vũ | Agent QA đã bàn giao riêng; Sheet Pilot người dùng chưa đo; cần raw log/mẫu số/giới hạn và kiểm đầu vào VAN-R05 |
+| Pilot/T26 và phân tích T29 | Vũ | Raw agent đã nhận/tái tính khớp; VAN-R05 có validator qua review. Sheet Pilot người dùng chưa đo; cần cohort/log người dùng hoặc quyết định đổi phạm vi |
 | UI/backend T27/T28 | Hòa/Minh | Giữ các fix đã merge; nhận lỗi/retest mới hoặc biên bản không phát sinh lỗi |
 | Nghiệm thu cuối/T30 | Tùng tổng hợp | Chờ Văn chốt đủ TC01–TC12 trên SHA/môi trường, đóng lỗi chặn |
 | Demo/báo cáo/T31 | Văn | Có kịch bản/nội dung, báo cáo 13/12; chờ số T29 và rehearsal thật |
@@ -32,7 +32,7 @@ Cập nhật 13/12/2026. Văn review/chốt cuối toàn bộ theo chỉ đạo 
 | CVAT, nghiệm thu T30 và clone sạch/video | Tùng |
 | Đồng bộ UI_FLOW/API, kiểm export và sửa lỗi UI | Hòa |
 | Review/version/auth/restore và sửa lỗi dữ liệu/quyền | Minh |
-| Nguồn ảnh, guideline/gold, kiểm đầu vào/mẫu số, raw log/pilot | Vũ |
+| Guideline/gold phiên bản mới và pilot người dùng; raw agent/validator đã bàn giao | Vũ |
 | Xác nhận, review cuối, báo cáo/demo và release | Văn |
 | UI tạo/publish guideline | Chưa giao thêm; demo dùng API reviewer hiện có |
 | AI tìm kiếm/3D/plugin CVAT | Ngoài MVP, chưa lên lịch |

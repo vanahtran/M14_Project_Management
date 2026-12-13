@@ -2,6 +2,10 @@
 
 Thực hiện: Codex theo yêu cầu Văn “làm phần của Văn đi”. Người review/chốt cuối: **Văn** theo chỉ đạo trong chat; không coi nội dung Codex soạn là Văn đã duyệt.
 
+## Nhận thêm bàn giao Vũ sau hồ sơ ban đầu
+
+Đã nhận ZIP/raw CSV/JSON và review PR #27 ngày 13/12. [Kết quả review Vũ](VAN_VU_REVIEW_20261213.md) thay các mô tả “chờ raw log agent/VAN-R05 chưa có validator” ở hồ sơ lịch sử bên dưới: tái tính khớp 30 câu, 15 event/15 retry; fingerprint 40 ảnh khớp. Validator được nhận, audit reviewer đã sửa, toàn suite 369 test/71 subtest qua. Pilot người dùng và phê duyệt rubric mới vẫn chờ; không đổi kết quả TC thành Đạt.
+
 ## Bản và phạm vi được chuẩn bị
 
 - SHA ứng dụng ứng viên: `2ed4af4f52a0b1c576a69d67e8fcca6027b0a64e` (`product`, PR #25/#26 đã merge). Đây là bản để nhận bài/kiểm, chưa là SHA đã nghiệm thu T30.

@@ -1,0 +1,12 @@
+{
+  "bundle_id": "agent-qa-20261212-existing",
+  "recorded_at_review": "2026-12-13",
+  "purpose": "Reproduce existing agent QA only; not evidence of pre-measurement locking for a new cohort",
+  "hashes": {
+    "questions": "4f2a8c23f1cad53b2cdc8920275f319b36080676ef764fdcd39fc593e1d5e7dd",
+    "gold": "8196688b3ac2b07c6e7269340073ef790d25c5f380019fa321688e6afba4dbe8",
+    "protocol": "019872860798ccc93075a72d1f11fc94ca5d7f367b5687f4000bb321faf399b9"
+  },
+  "log_sha256": "71968a2326e0c87d79a274701290155fc2c4e3103a033cc49e40803061decd36",
+  "zip_sha256": "4d9f610d7aa1c08cc2858b9b02be8e10ae8d031c390ddca33b375dd125ad6392"
+}

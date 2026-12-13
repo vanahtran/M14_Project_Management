@@ -2,6 +2,8 @@
 
 Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Cong viec](https://docs.google.com/spreadsheets/d/1m2G86c2vRVnkY17Z9KEA75iBWuXUWj5J-uHEhPuJTVI/edit?gid=891297318#gid=891297318). Trạng thái, lịch, review và bằng chứng thực tế cập nhật trong Google Sheets; tài liệu repo ghi phạm vi công việc và tiêu chí. Khi đổi phân công, cập nhật bảng chung và các file này trong cùng đợt thay đổi.
 
+<!-- m14-review-policy: final-reviewer=Trần Anh Văn; allow-own-tasks=true -->
+
 ## Reviewer hiện hành — 13/12/2026
 
 Văn nhận review cuối toàn bộ task theo chỉ đạo trong chat; owner và người chạy test không đổi. Reviewer bên dưới đã cập nhật sang Văn, kể cả hồ sơ Văn theo chỉ đạo này. Không chuyển các review cũ thành approval của Văn và không tự đánh dấu Done. Xem [TEAM.md](TEAM.md) và [hồ sơ điều phối](docs/VAN_HANDOFF_20261213.md).
