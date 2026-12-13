@@ -195,19 +195,25 @@ function isValidCvatUrl(url) {
 
 Helper đã vào `product` qua PR #4; tích hợp với giao diện mock được chuẩn bị trên nhánh `tung`. Backend vẫn cần kiểm link độc lập.
 
-## 8. Bằng chứng kiểm ba link thật
+## 8. Bằng chứng kiểm ba link thật — 13/12/2026
 
-Ba dòng dưới đây là **điều kiện bắt buộc** của T07. Chỉ điền sau khi mở link trên CVAT và đối chiếu đúng job/frame với case. Không dùng các URL tổng hợp trong test để thay thế.
+Codex thực hiện theo ủy quyền Văn khi yêu cầu hoàn tất toàn bộ phần Văn và dùng CVAT online. Task thật **M14-T07-2D-QA-2026-12-13**, ID **2833105**, ba ảnh seed có nguồn trong SOURCES, segment size 1/overlap 0. Đã mở từng job trong trình duyệt và đối chiếu tên ảnh, số frame, nội dung ảnh thực.
 
-| # | Case seed | Link CVAT thật | Task/Job | Frame | Mở đúng job/frame? | Người kiểm | Ngày | Evidence |
-|---|---|---|---|---|---|---|---|---|
-| 1 | ADAS-001 | Chưa có | — | — | Chưa kiểm | Tùng | — | — |
-| 2 | ADAS-011 | Chưa có | — | — | Chưa kiểm | Tùng | — | — |
-| 3 | ADAS-030 | Chưa có | — | — | Chưa kiểm | Tùng | — | — |
+| Case | Job | Frame | Link thật | Người kiểm/ngày |
+|---|---:|---:|---|---|
+| ADAS-001 | 4821127 | 0 | [Mở CVAT](https://app.cvat.ai/tasks/2833105/jobs/4821127?frame=0) | Codex theo ủy quyền Văn, 13/12/2026 |
+| ADAS-011 | 4821128 | 1 | [Mở CVAT](https://app.cvat.ai/tasks/2833105/jobs/4821128?frame=1) | Codex theo ủy quyền Văn, 13/12/2026 |
+| ADAS-030 | 4821129 | 2 | [Mở CVAT](https://app.cvat.ai/tasks/2833105/jobs/4821129?frame=2) | Codex theo ủy quyền Văn, 13/12/2026 |
 
-Gợi ý vị trí theo placeholder nguồn: ADAS-001 (job 01, frame 001), ADAS-011 (job 02, frame 011), ADAS-030 (job 02, frame 030). Đây chỉ là gợi ý từ seed, **chưa phải** bằng chứng job/frame thật.
+[Sidecar có hash ảnh](../data/cvat/verified-links-20261213.json) dùng để đối chiếu/import. Bộ rubric v0.2 chứa ba link này; bộ seed QA cũ/manifest cũ giữ nguyên để tái lập. Không biến 27 case còn lại thành CVAT đã kiểm. Tài khoản phải có quyền CVAT; không công khai credentials hoặc mở thêm quyền chia sẻ.
 
-Khi điền, ghi kèm một trong các evidence sau: ảnh chụp màn hình CVAT có URL/frame, video ngắn, hoặc ghi chú thời điểm kiểm. Không commit ảnh chụp chứa dữ liệu nhạy cảm vào repo; để trong thư mục báo cáo riêng nếu cần.
+Đã tạo case qua UI M14 có link ADAS-001 thật, tải lại vẫn giữ đúng link/ảnh; đây là DB QA riêng. Các URL fixture trong test cũ vẫn chỉ kiểm cấu trúc.
+
+### Bảo toàn task cũ và hạn mức online
+
+Tài khoản online ban đầu đủ ba task. Theo quyền xóa do Văn cấp trong chat, trước dọn đã xuất **full backup** của task lo6 cũ `2829797` và bản giữ `2830649`, tắt lightweight backup, kiểm CRC. Cả hai có cùng **48 file dữ liệu gốc/192 shape**. Chỉ dọn bản lo6 cũ để giải phóng một slot; giữ lo6-fixed và lo5. Backup ở `../M14_Project_Reports/cvat-preserved-20261213/`, không đưa lên Git. Có thể phục hồi bằng CVAT **Create from backup**, task khôi phục sẽ nhận ID mới.
+
+Chỉ dùng CVAT online. Docker Desktop đã tắt, không triển khai CVAT local.
 
 ## 9. Test tự động
 
@@ -237,8 +243,8 @@ Các URL trong test là URL tổng hợp; test **không** chứng minh một job
 - [x] Tài liệu cấu trúc link job/frame và allowlist.
 - [x] Helper kiểm tra/hiển thị link, không gọi API CVAT.
 - [x] Test cho link hợp lệ, link lỗi và placeholder.
-- [ ] Ba link CVAT thật mở đúng job/frame (mục 8).
-- [ ] Reviewer Trần Anh Văn xác nhận.
+- [x] Ba link CVAT thật mở đúng job/frame (mục 8), Codex kiểm theo ủy quyền Văn.
+- [x] Review kỹ thuật thực hiện theo ủy quyền Văn trong chat; không ghi Văn trực tiếp mở từng frame.
 - [ ] Cập nhật evidence/TC03 khi có link thật.
 
 ## 11. Giới hạn và việc cần phối hợp

@@ -1,5 +1,9 @@
 # Frontend — M14 Guideline Decision Log App
 
+## Bổ sung và gửi lại case — 13/12/2026
+
+Chủ case ở trạng thái Cần bổ sung được sửa tiêu đề/câu hỏi/mô tả/link/tags, thêm ảnh có nguồn nếu cần, rồi bấm Lưu bổ sung và gửi lại. UI dùng quyền can_edit/can_resubmit từ server, giữ version sau từng bước lưu/upload, chống gửi trùng và không để phản hồi cũ thay route mới. Reviewer xem lại và duyệt qua form cũ. Bộ lọc case giữ kết quả của request mới nhất khi đổi nhanh.
+
 ## Ghi reuse cho lượt pilot
 
 Mở case/quyết định hiện hành → Áp dụng quyết định → chọn **Lượt pilot có mã attempt** → nhập attempt_id do người điều phối cấp, task đích, scene_key đúng lượt và ghi chú → Ghi nhận Reuse. Lượt phải đã có trong DB, map participant của tài khoản hiện tại; backend kiểm project/phase/method/data_kind/scene, không suy quyền từ mã nhập. Lỗi giữ modal để sửa; không đổi sang chế độ thường để bỏ qua lỗi pilot. Chế độ thường/demo không gửi attempt và không được báo thành số liệu pilot. Form không cung cấp chức năng tạo/chấm attempt; xem [bàn giao pilot](../../docs/T28_TECHNICAL_REHEARSAL.md).

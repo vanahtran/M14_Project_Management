@@ -4,6 +4,10 @@ Codex thực hiện theo yêu cầu Văn “anh Vũ bàn giao này m làm tiếp
 
 PR #27 đã merge vào product tại `da339363860dd921bb8c6958eed08cbce276117b` sau review kỹ thuật. Các thay đổi rubric và phê duyệt nghiệm thu vẫn giữ trạng thái ghi dưới đây.
 
+## Cập nhật sau ủy quyền hoàn tất phần Văn
+
+Văn tiếp tục yêu cầu hoàn tất toàn bộ phần Văn khi đi có việc. Codex đã triển khai phương án rubric thành [bundle v0.2 riêng](../data/pilot/versions/rubric-v0.2-20261213/README.md), chốt dùng agent làm QA và giữ nguyên yêu cầu pilot người dùng. Các câu “chờ Văn chọn rubric” trong biên bản review ban đầu bên dưới là lịch sử; xem [kết quả hiện hành](VAN_FINAL_CLOSEOUT_20261213.md). Không sửa gold/release của lượt cũ hoặc ghi chữ ký cá nhân của Văn.
+
 ## Kết quả nhận và đối chiếu
 
 - Nhận đủ báo cáo, CSV rà 30 case, CSV/JSON 40 nguồn ảnh, raw CSV/JSON agent, JUnit và kết quả validator/tái tính. Gói gốc và bản tái kiểm giữ ngoài Git tại `../M14_Project_Reports/van-review-vu-2026-12-13/`; không chạy script tải nguồn đi kèm ZIP.

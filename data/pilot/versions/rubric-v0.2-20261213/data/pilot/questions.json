@@ -1,0 +1,133 @@
+{
+  "_note": "Rubric v0.2 ngày 13/12/2026: dùng diễn tập/QA. Không khẳng định hai tập tương đương độ khó; PILOT_03/04 cùng nhóm scene. Chưa dùng kết luận hiệu quả trên người.",
+  "baseline_set": [
+    {
+      "question_id": "Q_BASE_01",
+      "category": "false-positive-sign",
+      "image_ref": "data/pilot/images/pilot_q_01.jpg",
+      "prompt": "Trong ảnh có biển báo lớn hình người đi bộ qua vạch kẻ đường (và một biển tròn nhỏ phía sau). Cần gán nhãn pedestrian như thế nào?",
+      "options": [
+        "A. Không gán nhãn pedestrian vì cả hai đều là hình vẽ trên biển báo",
+        "B. Gán nhãn pedestrian cho hình người trên biển báo lớn",
+        "C. Gán nhãn cả hai biển báo thành pedestrian"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_01.jpg"
+    },
+    {
+      "question_id": "Q_BASE_02",
+      "category": "rider-vs-vehicle",
+      "image_ref": "data/pilot/images/pilot_q_02.jpg",
+      "prompt": "Có 2 người cùng đi trên 1 chiếc xe tay ga ở giữa ảnh. Bạn cần tạo bao nhiêu bounding box và gán nhãn gì?",
+      "options": [
+        "A. 1 box motorcycle bao cả xe và 2 người",
+        "B. 1 box motorcycle + 1 box rider gộp cả 2 người",
+        "C. 1 box motorcycle + 2 box rider riêng cho từng người"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_02.jpg"
+    },
+    {
+      "question_id": "Q_BASE_03",
+      "category": "motion-blur-and-truncation",
+      "image_ref": "data/pilot/images/pilot_q_03.jpg",
+      "prompt": "Ban đêm tại giao lộ, người đi bộ cầm túi vàng đang băng qua vạch kẻ đường bị nhòe chuyển động nhẹ và ô tô đen ở mép phải bị cắt nửa đuôi. Xử lý thế nào?",
+      "options": [
+        "A. Bỏ qua cả người bị nhòe và xe bị cắt mép",
+        "B. Vẫn vẽ box pedestrian cho người qua đường và vẽ box car sát mép phải cho ô tô đen",
+        "C. Chỉ vẽ xe buýt rõ nét bên trái, bỏ qua các đối tượng còn lại"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_03.jpg"
+    },
+    {
+      "question_id": "Q_BASE_04",
+      "category": "truncation",
+      "image_ref": "data/pilot/images/pilot_q_04.jpg",
+      "prompt": "Từ góc nhìn dashcam, chiếc SUV trắng ở góc dưới bên phải bị mép dưới cắt mất một phần lốp sau. Cần xử lý thế nào?",
+      "options": [
+        "A. Không vẽ vì không thấy trọn vẹn bánh xe",
+        "B. Vẽ box car ôm sát phần nhìn thấy tới đúng mép ảnh",
+        "C. Kéo box vượt ra ngoài mép ảnh để ước lượng phần lốp bị mất"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_04.jpg"
+    },
+    {
+      "question_id": "Q_BASE_05",
+      "category": "occlusion",
+      "image_ref": "data/pilot/images/pilot_q_05.jpg",
+      "prompt": "Cảnh sát giao thông mặc áo phản quang cam đứng giữa đường bị thân xe ô tô nâu che khuất từ thắt lưng trở xuống. Vẽ box pedestrian đến đâu?",
+      "options": [
+        "A. Kéo box xuyên qua thân xe ô tô xuống tới mặt đường",
+        "B. Chỉ ôm phần thân trên nhìn thấy được phía trên nắp capo xe nâu",
+        "C. Không vẽ vì bị che mất phần chân"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_05.jpg"
+    }
+  ],
+  "pilot_set": [
+    {
+      "question_id": "Q_PILOT_01",
+      "category": "rider-and-glare",
+      "image_ref": "data/pilot/images/pilot_q_06.jpg",
+      "related_case_id": "ADAS-010",
+      "prompt": "Ban đêm, shipper áo xanh ngồi trên xe máy ở góc dưới bên trái (bị cắt nhẹ phần dưới) và các xe bán tải phía trước bật đèn pha sáng. Xử lý thế nào?",
+      "options": [
+        "A. Vẽ rider + motorcycle cho shipper tới đúng mép ảnh; box car/truck không bao gồm quầng sáng đèn pha",
+        "B. Gán shipper là pedestrian và kéo box car bao trọn quầng sáng đèn pha",
+        "C. Bỏ qua shipper vì bị cắt mép dưới"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_06.jpg"
+    },
+    {
+      "question_id": "Q_PILOT_02",
+      "category": "cargo-and-false-positive",
+      "image_ref": "data/pilot/images/pilot_q_07.jpg",
+      "related_case_id": "ADAS-007",
+      "prompt": "Bên trái có xe máy gắn thùng giao hàng màu xanh trên yên sau, và ở giữa có xe kéo treo nhiều ma-nơ-canh quần áo. Gán nhãn thế nào?",
+      "options": [
+        "A. Thùng giao hàng tính vào box rider; ma-nơ-canh gán nhãn pedestrian",
+        "B. Thùng gắn cố định trên xe tính vào box motorcycle; không gán nhãn pedestrian cho ma-nơ-canh",
+        "C. Bỏ qua thùng hàng và gán nhãn cả ma-nơ-canh"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_07.jpg"
+    },
+    {
+      "question_id": "Q_PILOT_03",
+      "category": "occlusion",
+      "image_ref": "data/pilot/images/pilot_q_08.jpg",
+      "related_case_id": "ADAS-004",
+      "prompt": "Trong bãi đỗ xe, chiếc xe đen/bạc bên phải bị các trụ cột mảnh của biển báo che dọc thân xe. Vẽ mấy box car cho chiếc xe đó?",
+      "options": [
+        "A. Tách thành 2–3 box car ở các khoảng trống giữa cột",
+        "B. Vẽ 1 box car thống nhất nối liền qua phần bị trụ cột mảnh che khuất",
+        "C. Không vẽ vì bị cột che"
+      ],
+      "scene_group": "riis-parking-lot"
+    },
+    {
+      "question_id": "Q_PILOT_04",
+      "category": "parked-row-occlusion",
+      "image_ref": "data/pilot/images/pilot_q_09.jpg",
+      "related_case_id": "ADAS-018",
+      "prompt": "Hàng ô tô đỗ san sát phía xa: các xe ở lớp trong bị che >80% chỉ lộ một mảnh kính/nóc nhỏ. Có đoán bừa để vẽ box cho các xe bị che >80% không?",
+      "options": [
+        "A. Không vẽ các xe bị che >80% không xác định được ranh giới",
+        "B. Đoán kích thước và vẽ đầy đủ mọi xe kể cả chỉ thấy một chấm nóc",
+        "C. Gộp cả dãy 20 xe thành 1 box car duy nhất"
+      ],
+      "scene_group": "riis-parking-lot"
+    },
+    {
+      "question_id": "Q_PILOT_05",
+      "category": "false-positive-sign",
+      "image_ref": "data/pilot/images/pilot_q_10.jpg",
+      "related_case_id": "ADAS-012",
+      "prompt": "Trên mặt đường có sơn biểu tượng xe lăn màu xanh dương và vạch kẻ qua đường, phía trước có xe bán tải trắng đỗ bên trái. Gán nhãn thế nào?",
+      "options": [
+        "A. Gán nhãn pedestrian cho biểu tượng xe lăn sơn trên mặt đường",
+        "B. Chỉ gán nhãn cho các xe thật phía trước, bỏ qua biểu tượng sơn trên mặt đường",
+        "C. Bỏ qua cả xe thật lẫn biểu tượng"
+      ],
+      "scene_group": "data/pilot/images/pilot_q_10.jpg"
+    }
+  ],
+  "rubric_version": "m14-rubric-v0.2-20261213"
+}

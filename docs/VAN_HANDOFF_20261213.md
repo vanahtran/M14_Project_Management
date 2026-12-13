@@ -2,6 +2,10 @@
 
 Thực hiện: Codex theo yêu cầu Văn “làm phần của Văn đi”. Người review/chốt cuối: **Văn** theo chỉ đạo trong chat; không coi nội dung Codex soạn là Văn đã duyệt.
 
+## Kết quả hiện hành sau ủy quyền hoàn tất
+
+Xem [VAN_FINAL_CLOSEOUT_20261213](VAN_FINAL_CLOSEOUT_20261213.md): rubric v0.2 đã được triển khai riêng, ba CVAT online thật đã kiểm, UI bổ sung/resubmit và race bộ lọc đã sửa, TC01–TC11 có evidence QA; TC12 người dùng và T32/nghiệm thu ngoài máy Văn vẫn cần đầu vào thực tế. Các mô tả chờ quyết định/bàn giao bên dưới là hồ sơ lịch sử theo lúc soạn.
+
 ## Nhận thêm bàn giao Vũ sau hồ sơ ban đầu
 
 Đã nhận ZIP/raw CSV/JSON và review PR #27 ngày 13/12. [Kết quả review Vũ](VAN_VU_REVIEW_20261213.md) thay các mô tả “chờ raw log agent/VAN-R05 chưa có validator” ở hồ sơ lịch sử bên dưới: tái tính khớp 30 câu, 15 event/15 retry; fingerprint 40 ảnh khớp. Validator được nhận, audit reviewer đã sửa, toàn suite 369 test/71 subtest qua. Pilot người dùng và phê duyệt rubric mới vẫn chờ; không đổi kết quả TC thành Đạt.

@@ -1,0 +1,18 @@
+{
+  "bundle_id": "m14-rubric-v0.2-20261213",
+  "locked_at": "2026-12-13",
+  "authority": "Codex thực hiện theo ủy quyền Văn trong chat: hoàn thành hết tất cả cho tôi đi",
+  "purpose": "QA/rehearsal; not human efficacy study",
+  "hashes": {
+    "questions": "4f84ea8548630c68eb25e8f44bb575c2d99b906d04848e0f54ce743c073a7ba7",
+    "gold": "8196688b3ac2b07c6e7269340073ef790d25c5f380019fa321688e6afba4dbe8",
+    "protocol": "c4a3c356f574f33edb7209528b6c7d3bd43669f7e933cc468d92511a1ba4951d"
+  },
+  "additional_hashes": {
+    "docs/GUIDELINE.md": "d456b281b10265b788c895b48a0125ac7ba8ebf495acbc4750d5443a0dc5f62b",
+    "data/cases/seed_cases.json": "723cdccfe2c1e319f5431312039823ead468f8116ce3b7411db776d8e890c6dc"
+  },
+  "measurement_rows": 0,
+  "source_bundle": "agent-qa-20261212 remains immutable",
+  "cvat_sidecar_sha256": "9dac74c735fceec30b2783d5c698eef2c4550c3494083adfbe11e186dc73f408"
+}

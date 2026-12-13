@@ -33,3 +33,5 @@ Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách 
 ## Điều phối và nhận bài 13/12/2026
 
 - [Hồ sơ phần Văn, QA và phiếu nghiệm thu](VAN_HANDOFF_20261213.md): Văn review cuối, người chạy kiểm giữ nguyên; báo cáo/slide/evidence lưu ngoài repo.
+
+- [Kết quả phần Văn hiện hành](VAN_FINAL_CLOSEOUT_20261213.md): rubric đã chốt, CVAT online thật, hai lỗi UI đã sửa và ma trận actual QA.

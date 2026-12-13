@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-13",
+  "performed_by": "Codex theo ủy quyền Văn trong chat, không gán thao tác cho thành viên khác",
+  "authority": "hoàn thành hết tất cả các phần việc của tao; dùng CVAT online; được dọn dữ liệu cần thiết sau backup",
+  "full_suite": {
+    "passed": 375,
+    "subtests_passed": 71,
+    "warnings": 1,
+    "seconds": 32.94
+  },
+  "base_clean_clone": {
+    "passed": 369,
+    "subtests_passed": 71,
+    "seconds": 46.57,
+    "note": "before two frontend fixes; final clean clone verification recorded separately"
+  },
+  "cvat": {
+    "online": true,
+    "task": 2833105,
+    "jobs": [
+      4821127,
+      4821128,
+      4821129
+    ],
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "deleted_duplicate_task": 2829797,
+    "kept_tasks": [
+      2830649,
+      2829793
+    ],
+    "backup_verified": true,
+    "docker_stopped": true
+  },
+  "qa": {
+    "origin": "http://127.0.0.1:8034",
+    "restore_origin": "http://127.0.0.1:8035",
+    "schema": "0003_t20",
+    "case_id": 6,
+    "review_history": [
+      "request_info",
+      "resubmit via owner",
+      "approve"
+    ],
+    "demo_events": 5,
+    "ui_retry_final_event_count": 1,
+    "restore_tables_equal": 13,
+    "restore_images_equal": 6,
+    "restore_releases_equal": 3
+  },
+  "checks": [
+    {
+      "id": "TC01",
+      "result": "Đạt QA",
+      "evidence": "Tạo case bằng UI, thiếu câu hỏi báo lỗi; tải ảnh thật/link CVAT thật; reload còn dữ liệu. Case 6 và ảnh giữ đúng sau restore."
+    },
+    {
+      "id": "TC02",
+      "result": "Đạt QA",
+      "evidence": "Đổi nhanh project/tag/status sau sửa trả 2 case; q không có trả 0; xóa lọc 6; chọn v1 trả 5. Hồi quy response cũ thành công/lỗi không ghi đè."
+    },
+    {
+      "id": "TC03",
+      "result": "Đạt QA online",
+      "evidence": "Mở ba job 4821127/4821128/4821129 thuộc task 2833105; frame 0/1/2 và ảnh ADAS-001/011/030 đúng trong CVAT online."
+    },
+    {
+      "id": "TC04",
+      "result": "Đạt QA",
+      "evidence": "Auth/cookie/CSRF/Origin thật; anon 401, annotator review 403, thiếu CSRF 403; UI annotator không có form duyệt. Test auth/role trong suite đã qua."
+    },
+    {
+      "id": "TC05",
+      "result": "Đạt QA",
+      "evidence": "UI request_info v2 → owner bổ sung v3 → resubmit open v4 → reviewer approve resolved v5, history có actor/ngày/lý do/revision. Test đồng thời 201/409, một event/revision."
+    },
+    {
+      "id": "TC06",
+      "result": "Đạt QA",
+      "evidence": "v1/v1.1 khác revision; UI chọn v1 giữ quyết định cũ; publish bản QA thứ ba qua API thật, JSON/Markdown ba release giữ nguyên sau restore."
+    },
+    {
+      "id": "TC07",
+      "result": "Đạt QA",
+      "evidence": "Tải MD/PDF v1/v1.1 từ nút UI. Mỗi PDF 5 ảnh/5 trang, có tiếng Việt; đã xem toàn bộ trang render. Ảnh/hash thiếu bị chặn trong integration tests."
+    },
+    {
+      "id": "TC08",
+      "result": "Đạt QA",
+      "evidence": "UI ghi reuse cùng payload hai lần, DB chỉ có một event cho task CVAT frame 2. Năm event demo riêng giữ nguyên; race/rollback kiểm bằng tests."
+    },
+    {
+      "id": "TC09",
+      "result": "Đạt QA",
+      "evidence": "Endpoint impacted-tasks của revision cũ trả task đã ghi; đối chiếu revision thay thế. Hồ sơ Vũ 5 revision ×3 task cũng tái tính khớp."
+    },
+    {
+      "id": "TC10",
+      "result": "Đạt QA",
+      "evidence": "Năm event demo chuẩn: dashboard/API đúng 5 case/5 event/5 task; tính tay mean từ timestamp khớp làm tròn API. Cohort pilot rỗng hiện Chưa đo 0/0."
+    },
+    {
+      "id": "TC11",
+      "result": "Đạt QA",
+      "evidence": "Backup/verify/check-only/restore vào đích mới: 13 bảng giống từng hàng trước login, 6 ảnh cùng hash/bytes, 3 release/detail/Markdown đúng; app restore và PDF dùng được."
+    },
+    {
+      "id": "TC12",
+      "result": "Bị chặn",
+      "evidence": "Không có raw log/người tham gia thật được xác nhận. Agent QA có báo cáo riêng, không được ghi thành pilot người dùng hoặc tự đổi tiêu chí."
+    }
+  ],
+  "human_pilot_rows": 0,
+  "release_authorized": false,
+  "release_blockers": [
+    "TC12 human data",
+    "T32 member-run/video evidence",
+    "T03 confirmation hours and historical submission links remain unverified"
+  ]
+}

@@ -110,6 +110,34 @@
       return normalizeCase(res);
     },
 
+    async updateCase(caseId, payload) {
+      const res = await requestRealApi(`/cases/${encodeURIComponent(caseId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      return normalizeCase(res);
+    },
+
+    async addCaseAttachments(caseId, expectedVersion, files, sourceRef, sourceNote) {
+      const body = new FormData();
+      body.append("expected_version", String(expectedVersion));
+      body.append("image_source_ref", sourceRef);
+      body.append("image_source_note", sourceNote);
+      for (const file of files) body.append("images", file);
+      return normalizeCase(await requestRealApi(`/cases/${encodeURIComponent(caseId)}/attachments`, {
+        method: "POST", body,
+      }));
+    },
+
+    async resubmitCase(caseId, expectedVersion) {
+      return normalizeCase(await requestRealApi(`/cases/${encodeURIComponent(caseId)}/resubmit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expected_version: expectedVersion }),
+      }));
+    },
+
     async submitReview(caseId, payload) {
       const res = await requestRealApi(`/cases/${encodeURIComponent(caseId)}/reviews`, {
         method: "POST",

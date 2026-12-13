@@ -1,5 +1,9 @@
 # M14 — Guideline Decision Log App · Các mốc triển khai
 
+## Hoàn tất phần kỹ thuật của Văn — 13/12/2026
+
+Theo ủy quyền hoàn tất toàn bộ phần Văn, Codex đã tạo task CVAT online 2833105 và kiểm ba job/frame, triển khai bundle rubric v0.2 giữ nguyên QA cũ, sửa owner UI bổ sung/resubmit và race tìm kiếm. Full suite 375 test/71 subtest qua, browser hai role và backup/restore 13 bảng/6 ảnh/3 release qua. [Biên bản hiện hành](docs/VAN_FINAL_CLOSEOUT_20261213.md) liệt kê TC01–TC11 đã kiểm, TC12 và T32/nguồn xác nhận lịch sử chưa đủ; không tag release hoặc giả approval của thành viên.
+
 ## Nhận bàn giao Vũ — 13/12/2026
 
 PR #27 (`51770d5`) đã qua review kỹ thuật; raw CSV/JSON tái tính khớp 30 câu, mỗi điều kiện 15/15, 15 event/15 retry và 3 task/revision. Nhận manifest tái lập cohort agent; chưa coi là khóa trước đo cho cohort mới. Audit kế hoạch đã hỗ trợ chính sách Văn review cuối có khai báo; toàn suite **369 test/71 subtest** qua. [Kết luận và rubric đề xuất](docs/VAN_VU_REVIEW_20261213.md) phân biệt QA agent với pilot người dùng; chưa ghi approval của Văn hoặc Done/TC12.

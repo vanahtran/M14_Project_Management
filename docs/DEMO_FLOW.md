@@ -2,6 +2,12 @@
 
 Cập nhật 13/12/2026: cơ sở `product` `2ed4af4f52a0b1c576a69d67e8fcca6027b0a64e`. Văn review cuối theo chỉ đạo mới; Tùng phối hợp chạy thử và quay video. Bản QA tổng hợp đã chuẩn bị riêng trong `work/van-qa-20261213/ready`; ảnh/link fixture không thay CVAT thật. Kết quả T29 giữ tách agent QA với pilot người dùng. Xem [phiếu bàn giao](VAN_HANDOFF_20261213.md).
 
+## Cập nhật thao tác đã kiểm 13/12
+
+Codex đã chạy luồng thật hai role trên QA riêng: tạo case/ảnh/link CVAT online → request_info → owner bổ sung/gửi lại → approve → lịch sử → chọn snapshot v1/v1.1 → tải MD/PDF → reuse hai lần không tăng trùng → dashboard năm event → backup/restore. Tạo/publish release bằng API reviewer thật. Đây là rehearsal kỹ thuật của Codex, chưa ghi Tùng/Hòa/Minh tham gia.
+
+CVAT online task 2833105, ba job/frame tại [CVAT_SETUP](CVAT_SETUP.md). Docker/CVAT local không chạy. Nội dung và source hiện hành ở [biên bản phần Văn](VAN_FINAL_CLOSEOUT_20261213.md). Giữ agent QA riêng và ghi pilot người dùng chưa đo; không dùng kết quả này làm số đo hiệu quả người dùng.
+
 ## Chuẩn bị
 
 1. Chốt SHA đã nghiệm thu theo [release checklist](RELEASE_CHECKLIST.md). Dùng DB/ảnh demo riêng và backup trước buổi chạy; migrate tới head `0003_t20` theo [auth](AUTH_HANDOFF.md), cài dependency theo [backend](../src/backend/README.md), import theo [SEED_IMPORT.md](SEED_IMPORT.md).
