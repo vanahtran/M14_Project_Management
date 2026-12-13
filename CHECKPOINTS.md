@@ -1,5 +1,9 @@
 # M14 — Guideline Decision Log App · Các mốc triển khai
 
+## Cập nhật 13/12/2026 — tích hợp toàn bộ nhánh thành viên
+
+Đối chiếu `product` tại `bf7f4ff`: Hòa/Tùng/Văn đã tích hợp; ghép thêm cập nhật bàn giao/evidence của Minh `2581e80` và Vũ `42f45aa` qua nhánh `van` và PR vào `product`. Không có xung đột nội dung. Toàn suite **355 passed, 71 subtests passed**, seed 30 case/30 ảnh, 0 lỗi, 30 CVAT pending. Chi tiết nguồn và đề xuất việc tiếp cho từng người ở [biên bản tích hợp 13/12](docs/INTEGRATION_20261213.md). Lượt đo agent QA của Vũ đã có bàn giao; pilot có người tham gia, CVAT thật, T30/T32 và release cần evidence riêng. Chưa đổi task/TC sang Done hoặc tạo tag.
+
 ## Cập nhật 11/12/2026 — Văn rà và chuẩn bị kết thúc dự án
 
 Nhánh `van` đã cập nhật `product` tại `cf9d907`. Toàn suite sau sửa fixture DOM cho nút reuse mới: **341 passed, 71 subtests passed**; health/OpenAPI trên DB QA migration `0003_t20` xác nhận module đã đăng ký. Seed dry-run 30 case/30 ảnh, 0 lỗi, 30 CVAT pending. Đây là tự kiểm kỹ thuật của Codex, không thay approval/nghiệm thu nhóm.

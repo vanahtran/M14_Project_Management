@@ -44,4 +44,3 @@ Evidence chi tiết cục bộ: `M14_Project_Reports/evidence/2026-12-12/minh-re
 
 
 Đóng modal không hủy ghi ở server; retry muốn deduplicate phải giữ nguyên payload. Form chỉ liên kết attempt, không tạo/chấm/hoàn thành lượt. Screenshots được quan sát trong chat, không có file screenshot được commit. Đây là biên bản kết quả; log/JUnit chi tiết giữ cục bộ ở đường dẫn nêu trên. Bản cập nhật này chỉ thêm tài liệu, không sửa code sản phẩm.
-

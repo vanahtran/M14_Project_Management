@@ -118,4 +118,3 @@ Văn xác nhận đường dẫn DB/ảnh demo nhóm thực sự dùng; bản de
 - Tùng: link CVAT thật/evidence T07. Văn/Tùng: nghiệm thu nhóm/T22/T30, backup/restore trên DB nhóm và video/clone sạch theo phân công.
 - T28 của Minh phụ thuộc pilot T26: tiếp nhận lỗi dữ liệu/quyền, tái hiện rồi sửa và thêm hồi quy. Không đánh dấu T28 Done trước pilot hoặc nhận thêm tính năng thay thành viên.
 - Bảng Công việc/Nghiệm thu: gắn link PR #7/#10/#13/#16/#18/#19 và evidence T15/T22/demo phù hợp; ghi người thực kiểm. Lần này không cập nhật Google Sheets hoặc gửi tin nhắn thay nhóm; không ghi approval của thành viên khi chỉ có Codex tự kiểm.
-

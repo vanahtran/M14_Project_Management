@@ -26,4 +26,3 @@ Log/JUnit đầy đủ giữ ngoài repo ở `M14_Project_Reports/evidence/2026-
 
 
 Chưa có visual retest hoặc nghiệm thu máy nhóm. Không xác minh job/frame CVAT thật từ URL fixture. Restore PDF kiểm xuất thành công, không cam kết bytes PDF giống nguồn. T28 vẫn chờ issue/log pilot thực. Bản evidence này đủ để reviewer đọc kết quả kỹ thuật và tái chạy, không đóng thay các gate người review/triển khai nhóm.
-
