@@ -1,6 +1,6 @@
 # T31 — Kịch bản demo M14 trong 5 phút
 
-Văn chuẩn bị ngày 11/12/2026, cơ sở `product` tại `cf9d90755393a512b49efa086558a22f91e9c724`. Reviewer: Tùng. Kịch bản cập nhật theo module đã tích hợp; kết quả đánh giá cuối chờ T26/T29 và buổi chạy thử cùng Tùng. Không dùng số liệu QA làm pilot.
+Cập nhật 13/12/2026: cơ sở `product` `2ed4af4f52a0b1c576a69d67e8fcca6027b0a64e`. Văn review cuối theo chỉ đạo mới; Tùng phối hợp chạy thử và quay video. Bản QA tổng hợp đã chuẩn bị riêng trong `work/van-qa-20261213/ready`; ảnh/link fixture không thay CVAT thật. Kết quả T29 giữ tách agent QA với pilot người dùng. Xem [phiếu bàn giao](VAN_HANDOFF_20261213.md).
 
 ## Chuẩn bị
 
@@ -33,6 +33,6 @@ Draft/publish hiện dùng API reviewer thật; UI Guideline dùng xem/chọn/xu
 | Project/case/release ID, ba link CVAT | Chờ dữ liệu demo được xác nhận |
 | Người thao tác hai role | Chờ xác nhận |
 | Thời lượng, bước chưa qua | Chưa chạy thử cùng Tùng |
-| Evidence/video, Tùng review | Chờ |
+| Evidence/video, Văn review cuối | Chờ |
 
 Bước lỗi phải ghi lỗi và phân biệt evidence đã kiểm với thao tác trực tiếp. Không dùng mock để ghi nghiệm thu hoặc tự xác nhận máy khác đã chạy.

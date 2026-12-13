@@ -1,5 +1,9 @@
 # M14 — Guideline Decision Log App · Các mốc triển khai
 
+## Điều phối phần Văn — 13/12/2026
+
+Văn nhận review cuối toàn bộ task/TC theo chỉ đạo trong chat; owner/người chạy kiểm không đổi. Đã lập [hồ sơ nghiệm thu và bàn giao](docs/VAN_HANDOFF_20261213.md), cập nhật phân công và chuẩn bị báo cáo 13/12/T31 ngoài repo. Bản ứng dụng ứng viên `2ed4af4`; chỉ tự kiểm kỹ thuật, chưa xác nhận TC/CVAT/pilot người dùng hoặc tag release. Các reviewer ghi trong biên bản cũ giữ nghĩa lịch sử.
+
 ## Cập nhật 13/12/2026 — tích hợp toàn bộ nhánh thành viên
 
 Đối chiếu `product` tại `bf7f4ff`: Hòa/Tùng/Văn đã tích hợp; ghép thêm cập nhật bàn giao/evidence của Minh `2581e80` và Vũ `42f45aa` qua nhánh `van` và PR vào `product`. Không có xung đột nội dung. Toàn suite **355 passed, 71 subtests passed**, seed 30 case/30 ảnh, 0 lỗi, 30 CVAT pending. Chi tiết nguồn và đề xuất việc tiếp cho từng người ở [biên bản tích hợp 13/12](docs/INTEGRATION_20261213.md). Lượt đo agent QA của Vũ đã có bàn giao; pilot có người tham gia, CVAT thật, T30/T32 và release cần evidence riêng. Chưa đổi task/TC sang Done hoặc tạo tag.

@@ -1,42 +1,38 @@
 # T33 — Điều kiện phát hành và bàn giao M14
 
-Văn chuẩn bị 11/12/2026; reviewer Tùng. **CHƯA ĐỦ ĐIỀU KIỆN RELEASE.** Checklist điều phối này giữ nguyên T30/T32 của Tùng, không thay bảng nghiệm thu chính thức.
+Cập nhật 13/12/2026. Văn review/chốt cuối toàn bộ theo chỉ đạo trong chat; Tùng chủ trì T30/T32. **Chưa đủ điều kiện tạo release/tag.** Cơ sở ứng dụng `2ed4af4`; [hồ sơ kiểm và nhận bài](VAN_HANDOFF_20261213.md).
 
-| Điều kiện bắt buộc | Người bàn giao / kiểm | Trạng thái và evidence cần |
+| Điều kiện | Người bàn giao | Trạng thái |
 |---|---|---|
-| Phạm vi T24, dữ liệu/protocol/gold chốt | Vũ / Tùng; Văn chốt phạm vi | Chờ biên bản và xử lý VAN-R01–R03 trong [review của Văn](VAN_CLOSEOUT_REVIEW.md) |
-| CVAT thật | Tùng / Văn | Chờ 3 link, job/frame, ảnh kiểm |
-| Pilot và phân tích T26/T29 | Vũ / Văn | Chờ raw log, người/lượt/mẫu số/giới hạn; chưa đo |
-| Lỗi pilot T27/T28 | Hòa, Minh / Tùng | Chờ issue, sửa/retest hoặc biên bản không phát sinh lỗi |
-| Nghiệm thu cuối T30 | Tùng / Văn | Chờ TC01–TC12 đạt trên SHA chốt; evidence/người/ngày; đóng lỗi chặn |
-| Demo/báo cáo T31 | Văn / Tùng | Kịch bản sẵn; chờ T29 và chạy thử |
-| Clone sạch/video T32 | Tùng / Hòa | Chờ máy khác chạy, hướng dẫn đã kiểm, link video mở được |
-| Review phần Văn/hồ sơ | Minh kiểm T15/T22; Tùng kiểm điều phối | Chờ xác nhận có nguồn; Codex tự kiểm không thay approval |
-| Hướng dẫn/backup/giới hạn | Văn tổng hợp từ owner | Đúng dependency/migration/origin/seed/tài khoản; backup DB+ảnh đúng bản, kiểm restore; không đóng gói password/DB thật |
+| Phạm vi MVP/T24 | Vũ tổng hợp, Văn chốt | MVP 2D/link thủ công giữ nguyên; cần nguồn xác nhận và review guideline/gold VAN-R01–R03 |
+| CVAT thật/T07 | Tùng | Chờ ba link/quyền/ảnh job-frame; seed vẫn 30 pending |
+| Dữ liệu T06/T16, protocol T11 | Vũ | Seed dry-run 30/30 hợp lệ kỹ thuật; cần review nội dung/nguồn/gold |
+| Pilot/T26 và phân tích T29 | Vũ | Agent QA đã bàn giao riêng; Sheet Pilot người dùng chưa đo; cần raw log/mẫu số/giới hạn và kiểm đầu vào VAN-R05 |
+| UI/backend T27/T28 | Hòa/Minh | Giữ các fix đã merge; nhận lỗi/retest mới hoặc biên bản không phát sinh lỗi |
+| Nghiệm thu cuối/T30 | Tùng tổng hợp | Chờ Văn chốt đủ TC01–TC12 trên SHA/môi trường, đóng lỗi chặn |
+| Demo/báo cáo/T31 | Văn | Có kịch bản/nội dung, báo cáo 13/12; chờ số T29 và rehearsal thật |
+| Clone sạch/video/T32 | Tùng, Hòa hỗ trợ | Chờ máy thành viên khác chạy và link video |
+| Hồ sơ và xác nhận | Văn | Chờ role/giờ thật, link báo cáo gốc/nộp/feedback và xác nhận cuối |
+| Backup/hướng dẫn | Tùng/Minh cung cấp, Văn tổng hợp | QA restore 13/12 đã qua; cần bản backup đúng SHA/dữ liệu phát hành |
 
-## Hồ sơ release
+## Phiếu quyết định release
 
-| Trường | Giá trị hiện tại |
-|---|---|
-| SHA đã nghiệm thu | Chưa chốt; `cf9d907` chỉ là cơ sở kiểm kỹ thuật 11/12 |
-| PR vào product / reviewer | Chờ PR bàn giao và review |
-| Tag / ngày release | Chưa tạo |
-| Link TC01–TC12 / môi trường / người kiểm | Chờ T30 |
-| Báo cáo / slide / video ngoài repo | Chờ T29/T31/T32 |
-| Backup/restore | Có tự kiểm T22 10/12; chờ kiểm chéo và bản đúng SHA release |
-| Tùng review T33 | Chờ xác nhận |
-
-Chỉ tag SHA `product` đã kiểm khi mọi điều kiện bắt buộc đạt. Có sửa sau nghiệm thu phải chạy lại phần ảnh hưởng và cập nhật SHA/evidence trước tag. Không ghi ngày hoàn thành tương lai.
+- SHA ứng viên: `2ed4af4f52a0b1c576a69d67e8fcca6027b0a64e`.
+- SHA đã nghiệm thu: chưa chốt. Thay đổi ứng dụng sau kiểm phải retest phần ảnh hưởng.
+- Người chốt: Văn; trạng thái: chưa xác nhận release.
+- TC/evidence/ngày/môi trường: điền sau lượt T30; không lấy ngày chạy test làm ngày nghiệm thu.
+- Tag/ngày release: chưa tạo; chỉ tạo sau các điều kiện bắt buộc đạt.
+- Báo cáo/slide/video/raw log: ngoài repo; link dùng được cần bàn giao trước phát hành.
+- Bản backup: gồm DB + bytes ảnh, đã verify/restore; credentials không đóng gói.
 
 ## Backlog có owner
 
-| Phần còn lại | Owner hiện tại | Điều kiện / ưu tiên |
-|---|---|---|
-| VAN-R01–R03, nguồn/ảnh/gold, raw log và phép đo | Vũ; Văn review | Chặn khóa pilot/công bố kết quả |
-| VAN-R05: hợp lệ log và mẫu số T29 | Vũ; Văn review | Chặn nghiệm thu phân tích khi chưa có cách kiểm đầu vào |
-| CVAT, luồng nhóm, clone sạch/video | Tùng; Văn/Hòa kiểm theo task | Chặn nghiệm thu/bàn giao |
-| Lỗi pilot UI/backend | Hòa/Minh; Tùng review | Mọi lỗi chặn đóng trước release |
-| Xác nhận nhân sự, link nộp/phản hồi mentor | Văn | Chờ nguồn thật, không cam kết giờ thay thành viên |
-| Đồng bộ UI_FLOW với API theo T04 | Hòa; Minh đối chiếu | Đóng sai lệch trạng thái/trường/role trước bàn giao |
-| UI tạo/publish guideline | Chưa phân công; Văn điều phối khi nhóm chốt | API đã có; demo dùng API thật, chưa thêm scope/owner UI |
-| AI tìm kiếm, 3D, plugin/API CVAT nâng cao | Chưa phân công | Roadmap ngoài MVP, chưa lên lịch |
+| Việc | Owner |
+|---|---|
+| CVAT, nghiệm thu T30 và clone sạch/video | Tùng |
+| Đồng bộ UI_FLOW/API, kiểm export và sửa lỗi UI | Hòa |
+| Review/version/auth/restore và sửa lỗi dữ liệu/quyền | Minh |
+| Nguồn ảnh, guideline/gold, kiểm đầu vào/mẫu số, raw log/pilot | Vũ |
+| Xác nhận, review cuối, báo cáo/demo và release | Văn |
+| UI tạo/publish guideline | Chưa giao thêm; demo dùng API reviewer hiện có |
+| AI tìm kiếm/3D/plugin CVAT | Ngoài MVP, chưa lên lịch |

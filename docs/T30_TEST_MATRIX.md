@@ -5,6 +5,10 @@
 - **Điều kiện chạy đủ:** sau T20/T21/T27/T28, trên commit đã merge `product`, có database/ảnh thật và tài khoản 2 role.
 - **Nguồn chuẩn:** tab Nghiệm thu bên ngoài (TC01–TC12) và tiêu chí trong `CONG_VIEC.md`; tài liệu này chỉ là checklist nội bộ, không thay tab chính thức.
 
+## Cập nhật điều phối 13/12/2026
+
+Bản ứng dụng ứng viên: `product` `2ed4af4`. Văn nhận review cuối tất cả TC; Tùng vẫn chủ trì T30, người chạy test/hỗ trợ giữ nguyên. Các vai trò reviewer trong khung lịch sử bên dưới chỉ là phối hợp kỹ thuật, không thay quyết định này. Full suite 13/12 và kiểm readiness của Codex là evidence kỹ thuật, chưa tự đổi cột kết quả nghiệm thu sang Đạt. Mọi TC phải có actual/SHA/evidence và xác nhận cuối của Văn; phần Văn cũng do Văn chốt theo chỉ đạo trong chat.
+
 ## 1. Quy ước
 
 | Nhãn | Nghĩa |
@@ -67,7 +71,7 @@ Mapping gần đúng:
 | Restore/TC11 | Tùng | Minh |
 | Reuse/metrics/TC08–TC10 | Minh/Hòa | Tùng |
 
-Không tự nghiệm thu phần mình viết. Mọi "Đạt" phải có người kiểm thứ hai.
+Đợt 13/12: người chạy kiểm bàn giao evidence; Văn chốt mọi kết quả Đạt theo chỉ đạo hiện hành. Codex không tự ghi approval của Văn.
 
 ## 5. Trình tự chạy đề xuất
 

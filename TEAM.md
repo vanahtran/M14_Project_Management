@@ -2,7 +2,21 @@
 
 Phân công đối chiếu ngày **03/12/2026** với [Google Sheets — tab Cong viec](https://docs.google.com/spreadsheets/d/1m2G86c2vRVnkY17Z9KEA75iBWuXUWj5J-uHEhPuJTVI/edit?gid=891297318#gid=891297318). Trạng thái, lịch, review và bằng chứng thực tế cập nhật trong Google Sheets; tài liệu repo ghi phạm vi công việc và tiêu chí. Khi đổi phân công, cập nhật bảng chung và các file này trong cùng đợt thay đổi.
 
-## Phân công giữ nguyên đến trước trưa thứ Năm 10/12/2026
+## Phân công hiện hành — 13/12/2026
+
+Theo chỉ đạo Văn trong chat: “để cho t review hết cũng được”, sau đó yêu cầu thực hiện phần Văn. **Văn review cuối và chốt nghiệm thu toàn bộ T01–T33/TC01–TC12**, kể cả hồ sơ do Văn phụ trách; đây là thay đổi reviewer theo chỉ đạo, không phải ghi nhận đã duyệt. Người triển khai/chạy kiểm thử giữ nguyên. Review đã có vẫn giữ tác giả/ngày cũ, không đổi thành approval của Văn. Kết quả Codex phải ghi đúng Codex tự kiểm.
+
+| Người | Phần tiếp tục thực hiện | Reviewer cuối |
+|---|---|---|
+| Tùng | T07 CVAT thật; T30 tổng hợp TC01–TC12; T32 clone sạch/video; hỗ trợ review/export | Văn |
+| Hòa | UI tạo/tìm/review/version/reuse/dashboard; kiểm export; đồng bộ UI_FLOW và sửa lỗi T27 | Văn |
+| Minh | API/DB; kiểm review đồng thời, auth, version và restore; sửa lỗi T28 | Văn |
+| Vũ | Rà 30 case/nguồn/gold/protocol; kiểm reuse/metrics; raw log và phân tích T23/T26/T29 | Văn |
+| Văn | Chốt bản/môi trường/phạm vi; review cuối; xác nhận nhân sự, báo cáo, demo T31 và bàn giao T33 | Văn chốt theo chỉ đạo; Codex không tự ghi đã duyệt |
+
+Không đổi owner, giờ/hạn hoặc tiêu chí pilot. Phạm vi MVP giữ 2D người/xe, link CVAT và ảnh thủ công; AI/3D/plugin nằm ngoài MVP. Tạo/publish guideline qua API reviewer hiện có; UI tạo/publish chưa được giao thêm. Xem [hồ sơ điều phối hiện hành](docs/VAN_HANDOFF_20261213.md). Các phân công/reviewer trong phần lịch sử bên dưới phản ánh thời điểm cũ.
+
+## Lịch sử phân công đến trước trưa thứ Năm 10/12/2026
 
 Theo bảng Văn đã gửi và chỉ đạo mới nhất: hoàn tất đợt này rồi mới tính việc tiếp; không chuyển thêm task tương lai để giảm tải. Ghi nhận trước đó chuyển toàn bộ auth cho Tùng và T32 cho Văn được rút lại. Giữ code đã merge, chỉ sửa lại phân công.
 
