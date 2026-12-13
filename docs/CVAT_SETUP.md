@@ -207,6 +207,8 @@ Codex thực hiện theo ủy quyền Văn khi yêu cầu hoàn tất toàn bộ
 
 [Sidecar có hash ảnh](../data/cvat/verified-links-20261213.json) dùng để đối chiếu/import. Bộ rubric v0.2 chứa ba link này; bộ seed QA cũ/manifest cũ giữ nguyên để tái lập. Không biến 27 case còn lại thành CVAT đã kiểm. Tài khoản phải có quyền CVAT; không công khai credentials hoặc mở thêm quyền chia sẻ.
 
+Đã đối chiếu SHA-256 của ba ảnh seed trong data/images/ với sidecar ngày 13/12: cả ba khớp.
+
 Đã tạo case qua UI M14 có link ADAS-001 thật, tải lại vẫn giữ đúng link/ảnh; đây là DB QA riêng. Các URL fixture trong test cũ vẫn chỉ kiểm cấu trúc.
 
 ### Bảo toàn task cũ và hạn mức online
