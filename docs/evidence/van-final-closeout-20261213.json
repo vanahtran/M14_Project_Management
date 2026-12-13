@@ -119,5 +119,27 @@
     "TC12 human data",
     "T32 member-run/video evidence",
     "T03 confirmation hours and historical submission links remain unverified"
-  ]
+  ],
+  "final_clean_clone": {
+    "sha": "d0543fadbc34df438bb6675c938dd3df1249e5ca",
+    "passed": 375,
+    "subtests": 71,
+    "seconds": 32.63,
+    "fresh_venv": true,
+    "guide_migration_users_import_idempotence_http": true,
+    "cases": 30,
+    "real_cvat_links": 3,
+    "pending_cvat": 27
+  },
+  "original_reports_found": [
+    "T02 03/12 A-038/tuan-04",
+    "T13 06/12 A-038/tuan-05",
+    "T25 10/12 A-038/tuan-06"
+  ],
+  "historical_report_recheck": {
+    "commit": "304e68a5565d6774dcbcd8beadcd31c3d2e40d9d",
+    "run_date": "2026-12-13",
+    "unittest_passed": 105,
+    "claim": "Re-run historical code now; not evidence of actions performed on 06/12."
+  }
 }

@@ -1,0 +1,30 @@
+{
+  "source_repository": "A-038",
+  "source_directory": "nhat-ky-tuan",
+  "records": [
+    {
+      "task": "T02",
+      "report_date": "03-12-2026",
+      "preserved_file": "original-reports/T02-original-03-12-2026.md",
+      "sha256": "7dcd97b0c125b83fe07db90aa5f94d1a1b9cb0bb05b8035279126a5e6a3dd5ef",
+      "copied_verbatim_on": "2026-12-13",
+      "mentor_submission_verified": false
+    },
+    {
+      "task": "T13",
+      "report_date": "06-12-2026",
+      "preserved_file": "original-reports/T13-original-06-12-2026.md",
+      "sha256": "4330e5066e018bd0a5538d3ed90d404834cc5c94018279c870a8151b6337f9dd",
+      "copied_verbatim_on": "2026-12-13",
+      "mentor_submission_verified": false
+    },
+    {
+      "task": "T25",
+      "report_date": "10-12-2026",
+      "preserved_file": "original-reports/T25-original-10-12-2026.md",
+      "sha256": "e106614a1261f775f31a790a4bf7524a6d37eb8968d3a6bb6e7c888115291562",
+      "copied_verbatim_on": "2026-12-13",
+      "mentor_submission_verified": false
+    }
+  ]
+}

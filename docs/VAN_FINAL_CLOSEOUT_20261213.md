@@ -12,6 +12,10 @@ Codex thực hiện theo ủy quyền mới của Văn trong chat: hoàn thành 
 6. Sửa hai lỗi thấy trong QA thật: [#30](https://github.com/vanahtran/M14_Project_Management/issues/30) thiếu UI owner bổ sung/resubmit; [#31](https://github.com/vanahtran/M14_Project_Management/issues/31) response tìm kiếm cũ ghi đè. Năm test resubmit và một hồi quy search FAIL trước/PASS sau. UI đã retest hai role và đổi nhanh filters; không sửa auth/schema/review repository của nhóm.
 7. Cập nhật quickstart/backend/frontend/T32 để bỏ hướng dẫn pre-work lỗi thời; clone sạch với venv/dependency riêng đã kiểm. Chuẩn bị báo cáo hiện hành, phiếu nhận bài và backlog theo owner; hồ sơ ngoài repo, không gửi mail hoặc giả phản hồi mentor.
 
+## Clone sạch và hướng dẫn đã chạy
+
+Từ clone GitHub mới, venv mới cài requirements-dev (không copy DB/uploads/dependency), đã kiểm bản `d0543fadbc34df438bb6675c938dd3df1249e5ca`: **375 test/71 subtest qua** trong 32,63 giây. Đã chạy quickstart: Alembic 0003_t20, CLI tạo hai role qua mật khẩu kín, import bộ v0.2 30 case/30 ảnh/3 link thật/27 pending; lần hai inserted=0, unchanged=30; Uvicorn health đủ capability, anonymous cases 401, login 200 và list 30 case. Server clone sạch đã dừng sau smoke. Đây là cùng máy Văn; không gán thành người khác đã chạy GUI.
+
 ## Bản kiểm và evidence
 
 Full suite **375 passed, 71 subtests passed**, 1 cảnh báo dependency, 32,94 giây. Các kiểm chạy trên cây code của nhánh `van` được đưa vào PR #28; sau merge đối chiếu tree và ghi SHA thực vào manifest bàn giao/Sheet. Case và release QA là dữ liệu tổng hợp trên DB/ảnh riêng, không phải pilot người dùng.
@@ -40,14 +44,18 @@ Full suite **375 passed, 71 subtests passed**, 1 cảnh báo dependency, 32,94 g
 | TC11 | Đạt QA | Backup/verify/check-only/restore vào đích mới: 13 bảng giống từng hàng trước login, 6 ảnh cùng hash/bytes, 3 release/detail/Markdown đúng; app restore và PDF dùng được. |
 | TC12 | Bị chặn | Không có raw log/người tham gia thật được xác nhận. Agent QA có báo cáo riêng, không được ghi thành pilot người dùng hoặc tự đổi tiêu chí. |
 
+## Hồ sơ gốc đã tìm thấy
+
+Sau khi đọc lại note của Sheet và tìm đúng repo A-038, đã tìm nguyên bản `nhat-ky-tuan/tuan-04.md` (Git tạo 03/12, 5f8e1fc/72db10e), `tuan-05.md` (06/12, fa16919) và báo cáo 10/12 `tuan-06.md`. Đã copy nguyên bytes vào thư mục original-reports ngoài repo, ghi hash và nguồn. [Provenance](evidence/original-report-provenance-20261213.json) giữ dấu vết tiếp nhận; không sửa nội dung bản cũ hoặc bịa xác nhận nộp. Đã tái chạy snapshot code 304e68a trong thư mục tạm vào 13/12: đúng 105 unittest qua, củng cố số được ghi trong báo cáo 06/12 mà không hồi tố lượt chạy mới. Các ghi nhận “chưa tìm thấy” trong hồ sơ trước là trạng thái lúc đó, đã được thay bằng kết quả tìm hiện tại.
+
 ## Trạng thái từng phần Văn
 
 | Task | Đầu ra đã làm | Phần còn thiếu thực tế |
 |---|---|---|
 | T01 | Phạm vi MVP và reviewer cuối đã chốt theo chỉ đạo; không mở thêm AI/3D/plugin/UI publish | Không cần quyết định phạm vi kỹ thuật thêm |
-| T02 | Rà hồ sơ và nơi lưu; bản khởi động gốc 03/12 chưa tìm thấy trong nguồn đã kiểm | Cần bản gốc/link nộp nếu yêu cầu đóng task lịch sử; không tạo tài liệu mang ngày giả |
+| T02 | Đã tìm bản gốc A-038/nhat-ky-tuan/tuan-04.md, có lịch sử Git 03/12; giữ nguyên bytes, hash và bản sao ngoài repo | Hoàn tất tiếp nhận/review báo cáo; chưa khẳng định đã nộp mentor |
 | T03 | Ghi Văn nhận điều phối/review, owner giữ nguyên, có phiếu xác nhận | Chưa có đủ xác nhận vai trò/giờ của từng người; không điền thay |
-| T13 | Giữ báo cáo hồi cứu soạn 11/12, cập nhật bằng chứng hiện hành riêng | Link/evidence T12 và nộp tại mốc 06/12 chưa được xác minh; không hồi tố kết quả mới |
+| T13 | Đã tìm bản gốc tuan-05.md lập 06/12, chốt product 304e68a; giữ nguyên đánh giá ĐỎ/chưa tích hợp và link bằng chứng tại mốc | Hoàn tất review báo cáo theo đúng thời điểm; không biến QA mới thành kết quả 06/12, chưa xác nhận nộp mentor |
 | T15 | Auth/role/CSRF/Origin được review và kiểm thật; tests + browser hai role | Không có lỗi chặn trong phạm vi đã kiểm |
 | T22 | Quyền/version/export/restore có bằng chứng thực, hai lỗi UI mới đã sửa/retest | Phần QA kỹ thuật hoàn tất; không biến thành pilot/máy thành viên khác |
 | T25 | Báo cáo 10/12 giữ nguyên, báo cáo 13/12 cập nhật đầy đủ số/khoảng đo/rủi ro | Chưa gửi mentor hoặc có feedback mới; chỉ giao bộ sẵn nộp |
@@ -58,6 +66,6 @@ Full suite **375 passed, 71 subtests passed**, 1 cảnh báo dependency, 32,94 g
 
 - **Vũ:** cohort/log người tham gia theo T23/T26/T29; bundle QA v0.2 đã được chuẩn bị, bộ đo hiệu quả vẫn cần thiết kế cân đối theo protocol. Không dùng agent thay người.
 - **Tùng/Hòa:** T32, người khác chạy clone/GUI và video thực; CI Ubuntu của Minh và clone sạch trên máy Văn là hai bằng chứng riêng, không điền tên người khác.
-- **Từng thành viên/Văn:** xác nhận giờ/role thực và link hồ sơ/nộp lịch sử còn thiếu. Đã tìm repo, báo cáo cục bộ, Drive và Gmail liên quan; không tìm thấy nguồn xác nhận mới để điền.
+- **Từng thành viên/Văn:** xác nhận giờ/role thực và bằng chứng nộp/phản hồi lịch sử nếu có. Đã tìm repo, báo cáo cục bộ, Drive và Gmail liên quan; không tìm thấy nguồn xác nhận mới để điền.
 
 Không còn chờ Văn quay lại chọn rubric hoặc cho phép tích hợp. Những mục trên cần dữ liệu/người thật, không thể hoàn thành bằng việc đổi trạng thái trên Sheet.

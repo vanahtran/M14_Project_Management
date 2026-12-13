@@ -13,7 +13,7 @@ Owner giữ Tùng; Văn review cuối. Codex đã thực hiện kiểm clone s�
 
 ## Evidence đã có
 
-- Clone từ GitHub vào thư mục tạm mới, venv mới cài requirements-dev, không copy dependency hoặc DB; suite nền 369 test/71 subtest qua. Bản kiểm sau sửa UI được ghi riêng tại gói bàn giao hiện hành.
+- Clone từ GitHub vào thư mục tạm mới, venv mới cài requirements-dev, không copy dependency hoặc DB; suite nền 369 test/71 subtest qua. Sau sửa UI: clone cập nhật tới d0543fa, full 375 test/71 subtest qua; quickstart migrate/tạo hai role/import30/rerun0trùng/HTTP đã kiểm, có 3 link CVAT thật và 27 pending.
 - Minh có hai lần GitHub Actions Ubuntu kiểm product 2ed4af4/da33936, xem [MINH_QA_20261213](MINH_QA_20261213.md).
 - CUA trên máy Văn đã kiểm app QA/restore và CVAT online thật; [biên bản](VAN_FINAL_CLOSEOUT_20261213.md).
 
