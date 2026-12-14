@@ -1,5 +1,7 @@
 # T33 — Checklist phát hành và bàn giao, cập nhật 13/12/2026
 
+**Đối chiếu 14/12:** [hồ sơ mới](VAN_CLOSEOUT_20261214.md) nhận PR #33 / `product` `8095deb`, suite 376 test/71 subtest qua và xác minh 12 mẫu export. Sheet đã ghi T07/T10/T18 hoàn thành từ 13/12; không cần mở lại phần ghép module. T03 chưa có xác nhận nhân sự, T31 chờ T29/rehearsal, T33 chờ T30/TC12 và T32 máy khác/video; chưa tạo tag/release.
+
 Văn review cuối theo ủy quyền trong chat; Tùng giữ owner T30/T32. **Chưa tạo tag/release cuối.** [Biên bản hiện hành](VAN_FINAL_CLOSEOUT_20261213.md) là nguồn trạng thái; tài liệu trước đó ghi lịch sử.
 
 | Điều kiện | Owner | Trạng thái thực |

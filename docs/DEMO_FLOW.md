@@ -1,5 +1,7 @@
 # T31 — Kịch bản demo M14 trong 5 phút
 
+**Bản chuẩn bị hiện hành 14/12:** `product` `8095deb` / PR #33 đã nhận vào `van`, toàn suite 376 test/71 subtest qua. Dùng [hồ sơ 14/12](VAN_CLOSEOUT_20261214.md) để nhận bài và chọn bản rehearsal; đây chưa phải SHA release đã nghiệm thu. Ba link CVAT thật và mẫu MD/PDF đã có, không còn chờ tạo lại. T29 người dùng, buổi chạy cùng Tùng và T32/video vẫn chờ đầu vào thực. Lời dẫn/báo cáo cập nhật ở `../M14_Project_Reports/van-closeout-20261214/`.
+
 Cập nhật 13/12/2026: cơ sở `product` `2ed4af4f52a0b1c576a69d67e8fcca6027b0a64e`. Văn review cuối theo chỉ đạo mới; Tùng phối hợp chạy thử và quay video. Bản QA tổng hợp đã chuẩn bị riêng trong `work/van-qa-20261213/ready`; ảnh/link fixture không thay CVAT thật. Kết quả T29 giữ tách agent QA với pilot người dùng. Xem [phiếu bàn giao](VAN_HANDOFF_20261213.md).
 
 ## Cập nhật thao tác đã kiểm 13/12
@@ -13,7 +15,7 @@ CVAT online task 2833105, ba job/frame tại [CVAT_SETUP](CVAT_SETUP.md). Docker
 1. Chốt SHA đã nghiệm thu theo [release checklist](RELEASE_CHECKLIST.md). Dùng DB/ảnh demo riêng và backup trước buổi chạy; migrate tới head `0003_t20` theo [auth](AUTH_HANDOFF.md), cài dependency theo [backend](../src/backend/README.md), import theo [SEED_IMPORT.md](SEED_IMPORT.md).
 2. Đặt `APP_ORIGIN` đúng origin. Tạo annotator/reviewer bằng CLI nhập mật khẩu kín, mở hai browser profile/context riêng. Không chiếu mật khẩu/cookie/gold.
 3. Chuẩn bị case người/xe với ảnh/nguồn được review; một bản v1 và revision mới/v1.1. Ghi project/case/release ID thực vào phiếu buổi chạy. Seed giữ CVAT pending, không tự duyệt.
-4. Nhận ba link CVAT thật từ Tùng và Văn kiểm đúng job/frame. URL hợp lệ cú pháp chưa chứng minh job/frame tồn tại.
+4. Dùng ba link CVAT thật đã kiểm trong [CVAT_SETUP](CVAT_SETUP.md) và sidecar task 2833105; kiểm lại quyền truy cập khi bắt đầu demo. Không yêu cầu Tùng tạo lại link đã có. URL hợp lệ cú pháp chưa chứng minh job/frame tồn tại.
 5. Kiểm `/api/health` và `/openapi.json`: auth/reviews/releases/exports/reuse/metrics đúng môi trường. Capability=true chưa thay thao tác thật.
 6. Chuẩn bị MD/PDF v1/v1.1, raw log và kết quả T29 nếu có; chưa có log ghi “Chưa đo”.
 
@@ -36,7 +38,7 @@ Draft/publish hiện dùng API reviewer thật; UI Guideline dùng xem/chọn/xu
 | Trường | Hiện tại |
 |---|---|
 | SHA, môi trường, ngày giờ | Chờ buổi chạy thật |
-| Project/case/release ID, ba link CVAT | Chờ dữ liệu demo được xác nhận |
+| Project/case/release ID, ba link CVAT | ID demo điền khi chạy; ba link CVAT đã có tại CVAT_SETUP |
 | Người thao tác hai role | Chờ xác nhận |
 | Thời lượng, bước chưa qua | Chưa chạy thử cùng Tùng |
 | Evidence/video, Văn review cuối | Chờ |

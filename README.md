@@ -1,5 +1,7 @@
 # M14 — Guideline Decision Log App
 
+**Cập nhật 14/12:** `product` đã merge PR #33 tại `8095deb`; nhánh `van` chạy lại 376 test/71 subtest qua. [Hồ sơ phần Văn và đầu vào còn thiếu](docs/VAN_CLOSEOUT_20261214.md) đối chiếu Sheet, mẫu export, T03/T31/T33; pilot người dùng và GUI máy khác/video vẫn chờ, chưa release cuối.
+
 Web app dùng bên cạnh CVAT để lưu, tìm kiếm và duyệt quyết định cho các tình huống khó khi gán nhãn. MVP tập trung vào bounding box người và phương tiện trong ảnh đường phố, theo hướng dữ liệu ADAS.
 
 **Kết quả phần Văn 13/12:** [Biên bản hiện hành](docs/VAN_FINAL_CLOSEOUT_20261213.md): ba link CVAT online thật, rubric v0.2 riêng, đã sửa luồng bổ sung/gửi lại và lỗi response bộ lọc; 376 test/71 subtest qua (bản chốt retry ảnh). TC12 người dùng và điều kiện bàn giao còn lại được ghi đúng trạng thái.

@@ -1,5 +1,7 @@
 # Văn — hồ sơ điều phối và nghiệm thu 13/12/2026
 
+**Cập nhật hiện hành 14/12:** xem [chốt hồ sơ và đầu vào còn thiếu](VAN_CLOSEOUT_20261214.md). `van` đã nhận `product` `8095deb` / PR #33; suite 376 test/71 subtest qua. Đọc lại Sheet thấy T07/T10/T18 và T15/T22 đã ghi hoàn thành/duyệt ngày 13/12; TC01–TC11 Đạt QA, TC12 Bị chặn. Mẫu export đã xác minh tồn tại/khớp hash. Các phiếu “chờ” bên dưới giữ làm lịch sử 13/12, không thay trạng thái mới này. T03, T31, T33 vẫn có đầu vào thật còn thiếu theo hồ sơ 14/12.
+
 Thực hiện: Codex theo yêu cầu Văn “làm phần của Văn đi”. Người review/chốt cuối: **Văn** theo chỉ đạo trong chat; không coi nội dung Codex soạn là Văn đã duyệt.
 
 ## Kết quả hiện hành sau ủy quyền hoàn tất

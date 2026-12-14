@@ -1,5 +1,9 @@
 # M14 — Guideline Decision Log App · Các mốc triển khai
 
+## Nhận PR #33 và rà phần Văn — 14/12/2026
+
+Nhánh `van` đã nhận `product` `8095deb`; full suite hiện hành **376 passed, 71 subtests passed**, không skip, `pip check` sạch. Đã đối chiếu Sheet: T07/T10/T18 và T15/T22 đã ghi hoàn thành/duyệt 13/12; TC01–TC11 Đạt QA, TC12 Bị chặn. Xác minh 12/12 mẫu Markdown/PDF khớp hash bàn giao. Báo cáo/lời dẫn chuẩn bị ngoài repo, [hồ sơ mới và phiếu thiếu theo owner](docs/VAN_CLOSEOUT_20261214.md) là nguồn hiện hành. Vẫn thiếu pilot thật của Vũ, GUI máy khác/video T32 của Tùng và xác nhận T03 của từng người; chưa chốt T31/T33 hoặc tag/release.
+
 ## Hoàn tất phần kỹ thuật của Văn — 13/12/2026
 
 Theo ủy quyền hoàn tất toàn bộ phần Văn, Codex đã tạo task CVAT online 2833105 và kiểm ba job/frame, triển khai bundle rubric v0.2 giữ nguyên QA cũ, sửa owner UI bổ sung/resubmit và race tìm kiếm. Full suite 375 test/71 subtest qua, browser hai role và backup/restore 13 bảng/6 ảnh/3 release qua. [Biên bản hiện hành](docs/VAN_FINAL_CLOSEOUT_20261213.md) liệt kê TC01–TC11 đã kiểm, TC12 và T32/nguồn xác nhận lịch sử chưa đủ; không tag release hoặc giả approval của thành viên.
