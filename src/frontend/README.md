@@ -1,5 +1,16 @@
 # Frontend — M14 Guideline Decision Log App
 
+## Trang giới thiệu Prague Night — preview riêng
+
+Mở `/m14-preview.html` trên server M14, hoặc xem [bản preview chia sẻ riêng](https://vanahtran.github.io/m14-prague-night-preview/). Trang này độc lập với `home.html`, `index.html` và luồng nghiệp vụ hiện hành.
+
+- HTML ở `m14-preview.html`; CSS/JS và tài nguyên chỉ thuộc preview ở `preview/`.
+- Menu cố định có nút Demo/Slide mở khung xem tại chỗ; video dùng trình phát của file Drive đã nộp, đóng hoặc chuyển tab sẽ gỡ trình phát. Slide dùng 12 ảnh xuất native nguyên bản ngày 13/12, có trước/sau, phím mũi tên và phóng to khung; nguồn và hash ở `preview/slides/source.json`.
+- Màn mở hồ sơ có hiệu ứng khoảng ba giây, nút bỏ qua và mở lại; chuyển động nhẹ khi cuộn tôn trọng `prefers-reduced-motion`.
+- Luồng case năm bước trên trang là mô phỏng giới thiệu, không ghi API/database. Bộ slide/video gốc, quyền chia sẻ và các link đã nộp không thay đổi.
+
+Xem riêng bằng static server: `python3 -m http.server 8094 --bind 127.0.0.1 --directory src/frontend`, rồi mở `http://127.0.0.1:8094/m14-preview.html`. Video cần kết nối tới Google Drive; phần giới thiệu và bộ slide hiển thị từ tài nguyên có trong repo.
+
 ## Bổ sung và gửi lại case — 13/12/2026
 
 Chủ case ở trạng thái Cần bổ sung được sửa tiêu đề/câu hỏi/mô tả/link/tags, thêm ảnh có nguồn nếu cần, rồi bấm Lưu bổ sung và gửi lại. UI dùng quyền can_edit/can_resubmit từ server, giữ version sau từng bước lưu/upload, chống gửi trùng và không để phản hồi cũ thay route mới. Reviewer xem lại và duyệt qua form cũ. Bộ lọc case giữ kết quả của request mới nhất khi đổi nhanh.
