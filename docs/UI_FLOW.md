@@ -1,125 +1,111 @@
-# M14 — Luồng giao diện và Wireframe 4 màn hình chính (T04)
+# M14 — Luồng giao diện và Wireframe (T04 · Đồng bộ theo API & Code thực tế)
 
-- **Task:** T04 — Phác thảo 4 màn hình chính
+- **Task:** T04 — Phác thảo 4 màn hình chính (đồng bộ theo [API.md](API.md) và `src/frontend/`)
 - **Owner:** Nguyễn Huy Thiên Hòa
 - **Reviewer:** Trần Anh Văn
-- **Mục đích:** Thống nhất luồng thao tác, trường dữ liệu, thông báo lỗi, trạng thái hiển thị và phân quyền giữa Frontend (`src/frontend/`) và Backend (T05/T09).
+- **Mục đích:** Thống nhất luồng thao tác, trạng thái case, phân quyền xác thực, trường dữ liệu và mã lỗi giữa Frontend (`src/frontend/`) và Backend (`src/backend/`).
 
 ---
 
-## 1. Sơ đồ luồng đi/đến giữa 4 màn hình
+## 1. Sơ đồ luồng đi/đến giữa các màn hình
 
 ```mermaid
 flowchart LR
-    L["1. Danh sách & Tìm kiếm<br/>(#/cases)"] -->|"Click '+ Tạo case mới'"| C["2. Tạo case mới<br/>(#/cases/new)"]
-    C -->|"Lưu thành công"| D["3. Chi tiết case<br/>(#/cases/:id)"]
+    A["Đăng nhập<br/>(/login.html)"] -->|"Login thành công<br/>(m14_session + CSRF)"| L["1. Danh sách & Tìm kiếm<br/>(/index.html#/cases)"]
+    L -->|"Click '+ Tạo case mới'"| C["2. Tạo case mới<br/>(#/cases/new)"]
+    C -->|"POST /api/cases thành công"| D["3. Chi tiết & Review case<br/>(#/cases/:id)"]
     C -->|"Hủy"| L
     L -->|"Click vào 1 case"| D
     D -->|"Quay lại danh sách"| L
-    D -->|"Role: Reviewer/Admin<br/>& status = pending"| R["4. Review quyết định<br/>(#/cases/:id/review)"]
-    R -->|"Duyệt / Từ chối xong"| D
-    R -->|"Hủy"| D
+    D -->|"Reviewer (khác người tạo)<br/>mở form Review / Thay đổi quyết định"| D
+    L -->|"Menu Guideline / Lịch sử / Dashboard"| G["Guideline (#/guidelines)<br/>Lịch sử (#/history) · Dashboard (#/dashboard)"]
 ```
 
-### Quy tắc điều hướng & phân quyền chung
-- **Chưa đăng nhập (`anonymous`):** Chỉ được xem/tìm kiếm các case đã duyệt (nếu hệ thống cho phép chế độ đọc) hoặc chuyển về form đăng nhập; mọi thao tác tạo/sửa/duyệt bị chặn (API trả `401 Unauthorized`).
-- **Annotator:** Xem danh sách, xem chi tiết, mở link CVAT, **tạo case mới**. Không thấy nút duyệt/từ chối; nếu gọi trực tiếp API duyệt sẽ nhận `403 Forbidden`.
-- **Reviewer / Guideline Manager:** Có toàn bộ quyền của Annotator + quyền mở màn hình **Review quyết định** để Duyệt (`approved`), Yêu cầu bổ sung / Từ chối (`rejected`) hoặc Ghi quyết định mới.
+### Quy tắc xác thực & phân quyền thực tế
+- **Chưa đăng nhập (`401 AUTH_REQUIRED`):** Không có chế độ `anonymous` đọc dữ liệu nghiệp vụ. Mọi endpoint `/api/projects`, `/api/cases`, `/api/guideline-releases`, `/api/reuse-events` đều yêu cầu cookie `m14_session` (HttpOnly). UI hiển thị nút **Đăng nhập** dẫn về `/login.html`; các thao tác ghi (`POST`/`PATCH`) bắt buộc kèm header `X-CSRF-Token`.
+- **Annotator:** Xem danh sách, xem chi tiết, mở link CVAT, **tạo case mới**, sửa/resubmit case của chính mình khi ở trạng thái `open` / `needs_info`, và ghi nhận áp dụng quyết định (`POST /api/reuse-events`). Không thấy form Review; nếu gọi API duyệt sẽ nhận `403 FORBIDDEN`.
+- **Reviewer:** Có toàn bộ quyền của Annotator + quyền duyệt/cập nhật quyết định trực tiếp trong trang **Chi tiết case (`#/cases/:id`)** *(trừ case do chính mình tạo)*, phát hành Guideline Release và xem Dashboard (`/api/metrics`).
 
 ---
 
-## 2. Chi tiết 4 màn hình
+## 2. Chi tiết 4 màn hình chính (T04)
+
+### Màn hình 0 — Đăng nhập (`/login.html`)
+- **Mục đích:** Xác thực tài khoản qua `POST /api/auth/login`, nhận cookie `m14_session` và `csrf_token` trong bộ nhớ trang, sau đó tự động chuyển về `/index.html#/cases`.
+- **Hiển thị trên thanh điều hướng:** Khi đã đăng nhập, nút `Đăng nhập` đổi thành `Chào, {username}` + vai trò (`Annotator` / `Reviewer`) + nút `Đăng xuất` (`POST /api/auth/logout`).
 
 ### Màn hình 1 — Danh sách & Tìm kiếm case (`#/cases`)
-![Wireframe Màn hình 1: Danh sách & Tìm kiếm](assets/wireframes/01-case-list.svg)
+![Wireframe Màn hình 1: Danh sách & Tìm kiếm](assets/wireframes/01-case-list.svg) *(bố cục tham chiếu ban đầu)*
 
-- **Mục đích:** Tra cứu nhanh quyết định gán nhãn cũ trước khi tạo câu hỏi mới; lọc theo từ khóa, dự án, tag, trạng thái và phiên bản guideline.
-- **Trường nhập & bộ lọc:**
-  - `q` (text): Từ khóa tìm kiếm theo tiêu đề, câu hỏi, `case_id` hoặc lý do quyết định.
-  - `project` (select): Dự án (vd: `ADAS-Street-People`, `ADAS-Vehicles`).
-  - `tag` (select/multi): Nhãn tình huống (vd: `occluded-pedestrian`, `reflection`, `night-vehicle`, `bicycle-rider`).
-  - `status` (select): `all`, `pending` (Chờ duyệt), `approved` (Đã duyệt), `rejected` (Từ chối / Cần sửa), `superseded` (Hết hiệu lực — mặc định ẩn nếu không chọn).
-  - `version` (select): Phiên bản guideline (vd: `v1.0`, `v1.1`).
-  - Nút **Xóa lọc** (khôi phục toàn bộ danh sách mặc định).
+- **Mục đích:** Tra cứu quyết định gán nhãn trước khi tạo câu hỏi mới; lọc kết hợp theo từ khóa, dự án, tag, trạng thái và phiên bản release.
+- **Trường nhập & bộ lọc (`GET /api/cases`):**
+  - `q` (text): Từ khóa tìm kiếm theo mã `case_code`, tiêu đề, câu hỏi.
+  - `project_id` (select): Dự án lấy từ `GET /api/projects`.
+  - `tag` (select): Nhãn tình huống.
+  - `status` (select): `all`, `open` (Mở / Chờ duyệt), `needs_info` (Cần bổ sung), `resolved` (Đã chốt), `rejected` (Từ chối).
+  - `release_id` (select): Phiên bản guideline release lấy từ `GET /api/guideline-releases`.
+  - Nút **Xóa lọc**: Khôi phục toàn bộ bộ lọc về mặc định.
 - **Trạng thái giao diện:**
-  - **Loading:** Hiển thị skeleton cards / spinner kèm text `"Đang tải danh sách case..."`.
-  - **Rỗng (Empty):** Khi chưa có case hoặc không khớp bộ lọc → hiện thông báo `"Không tìm thấy case phù hợp"` + nút **"Xóa bộ lọc"** hoặc **"+ Tạo case mới"**.
-  - **Lỗi (Error):** Mất kết nối hoặc API trả `5xx` → banner lỗi màu đỏ `"Không thể tải danh sách case. Vui lòng thử lại."` + nút **Thử lại**.
-  - **Quyền (Permission):** Nút `+ Tạo case mới` chỉ hiện khi đã đăng nhập (`annotator` trở lên).
+  - **Loading:** Hiển thị khung `"Đang tải danh sách case..."`.
+  - **Rỗng (Empty):** Khi không có case khớp bộ lọc → `"Không tìm thấy case phù hợp với bộ lọc hiện tại."` + nút **Xóa bộ lọc** và **+ Tạo case mới**.
+  - **Lỗi (Error):** Nếu `401` → nhắc đăng nhập (`/login.html`); nếu lỗi mạng/`5xx` → banner đỏ kèm thông báo từ `error.message`.
+  - **Quyền (Permission):** Chỉ tải dữ liệu khi đã đăng nhập (`GET /api/auth/me` hợp lệ).
 
 ---
 
 ### Màn hình 2 — Tạo case mới (`#/cases/new`)
-![Wireframe Màn hình 2: Tạo case mới](assets/wireframes/02-case-create.svg)
+![Wireframe Màn hình 2: Tạo case mới](assets/wireframes/02-case-create.svg) *(bố cục tham chiếu ban đầu)*
 
-- **Mục đích:** Annotator ghi nhận tình huống khó gặp trên CVAT kèm ảnh minh họa và link tới đúng job/frame để Reviewer xử lý.
-- **Trường nhập & Validation (Client + Server):**
+- **Mục đích:** Annotator/Reviewer ghi nhận tình huống khó gặp trên CVAT kèm ảnh minh họa và thông tin nguồn ảnh hợp lệ.
+- **Trường nhập & Validation (`POST /api/cases` — `multipart/form-data` gồm `metadata` JSON + `images`):**
 
-| Trường (`field`) | Kiểu | Bắt buộc | Quy tắc kiểm tra & Thông báo lỗi |
+| Trường | Kiểu | Bắt buộc | Quy tắc kiểm tra & Thông báo lỗi |
 |---|---|---:|---|
-| `title` | Text (max 150 ký tự) | Có | Rỗng → `"Vui lòng nhập tiêu đề ngắn gọn cho case."` |
-| `project` | Select | Có | Chưa chọn → `"Vui lòng chọn dự án."` |
-| `category` | Select (`person` / `vehicle` / `other`) | Có | Chưa chọn → `"Vui lòng chọn đối tượng bounding box."` |
-| `question` | Textarea (min 15 ký tự) | Có | Rỗng / quá ngắn → `"Vui lòng mô tả rõ câu hỏi hoặc điểm phân vân (tối thiểu 15 ký tự)."` |
-| `cvat_url` | URL | Có | Sai định dạng URL hoặc thiếu `jobs/` / `frame=` → `"Link CVAT không hợp lệ. Cần trỏ tới đúng job và frame (vd: ...?frame=123)."` |
-| `image` | File (`jpg/png/webp`, ≤ 5MB) hoặc `image_url` | Có | Thiếu ảnh → `"Vui lòng tải lên ảnh minh họa tình huống."`; sai định dạng/quá dung lượng → `"Chỉ hỗ trợ JPG/PNG/WEBP tối đa 5MB."` |
-| `tags` | Comma-separated / Chips | Không | Tối đa 8 tag, mỗi tag ≤ 30 ký tự. |
-| `proposed_decision` | Textarea | Không | Gợi ý hướng xử lý của người tạo (nếu có). |
+| `title` | Text (1–200 ký tự) | Có | Rỗng → `"Vui lòng nhập tiêu đề case."` |
+| `project_id` | Select (ID > 0) | Có | Chưa chọn → `"Vui lòng chọn dự án."` |
+| `category` | Select (`person` / `vehicle` / `other`) | Không | Tùy chọn phân loại đối tượng |
+| `question` | Textarea (1–10000 ký tự) | Có | Rỗng → `"Vui lòng nhập câu hỏi."` |
+| `description` | Textarea | Không | Mô tả bổ sung / gợi ý hướng xử lý |
+| `cvat_url` | URL (`app.cvat.ai`) | Không | Nếu nhập phải đúng host allowlist trên server (`422 VALIDATION_ERROR` nếu sai) |
+| `images` | File (`image/jpeg`, `image/png`, 1–5 ảnh, ≤ 5MB/ảnh) | Có | Chưa chọn file → `"Vui lòng chọn ít nhất 1 file ảnh JPEG hoặc PNG."` |
+| `image_source_ref` | Text (1–500 ký tự) | Có | Rỗng → `"Vui lòng nhập nguồn ảnh."` |
+| `image_source_note` | Text (1–2000 ký tự) | Có | Rỗng → `"Vui lòng nhập ghi chú quyền dùng ảnh."` |
+| `tags` | Comma-separated (≤ 10 tag, ≤ 40 ký tự/tag) | Không | Chuẩn hóa lowercase, loại trùng phía backend |
 
 - **Trạng thái giao diện:**
-  - **Loading:** Khi bấm **Gửi case**, nút chuyển trạng thái `"Đang lưu..."` và disable để tránh gửi trùng (double submit).
-  - **Rỗng (Empty):** Form trắng với placeholder hướng dẫn và khung preview ảnh trống `"Chưa chọn ảnh minh họa"`.
-  - **Lỗi (Error):** Lỗi từng trường hiển thị ngay dưới input tương ứng; lỗi API (`400`/`422`/`500`) hiển thị banner ở đầu form.
-  - **Quyền (Permission):** Nếu chưa đăng nhập (`401`) → chuyển hướng hoặc hiện thông báo yêu cầu đăng nhập.
+  - **Loading:** Nút chuyển `"Đang gửi..."` và disable để tránh gửi trùng.
+  - **Rỗng (Empty):** Khung preview ảnh hiển thị `"Chưa chọn ảnh minh họa (JPEG hoặc PNG)"`.
+  - **Lỗi (Error):** Lỗi từng trường hiển thị ngay dưới input (`[data-err]`); lỗi API (`400`/`413`/`415`/`422`/`500`) hiện banner + Toast đỏ.
+  - **Quyền (Permission):** Nếu `401` → hiện thông báo yêu cầu đăng nhập.
 
 ---
 
-### Màn hình 3 — Chi tiết case (`#/cases/:id`)
+### Màn hình 3 & 4 — Chi tiết case & Review quyết định tích hợp (`#/cases/:id`)
 ![Wireframe Màn hình 3: Chi tiết case](assets/wireframes/03-case-detail.svg)
+![Wireframe Màn hình 4: Review quyết định](assets/wireframes/04-case-review.svg) *(bố cục tham chiếu; thực tế form Review nằm trực tiếp trong trang Chi tiết)*
 
-- **Mục đích:** Xem đầy đủ bối cảnh câu hỏi, phóng to ảnh minh họa, mở lại đúng job/frame trên CVAT, xem quyết định đã duyệt và lịch sử thay thế (nếu có).
-- **Thông tin hiển thị:**
-  - Header: `case_id`, `title`, badge trạng thái (`pending` / `approved` / `rejected` / `superseded`), `project`, `category`, `tags`, người tạo, ngày tạo.
-  - Khối ảnh & CVAT: Ảnh minh họa (click để xem kích thước lớn), nút **"Mở trên CVAT ↗"** (kiểm tra link hợp lệ trước khi mở tab mới).
-  - Khối câu hỏi & đề xuất: Nội dung `question` và `proposed_decision`.
-  - Khối quyết định chính thức: `decision` (kết luận gán nhãn), `rationale` (lý do/căn cứ guideline), `reviewer`, `reviewed_at`, `guideline_version`.
-  - Hành động phụ: Nút **"Đánh dấu đã áp dụng (Reuse)"** (chuẩn bị cho T20) và nút **"Đi tới Review"** (nếu đủ quyền).
+- **Mục đích:** Xem đầy đủ câu hỏi, ảnh minh họa (click để phóng to), link CVAT, quyết định chính thức và thực hiện **Review quyết định** ngay trên cùng màn hình khi đủ quyền (`permissions.can_review === true`).
+- **Luồng hiển thị Review trong Chi tiết case:**
+  - Nếu `status` là `open` hoặc `needs_info` (chưa chốt): Hiển thị trực tiếp form Review (`action`: `approve` / `request_info` / `reject`, `decision_text`, `guideline_ref`, `reason`), nút submit là **Xác nhận Review**.
+  - Nếu `status === "resolved"` (đã có quyết định chính thức): Ẩn form Review, hiển thị nút **Thay đổi quyết định**. Khi Reviewer bấm nút này mới mở form Review và nút submit đổi thành **Xác nhận cập nhật review** (tự gửi kèm `supersedes_revision_id` và `change_reason` để tạo revision mới).
+  - Trước khi gửi `POST /api/cases/{case_id}/reviews`, hệ thống luôn bật **Modal xác nhận cuối cùng** (`M14Confirm`) và hiển thị **Toast** khi thành công/lỗi.
+  - Nếu case đã thuộc release `published` (`effective_decision` có `release_item_id`), hiển thị nút **Áp dụng quyết định (Ghi reuse)** (`POST /api/reuse-events`).
 - **Trạng thái giao diện:**
-  - **Loading:** Skeleton cho khối ảnh và nội dung chi tiết.
-  - **Rỗng / Không tồn tại (Empty/404):** Khi `case_id` không có → `"Không tìm thấy case này hoặc case đã bị xóa."` + nút quay về danh sách.
-  - **Lỗi (Error):** Lỗi tải ảnh → placeholder `"Không tải được ảnh minh họa"`; lỗi link CVAT → cảnh báo `"Link CVAT không đúng định dạng job/frame"`.
-  - **Quyền (Permission):** Nút **"Review quyết định"** chỉ hiển thị với `reviewer` / `admin`; với `annotator` chỉ hiện trạng thái đang chờ duyệt.
+  - **Loading:** `"Đang tải chi tiết case..."`.
+  - **Rỗng / 404:** `"Không tìm thấy case."` + nút quay lại danh sách.
+  - **Lỗi (Error):** `409 VERSION_CONFLICT` / `409 REVISION_CONFLICT` / `422` hiển thị ngay trong `#review-error` + Toast đỏ.
+  - **Quyền (Permission):** Khối Review chỉ render khi `c.permissions?.can_review` là `true` (tài khoản `reviewer` và `user.id !== case.created_by` và `status !== "rejected"`).
 
 ---
 
-### Màn hình 4 — Review / Duyệt quyết định (`#/cases/:id/review`)
-![Wireframe Màn hình 4: Review quyết định](assets/wireframes/04-case-review.svg)
+## 3. Bảng đối chiếu hợp đồng API thực tế ([API.md](API.md))
 
-- **Mục đích:** Reviewer đối chiếu ảnh + câu hỏi + link CVAT, sau đó đưa ra quyết định chính thức (`approved` hoặc `rejected`), lý do và tag/phiên bản guideline áp dụng.
-- **Trường nhập & Validation:**
-
-| Trường (`field`) | Kiểu | Bắt buộc | Quy tắc kiểm tra & Thông báo lỗi |
-|---|---|---:|---|
-| `action` | Radio (`approve` / `reject`) | Có | Chưa chọn → `"Vui lòng chọn Duyệt hoặc Từ chối."` |
-| `decision` | Textarea | Có khi `approve` | Rỗng khi chọn Duyệt → `"Vui lòng nhập kết luận quyết định gán nhãn."` |
-| `rationale` | Textarea | Có | Rỗng → `"Vui lòng nêu lý do / căn cứ guideline cho quyết định này."` |
-| `guideline_ref` | Text / Select | Không | Liên kết mục guideline tham chiếu (vd: `GL-ADAS-P02`). |
-
-- **Trạng thái giao diện:**
-  - **Loading:** Khóa nút **Xác nhận quyết định** trong lúc gửi request.
-  - **Rỗng (Empty):** Ô nhập quyết định & lý do để trống, hiển thị sẵn `proposed_decision` của annotator để tham khảo.
-  - **Lỗi (Error):** Hiển thị lỗi validate tại trường thiếu; nếu API trả `409 Conflict` (case đã có người khác duyệt trước) → `"Case này đã được xử lý trước đó. Vui lòng tải lại."`.
-  - **Quyền (Permission):** Nếu `annotator` truy cập trực tiếp URL `#/cases/:id/review` → hiển thị màn hình chặn `"Bạn không có quyền duyệt quyết định (yêu cầu vai trò Reviewer)."` + nút quay lại chi tiết case. Backend vẫn bắt buộc kiểm tra lại ở API (`403 Forbidden`).
-
----
-
-## 3. Bảng đối chiếu hợp đồng API cho Backend (T05 / T09)
-
-Bảng này giúp **Đinh Hữu Minh (T05)** đối chiếu các endpoint và trường dữ liệu mà Frontend (T08, T10, T14) cần:
-
-| Màn hình | Method & Endpoint đề xuất | Query / Payload chính | Response / Mã lỗi cần xử lý |
+| Màn hình | Method & Endpoint | Query / Payload chính | Response / Mã lỗi chính |
 |---|---|---|---|
-| M1: Danh sách | `GET /api/cases` | `?q=&project=&tag=&status=&version=&page=1&limit=20` | `200`: `{ items: [...], total }` <br/> `500`: Lỗi hệ thống |
-| M2: Tạo case | `POST /api/cases` | `title, project, category, question, cvat_url, image (hoặc image_url), tags[], proposed_decision` | `201`: `{ id, ...case }` <br/> `400/422`: `{ detail, field_errors }` <br/> `401`: Chưa đăng nhập |
-| M3: Chi tiết | `GET /api/cases/{case_id}` | Path param `case_id` | `200`: Chi tiết case + `decision` + `revisions[]` <br/> `404`: Không tìm thấy |
-| M4: Review | `POST /api/cases/{case_id}/review` | `{ action: "approve" \| "reject", decision, rationale, guideline_ref }` | `200`: Case đã cập nhật trạng thái <br/> `401`: Chưa đăng nhập <br/> `403`: Không phải Reviewer <br/> `409`: Đã duyệt trước đó |
+| M0: Đăng nhập | `POST /api/auth/login`<br/>`GET /api/auth/me`<br/>`POST /api/auth/logout` | `{ username, password }` | `200`: `{ user, csrf_token, expires_at }` <br/> `401`: `INVALID_CREDENTIALS` / `AUTH_REQUIRED` |
+| M1: Danh sách | `GET /api/projects`<br/>`GET /api/cases` | `?q=&project_id=&tag=&status=&release_id=&page=1&page_size=20` | `200`: `{ items, page, page_size, total }` <br/> `401` / `422` / `500` |
+| M2: Tạo case | `POST /api/cases` | `multipart/form-data`: `metadata` (JSON) + `images` (1–5 file JPEG/PNG) | `201`: `CaseDetail` <br/> `400` / `401` / `413` / `415` / `422` |
+| M3 & M4: Chi tiết & Review | `GET /api/cases/{case_id}`<br/>`POST /api/cases/{case_id}/reviews` | `{ expected_version, action, reason, decision_text?, guideline_ref?, supersedes_revision_id?, change_reason? }` | `200`: `CaseDetail` / `ReviewResult` <br/> `401` / `403 FORBIDDEN` / `404` / `409 VERSION_CONFLICT` |
+| Reuse & Guideline | `POST /api/reuse-events`<br/>`GET /api/guideline-releases`<br/>`GET /api/guideline-releases/{id}/export` | `ReuseEventCreateBody` / `?format=markdown\|pdf` | `201`/`200` (idempotent) · `409 DUPLICATE_CONFLICT` · `422` |
+
+Mọi lỗi API trả theo cấu trúc chuẩn `{ error: { code, message, fields, request_id } }`.
