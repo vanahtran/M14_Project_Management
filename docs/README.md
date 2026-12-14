@@ -30,7 +30,9 @@ Lưu thiết kế dữ liệu, hợp đồng API, luồng giao diện và cách 
 
 - [Mẫu nhận bài, review và phép kiểm CVAT](templates/REVIEW_RECORD.md)
 
-## Điều phối và nhận bài 13/12/2026
+## Điều phối và nhận bài
+
+- [Phần Văn và đầu vào còn thiếu 14/12](VAN_CLOSEOUT_20261214.md): đã nhận PR #33, đối chiếu Sheet hiện hành, kiểm suite và file export; phiếu bàn giao theo từng owner trước T31/T33.
 
 - [Hồ sơ phần Văn, QA và phiếu nghiệm thu](VAN_HANDOFF_20261213.md): Văn review cuối, người chạy kiểm giữ nguyên; báo cáo/slide/evidence lưu ngoài repo.
 
