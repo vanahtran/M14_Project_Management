@@ -1,0 +1,67 @@
+{
+  "source": "https://docs.google.com/presentation/d/1RQUI611tDp_h53rhYWg3tcdmkJh7kvzj2MWfj2KvpCw/edit",
+  "rendered_on": "2026-12-13",
+  "note": "Unmodified native final-render pages prepared with the submitted 12-page deck. Source deck unchanged.",
+  "pages": [
+    {
+      "page": 1,
+      "file": "slide-01.png",
+      "sha256": "3ebcb91f716fc6f87842fcf05fe02759808a24eb7d2f5dd5a0e93a1b44ad3127"
+    },
+    {
+      "page": 2,
+      "file": "slide-02.png",
+      "sha256": "5ac1ee21af2ebb2d9ff5f74be10909538d06620d62c0604b15dcbab8fe6dc792"
+    },
+    {
+      "page": 3,
+      "file": "slide-03.png",
+      "sha256": "390322846e406e1e3230a8add922c95888bed74e145dd278ba5eff65e7c4a420"
+    },
+    {
+      "page": 4,
+      "file": "slide-04.png",
+      "sha256": "0b8b26470e2688d41c49c123c543b90767d178d9813431ff748595bcbcd957ab"
+    },
+    {
+      "page": 5,
+      "file": "slide-05.png",
+      "sha256": "c03ca59e0b018bbf108239e7da17fd952563d2f8a0bb4d7a7a0a5ec8d2e7592b"
+    },
+    {
+      "page": 6,
+      "file": "slide-06.png",
+      "sha256": "8bd34dbcc77d4e0e550268c6e0cc39b695e637aaf92d6acfcf6cac7faf9317e8"
+    },
+    {
+      "page": 7,
+      "file": "slide-07.png",
+      "sha256": "06632dc2694302503e82e7400cad6a4b11d45fac0b33eabc077dcd8e8b20165b"
+    },
+    {
+      "page": 8,
+      "file": "slide-08.png",
+      "sha256": "f2cc7d2e9f3ad6b34c69f20e896b0c83a2e3c33a6f64e7a9fe8f5d36cc8bf8a8"
+    },
+    {
+      "page": 9,
+      "file": "slide-09.png",
+      "sha256": "142525ae8b3e79b395f5e3df4254ee0531d3d1c16b838ac91526f7d36f75609d"
+    },
+    {
+      "page": 10,
+      "file": "slide-10.png",
+      "sha256": "4aaa7338057eacb0e90329fb48b900baa7c59e5d17f1cf99682fc25b3497a1e7"
+    },
+    {
+      "page": 11,
+      "file": "slide-11.png",
+      "sha256": "14ea368f9442e25e28ea316732308e25d8ea0dfa3398d78f373cf6a56ca46edb"
+    },
+    {
+      "page": 12,
+      "file": "slide-12.png",
+      "sha256": "cc04b973a98c0c21f01e7fec3dccb12ee6cc78313f4431889e8aa3b7ccc1f627"
+    }
+  ]
+}
