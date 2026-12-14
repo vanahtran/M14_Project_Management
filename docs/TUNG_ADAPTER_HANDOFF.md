@@ -1,10 +1,11 @@
 # Auth, T10 và T18: interface ghép T09/T17
 
-**Cập nhật 09/12/2026:** review T10 và export T18 đã có repository SQLite thật
-và được đăng ký trong app qua `backend/integration.py`, dùng auth/session/CSRF
-chung của Văn (`m14_session`, `X-CSRF-Token`, Origin). Capability `reviews` và
-`exports` bật khi app khởi động. Phần dưới giữ làm hợp đồng cho người tích hợp;
-bằng chứng DB/auth thật nằm ở `tests/test_t10_t18_integration.py`.
+**Cập nhật 13/12/2026:** review T10 và export T18 đã có repository SQLite thật,
+được đăng ký trong app qua `backend/integration.py` và đã merge vào `product`
+qua PR #14. Module dùng auth/session/CSRF chung của Văn (`m14_session`,
+`X-CSRF-Token`, Origin); capability `reviews` và `exports` bật khi app khởi động.
+Phần dưới giữ làm hợp đồng cho người tích hợp; bằng chứng DB/auth thật nằm ở
+`tests/test_t10_t18_integration.py`.
 
 Phần còn lại của tài liệu mô tả interface và các giới hạn cần giữ khi sửa
 repository/route; không thay hợp đồng API.md.
@@ -99,7 +100,7 @@ Chữ ký cụ thể của adapter được khai báo bằng `Protocol` tại:
 object hoặc dữ liệu mật. `insert_revision` phải gắn đúng event vừa insert và
 snapshot tại thời điểm review; các bước nằm trong một transaction, nếu audit
 thất bại thì rollback mọi bước. Adapter SQLite và test DB thật đã thực thi và
-chứng minh các điều kiện này trên nhánh `tung`.
+chứng minh các điều kiện này trên nhánh `tung` (nay đã merge vào `product`).
 
 Dependency: `pip install -r src/backend/requirements-tung.txt`. Đây là danh sách
 tạm để Minh hợp nhất với backend T09, không thay requirements của Minh.
@@ -110,4 +111,4 @@ TC07 hoặc xác nhận link CVAT thực.
 
 Văn hoàn thiện auth dựa trên code Tùng (AUTH_HANDOFF.md, PR #12), tổ chức tích hợp/QA tổng. Tùng giữ review/export/CVAT. Hòa giữ UI, Minh giữ dữ liệu/phiên bản, Vũ giữ reuse/metrics/dashboard theo bảng TEAM.md. Chưa chia thêm việc sau đợt này; T32 giữ Tùng như trước.
 
-Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn xung đột Pillow. Code review/export đã merge vào product; đợt này nối repository SQLite và bật capability `reviews`/`exports` trên nhánh `tung`. Không thay code hoặc ghi nhận Done trong lần sửa phân công; evidence TC04/TC05/TC07 và xác nhận reviewer vẫn còn chờ.
+Dependency Tùng đã hợp nhất vào requirements/constraints backend; requirements-tung.txt dùng chung cấu hình, không còn xung đột Pillow. Code review/export đã merge vào product; repository SQLite và capability `reviews`/`exports` cũng đã nằm trong product từ PR #14. Không thay code hoặc ghi nhận Done; evidence TC04/TC05/TC07 đã có trong biên bản QA 13/12, xác nhận nghiệm thu cuối của Văn vẫn còn chờ.

@@ -1,9 +1,9 @@
-# T10 — Hợp đồng lõi review (chuẩn bị trước T09)
+# T10 — Hợp đồng lõi review (đã tích hợp vào product)
 
-- **Task:** T10 — Xây reviewer flow ban đầu. **Owner:** Nguyễn Thế Tùng. **Reviewer:** Đinh Hữu Minh.
-- **Trạng thái:** **Backend đã tích hợp trên nhánh `tung`, chưa phải T10 Done.** Repository SQLite, audit, route review/history/resubmit và auth/CSRF thật đã chạy trong app; evidence TC04/TC05, UI thật và xác nhận reviewer còn chờ.
-- **Đã làm:** state machine thuần trong `src/backend/services/review_service.py`, 24 test trong `tests/test_reviews.py`, `SQLiteReviewRepository`, module đăng ký route và test tích hợp DB/auth thật.
-- **Chưa làm:** evidence TC04/TC05 trên máy nhóm/UI thật và xác nhận của reviewer Minh; không tự chuyển task sang Done.
+- **Task:** T10 — Xây reviewer flow ban đầu. **Owner:** Nguyễn Thế Tùng. **Reviewer hiện hành:** Trần Anh Văn (phân công 13/12); **reviewer gốc:** Đinh Hữu Minh.
+- **Trạng thái:** **Backend đã merge vào `product` qua PR #14; chưa phải T10 Done.** Repository SQLite, audit, route review/history/resubmit và auth/CSRF thật đã chạy trong app. Evidence TC04/TC05 đã ghi trong [biên bản QA của Văn](VAN_FINAL_CLOSEOUT_20261213.md) và [evidence TC05 của Minh](evidence/minh-pr24/README.md); xác nhận nghiệm thu cuối của reviewer còn chờ.
+- **Đã làm:** state machine thuần trong `src/backend/services/review_service.py`, 24 test trong `tests/test_reviews.py`, `SQLiteReviewRepository`, module đăng ký route và test tích hợp DB/auth thật; đã merge vào `product` qua PR #14.
+- **Chưa làm:** xác nhận nghiệm thu cuối của reviewer hiện hành Văn; không tự chuyển task sang Done.
 - **Ranh giới:** không sửa `models.py`, `db.py`, `auth.py` của Minh. Không thay hợp đồng trong [API.md](API.md) mục 5; tài liệu này chỉ mô tả cách triển khai hợp đồng đó.
 
 **Bản sửa sau review PR #14 — Minh:** trước khi chốt approve (r1 hoặc revision mới) và resubmit, repository kiểm mọi file ảnh bằng size/SHA-256 sau CAS trong cùng transaction. Ảnh thiếu/sai hash trả `422 NOT_READY`; case status/version/first_decided_at và event/revision/audit đều rollback. Request_info/reject không bị chặn chỉ vì nguồn ảnh hỏng. Test hồi quy ở `tests/test_review_export_regressions.py`; chưa thay evidence nghiệm thu UI/máy nhóm.
@@ -155,8 +155,8 @@ Test không cần FastAPI, DB, session hay network.
 - [x] `routes/reviews.py` + transaction/audit thật.
 - [x] Ghép `get_current_user`/`require_csrf` của T09 và đăng ký trong app.
 - [x] Build `case_snapshot` và insert `decision_revisions`.
-- [x] Test API thật với DB/auth/cookie/CSRF trên nhánh `tung`.
-- [ ] Evidence TC04/TC05 trên UI/máy nhóm.
-- [ ] Minh review T10.
+- [x] Test API thật với DB/auth/cookie/CSRF; đã merge vào `product` qua PR #14.
+- [x] Evidence TC04/TC05: QA browser trong biên bản Văn; evidence TC05 chạy lại trên DB/auth/cookie/CSRF thật trong `docs/evidence/minh-pr24/`.
+- [ ] Văn xác nhận nghiệm thu T10 (reviewer hiện hành); Minh đã review kỹ thuật nhưng không thay approval.
 
-Chỉ đánh dấu T10 Done sau khi các mục trên có evidence thật, không dùng pre-work thay nghiệm thu.
+Chỉ đánh dấu T10 Done sau khi Văn xác nhận; không dùng pre-work hoặc QA kỹ thuật thay nghiệm thu.

@@ -13,7 +13,7 @@ Văn review cuối theo ủy quyền trong chat; Tùng giữ owner T30/T32. **Ch
 | T30 | Tùng tổng hợp; Văn review | TC01–TC11 đạt QA theo ma trận; TC12 người dùng còn thiếu |
 | T26/T29 người dùng | Vũ | Chưa có raw log xác nhận; agent QA chỉ đưa phụ lục kỹ thuật, không trộn cohort |
 | T31 | Văn | Báo cáo/kịch bản và rehearsal kỹ thuật đã có; chưa ghi Tùng tham gia hoặc có số liệu người dùng |
-| T32 | Tùng | Clone sạch/venv riêng trên máy Văn và CI Ubuntu có evidence; chưa có người khác chạy GUI/video theo tiêu chí |
+| T32 | Tùng | Clone sạch/venv riêng trên máy Văn, CI Ubuntu và lượt `75e7277` ngày 13/12 (375 passed, 1 skipped, 71 subtests, E2E HTTP); chưa có người khác chạy GUI/video theo tiêu chí |
 | T03/hồ sơ lịch sử | Văn và từng thành viên | Đã tìm nguyên bản báo cáo 03/12, 06/12, 10/12 trong A-038 và giữ hash; còn xác nhận giờ/role/nộp thực, không điền thay |
 | Backup/hướng dẫn | Văn tổng hợp | Đã backup/verify/restore 13 bảng, 6 ảnh, 3 release; quickstart được sửa và kiểm clone sạch |
 
