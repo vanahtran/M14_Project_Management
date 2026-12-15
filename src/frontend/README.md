@@ -5,6 +5,7 @@
 Mở `/m14-preview.html` trên server M14, hoặc xem [bản preview chia sẻ riêng](https://vanahtran.github.io/m14-prague-night-preview/). Trang này độc lập với `home.html`, `index.html` và luồng nghiệp vụ hiện hành.
 
 - HTML ở `m14-preview.html`; CSS/JS và tài nguyên chỉ thuộc preview ở `preview/`.
+- Ví dụ số liệu ở `preview/simulation/` là tổng hợp từ 40 dòng tự đặt, ghi nhãn mô phỏng trên từng thẻ; không nhập DB/pilot. Có CSV nguồn, JSON giả định và mẫu CSV trống để thu dữ liệu thật.
 - Bổ sung ngày 15/12 theo góp ý trong video 13/12: Introduction, Methods, Metrics (công thức thời gian/độ chính xác và cách đếm reuse theo `docs/METRICS.md`), Results, Conclusion, Limitations và Future work. Hiệu quả pilot người dùng vẫn ghi chưa đo; hướng cải tiến là đề xuất.
 - Menu cố định có nút Demo/Slide mở khung xem tại chỗ; video dùng trình phát của file Drive đã nộp, đóng hoặc chuyển tab sẽ gỡ trình phát. Slide dùng 12 ảnh xuất native nguyên bản ngày 13/12, có trước/sau, phím mũi tên và phóng to khung; nguồn và hash ở `preview/slides/source.json`.
 - Màn mở hồ sơ có hiệu ứng khoảng ba giây, nút bỏ qua và mở lại; chuyển động nhẹ khi cuộn tôn trọng `prefers-reduced-motion`.
