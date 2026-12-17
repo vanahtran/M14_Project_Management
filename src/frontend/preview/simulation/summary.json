@@ -1,0 +1,22 @@
+{
+  "data_kind": "synthetic",
+  "purpose": "Illustrate formulas only; no real participants or measured effect.",
+  "generated_on": "2026-12-15",
+  "synthetic_profiles": 4,
+  "attempts_per_condition": 20,
+  "baseline_mean_seconds": 103.5,
+  "m14_mean_seconds": 90,
+  "time_reduction_percent": 13.04,
+  "baseline_correct": 15,
+  "m14_correct": 17,
+  "baseline_accuracy_percent": 75,
+  "m14_accuracy_percent": 85,
+  "reuse_event_count": 12,
+  "assumptions": [
+    "Four fictional profiles, five fictional questions per condition.",
+    "Times and correct/incorrect flags are manually assigned teaching examples, not estimated from real logs.",
+    "Both faster and slower M14 attempts are included; no noise model or statistical inference.",
+    "Structure follows project protocol; current QA question sets are not validated as equivalent.",
+    "Synthetic revision/task IDs do not refer to database records."
+  ]
+}

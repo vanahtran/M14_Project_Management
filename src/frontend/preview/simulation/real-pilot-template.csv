@@ -1,0 +1,1 @@
+attempt_id,protocol_version,participant_code,experience_level,sequence_AB_or_BA,question_set,question_id,phase,method,started_at,elapsed_seconds,answer,is_correct,is_valid,outcome,invalid_reason,target_task_key,decision_revision,reuse_event_id,feedback
